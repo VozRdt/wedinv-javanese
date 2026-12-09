@@ -1,0 +1,247 @@
+﻿@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --color-sogan-950: #120c07;
+  --color-sogan-900: #1a120b;
+  --color-sogan-800: #271b11;
+  --color-sogan-700: #3c2a1b;
+  --color-ivory-50: #fdfaf3;
+  --color-ivory-100: #faf4e8;
+  --color-ivory-200: #efe4ce;
+  --color-prada-400: #e5c366;
+  --color-prada-500: #d4af37;
+  --color-prada-600: #b68d23;
+}
+
+@layer base {
+  html {
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #1a120b;
+    color: #faf4e8;
+    overflow-x: clip;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: rgba(212, 175, 55, 0.16);
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+}
+
+.nav-scroll-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 16px,
+    #000 calc(100% - 16px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 16px,
+    #000 calc(100% - 16px),
+    transparent 100%
+  );
+}
+
+@media (min-width: 768px) {
+  .nav-scroll-mask {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.bg-kawung-pattern {
+  background-color: #1a120b;
+  background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.07' stroke-width='1'%3E%3Ccircle cx='36' cy='18' r='14'/%3E%3Ccircle cx='36' cy='54' r='14'/%3E%3Ccircle cx='18' cy='36' r='14'/%3E%3Ccircle cx='54' cy='36' r='14'/%3E%3Ccircle cx='36' cy='36' r='4'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.bg-parang-subtle {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 60L60 0M-15 15L15 -15M45 75L75 45' stroke='%23b68d23' stroke-opacity='0.08' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes softGlow {
+  0%, 100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-soft-glow {
+  animation: softGlow 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-soft-glow {
+    animation: none;
+  }
+}
+
+/* ---------- Gunungan wayang: muncul, bergoyang, lalu masuk ---------- */
+.gunungan-slot {
+  position: fixed;
+  bottom: 0;
+  z-index: 0;
+  pointer-events: none;
+  height: min(78dvh, 640px);
+  aspect-ratio: 240 / 420;
+  transform-origin: 50% 100%;
+}
+
+.gunungan-slot--left {
+  left: -2%;
+  animation: gunungan-in-left 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gunungan-slot--right {
+  right: -2%;
+  animation: gunungan-in-right 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.gunungan-sway {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 96%;
+  animation: gunungan-sway 4.6s ease-in-out 1.6s infinite;
+}
+
+.gunungan-slot--right .gunungan-sway {
+  animation-delay: 2.4s;
+  animation-direction: reverse;
+}
+
+.gunungan-slot--left.is-entering {
+  animation: gunungan-enter-left 1.5s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.gunungan-slot--right.is-entering {
+  animation: gunungan-enter-right 1.5s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.gunungan-slot.is-entering .gunungan-sway {
+  animation: none;
+}
+
+.gate-card.is-entering {
+  animation: gate-card-out 1s cubic-bezier(0.55, 0, 0.7, 0.2) forwards;
+}
+
+.gate-scene.is-entering {
+  animation: gate-scene-zoom 1.7s ease-in forwards;
+}
+
+@keyframes gunungan-in-left {
+  from { opacity: 0; transform: translateX(-110%) rotate(-8deg); }
+  60% { opacity: 1; }
+  to { opacity: 1; transform: translateX(0) rotate(0); }
+}
+
+@keyframes gunungan-in-right {
+  from { opacity: 0; transform: translateX(110%) rotate(8deg); }
+  60% { opacity: 1; }
+  to { opacity: 1; transform: translateX(0) rotate(0); }
+}
+
+@keyframes gunungan-sway {
+  0%, 100% { transform: rotate(-3.2deg) translateY(0); }
+  50% { transform: rotate(3.2deg) translateY(-6px); }
+}
+
+@keyframes gunungan-enter-left {
+  0% { opacity: 1; transform: translateX(0) scale(1); }
+  55% { opacity: 1; transform: translateX(calc(50vw - 50% + 4%)) scale(1.05); }
+  100% { opacity: 0; transform: translateX(calc(50vw - 50% + 4%)) scale(2.6); }
+}
+
+@keyframes gunungan-enter-right {
+  0% { opacity: 1; transform: translateX(0) scale(1); }
+  55% { opacity: 1; transform: translateX(calc(-50vw + 50% - 4%)) scale(1.05); }
+  100% { opacity: 0; transform: translateX(calc(-50vw + 50% - 4%)) scale(2.6); }
+}
+
+@keyframes gate-card-out {
+  to { opacity: 0; transform: scale(0.88) translateY(-12px); filter: blur(4px); }
+}
+
+@keyframes gate-scene-zoom {
+  0% { opacity: 1; transform: scale(1); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.25); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gunungan-slot,
+  .gunungan-sway,
+  .gate-card.is-entering,
+  .gate-scene.is-entering {
+    animation: none !important;
+  }
+}
+
+/* ---------- Mobile: gunungan di kiri/kanan layar, di belakang kartu blur ---------- */
+@media (max-width: 639px) {
+  .gunungan-slot {
+    height: 66dvh;
+    max-height: 560px;
+    bottom: 6dvh;
+  }
+
+  .gunungan-slot--left {
+    left: -20%;
+  }
+
+  .gunungan-slot--right {
+    right: -20%;
+  }
+
+  .gate-card {
+    max-width: 19.5rem !important;
+    background-color: rgba(35, 23, 14, 0.55) !important;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+}
