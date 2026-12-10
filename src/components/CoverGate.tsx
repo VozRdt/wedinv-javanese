@@ -1,12 +1,19 @@
 ﻿import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { CalendarHeart, Sparkles } from 'lucide-react';
 import { WEDDING_CONFIG } from '../config/weddingConfig';
-import { BatikDivider, GununganEmblem, GununganWayang, KeratonCard } from './JavaneseOrnaments';
+import {
+  BatikDivider,
+  GununganEmblem,
+  GununganWayang,
+  KeratonCard,
+  MelatiGarland,
+} from './JavaneseOrnaments';
 
 const ENTER_ANIMATION_MS = 1500;
 
 interface CoverGateProps {
   initialGuestName?: string;
+  onStartAudio?: () => void;
   onEnter: (guestName: string) => void;
 }
 
@@ -15,7 +22,7 @@ interface CoverGateProps {
  * Menampilkan nama kedua mempelai, tanggal pernikahan, kolom pengisian nama tamu,
  * serta tombol "Hadir" di bawahnya untuk masuk ke isi undangan.
  */
-export function CoverGate({ initialGuestName = '', onEnter }: CoverGateProps) {
+export function CoverGate({ initialGuestName = '', onStartAudio, onEnter }: CoverGateProps) {
   const [name, setName] = useState(initialGuestName);
   const [error, setError] = useState('');
   const [isEntering, setIsEntering] = useState(false);
@@ -34,6 +41,8 @@ export function CoverGate({ initialGuestName = '', onEnter }: CoverGateProps) {
       return;
     }
     setError('');
+    // Mulai audio langsung dalam gestur klik agar tidak diblokir autoplay di iPhone/iOS Safari
+    onStartAudio?.();
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     setIsEntering(true);
     timerRef.current = window.setTimeout(() => onEnter(trimmed), reduced ? 0 : ENTER_ANIMATION_MS);
@@ -41,13 +50,15 @@ export function CoverGate({ initialGuestName = '', onEnter }: CoverGateProps) {
 
   return (
     <main className="relative overflow-hidden bg-[#120C07]">
+      <div className="grain-overlay" aria-hidden="true" />
       <div className={`gate-scene bg-kawung-pattern relative${isEntering ? ' is-entering' : ''}`}>
-      <div className="relative flex min-h-dvh overflow-x-hidden px-4 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-10">
-      {/* Cahaya radial hangat di belakang Gunungan */}
+      <div className="section-px relative flex min-h-svh overflow-x-hidden pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:py-12">
+      {/* Cahaya radial hangat & sinar pendopo di belakang Gunungan */}
       <div
         className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.16)_0%,rgba(26,18,11,0.4)_52%,rgba(18,12,7,0.95)_100%)]"
         aria-hidden="true"
       />
+      <div className="hero-rays pointer-events-none fixed inset-0" aria-hidden="true" />
 
       {/* Sepasang Gunungan muncul dari kiri & kanan layar, bergoyang, lalu masuk ke tengah */}
       <div className={`gunungan-slot gunungan-slot--left${isEntering ? ' is-entering' : ''}`} aria-hidden="true">
@@ -61,35 +72,58 @@ export function CoverGate({ initialGuestName = '', onEnter }: CoverGateProps) {
         </div>
       </div>
 
-      <KeratonCard className={`gate-card${isEntering ? ' is-entering' : ''} animate-fade-up relative z-10 m-auto w-full max-w-lg px-5 py-7 text-center sm:px-10 sm:py-12`}>
-        <div className="mx-auto flex flex-col items-center">
-          <GununganEmblem className="animate-soft-glow mb-2.5 h-16 w-12 sm:mb-4 sm:h-28 sm:w-20" />
+      {/* Lapisan blur latar belakang agar kartu undangan lebih fokus */}
+      <div
+        className={`gate-bg-blur pointer-events-none fixed inset-0 z-[5] transition-opacity duration-700${isEntering ? ' opacity-0' : ' opacity-100'}`}
+        aria-hidden="true"
+      />
 
-          <p className="text-[11px] font-semibold tracking-[0.26em] text-[#E5C366] uppercase sm:text-xs sm:tracking-[0.35em]">
+      {/* Roncen melati menjuntai di kedua sudut atas layar */}
+      <MelatiGarland className="garland-sway pointer-events-none fixed top-0 left-0 z-[6] h-40 w-auto sm:h-60" />
+      <MelatiGarland className="garland-sway garland-sway--alt pointer-events-none fixed top-0 right-0 z-[6] h-40 w-auto -scale-x-100 sm:h-60" />
+
+      <KeratonCard
+        shape="arch"
+        className={`gate-card${isEntering ? ' is-entering' : ''} animate-fade-up relative z-10 m-auto w-full max-w-lg px-6 pt-11 pb-7 text-center sm:px-11 sm:pt-20 sm:pb-11`}
+      >
+        <div className="mx-auto flex flex-col items-center">
+          <GununganEmblem className="animate-soft-glow mb-3 h-16 w-12 drop-shadow-[0_0_18px_rgba(212,175,55,0.35)] sm:mb-4 sm:h-24 sm:w-18" />
+
+          <p className="flex items-center gap-2.5 text-[10.5px] font-semibold tracking-[0.32em] text-[#E5C366] uppercase sm:text-xs sm:tracking-[0.38em]">
+            <span aria-hidden="true" className="h-px w-5 bg-[#D4AF37]/55 sm:w-8" />
             {WEDDING_CONFIG.openingLabel}
+            <span aria-hidden="true" className="h-px w-5 bg-[#D4AF37]/55 sm:w-8" />
           </p>
 
-          <h1 className="mt-2.5 bg-gradient-to-b from-[#FAF4E8] via-[#F3D98B] to-[#C59B27] bg-clip-text flex flex-col items-center text-[clamp(2rem,9vw,3.25rem)] leading-[1.1] font-semibold tracking-wide text-transparent sm:mt-4">
-            <span className="block">{WEDDING_CONFIG.couple.groom.shortName}</span>
-            <span className="block py-0.5 font-serif text-[clamp(1.4rem,5.5vw,2.25rem)] italic text-[#D4AF37]">
+          <h1 className="mt-3 flex flex-col items-center font-semibold sm:mt-4">
+            <span className="text-foil-shimmer block text-[clamp(2rem,9vw,3.3rem)] leading-[1.08] tracking-[0.06em]">
+              {WEDDING_CONFIG.couple.groom.shortName}
+            </span>
+            <span className="block font-script text-[clamp(2rem,8vw,3rem)] leading-[0.95] font-normal text-[#E5C366]">
               &amp;
             </span>
-            <span className="block">{WEDDING_CONFIG.couple.bride.shortName}</span>
+            <span className="text-foil-shimmer block text-[clamp(2rem,9vw,3.3rem)] leading-[1.08] tracking-[0.06em]">
+              {WEDDING_CONFIG.couple.bride.shortName}
+            </span>
           </h1>
 
-          <div className="mt-3 inline-flex max-w-full items-center gap-2 rounded-full border border-[#D4AF37]/35 bg-[#1A120B]/75 px-3.5 py-1.5 text-xs text-[#FAF4E8]/90 sm:mt-4 sm:px-4 sm:text-sm">
+          <div className="mt-4 inline-flex max-w-full items-center gap-2 text-[#FAF4E8]/90 sm:mt-5">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-[#D4AF37]/70" />
             <CalendarHeart className="h-4 w-4 shrink-0 text-[#D4AF37]" aria-hidden="true" />
-            <span className="font-serif text-sm tracking-wide sm:text-base">{WEDDING_CONFIG.displayDate}</span>
+            <span className="font-serif text-[1.05rem] font-medium tracking-wide italic sm:text-lg">
+              {WEDDING_CONFIG.displayDate}
+            </span>
+            <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-[#D4AF37]/70" />
           </div>
         </div>
 
         <BatikDivider className="my-4 sm:my-6" />
 
-        <form onSubmit={handleSubmit} className="space-y-4 text-left" noValidate>
+        <form onSubmit={handleSubmit} className="space-y-5 text-left" noValidate>
           <div>
             <label
               htmlFor="guest-name-input"
-              className="mb-2 block text-center text-xs font-medium text-[#FAF4E8]/85 sm:text-sm"
+              className="mb-2 block text-center font-serif text-[15px] leading-snug text-[#FAF4E8]/80 italic sm:text-base"
             >
               Kepada Yth. Bapak/Ibu/Saudara/i, silakan masukkan nama Anda:
             </label>
@@ -105,7 +139,7 @@ export function CoverGate({ initialGuestName = '', onEnter }: CoverGateProps) {
                 if (error) setError('');
               }}
               placeholder="Contoh: Budi Santoso"
-              className="min-h-[46px] w-full rounded-lg border border-[#D4AF37]/40 bg-[#140D07]/90 px-4 py-3 text-center text-base text-[#FAF4E8] placeholder:text-[#FAF4E8]/35 transition focus:border-[#E5C366] focus:ring-2 focus:ring-[#D4AF37]/30 focus:outline-none"
+              className="min-h-[48px] w-full appearance-none rounded-none border-0 border-b border-[#D4AF37]/45 bg-transparent px-2 py-2.5 text-center font-serif text-lg text-[#FAF4E8] placeholder:text-[#FAF4E8]/30 transition focus:border-[#F3D98B] focus:shadow-[0_1px_0_0_#F3D98B] focus:outline-none"
               aria-invalid={Boolean(error)}
               aria-describedby={error ? 'guest-name-error' : undefined}
             />
@@ -122,15 +156,20 @@ export function CoverGate({ initialGuestName = '', onEnter }: CoverGateProps) {
 
           <button
             type="submit"
-            className="group relative flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#B68D23] via-[#D4AF37] to-[#E5C366] px-6 py-3.5 text-base font-bold tracking-[0.18em] text-[#1A120B] uppercase shadow-[0_8px_28px_rgba(212,175,55,0.3)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C366] active:scale-[0.99]"
+            className="group relative flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-[#A87F1F] via-[#E2C062] to-[#A87F1F] px-6 py-3.5 font-display text-sm font-bold tracking-[0.32em] text-[#1A120B] uppercase shadow-[0_12px_30px_-8px_rgba(212,175,55,0.55)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C366] active:scale-[0.99]"
           >
-            <Sparkles className="h-4 w-4 transition-transform group-hover:rotate-12" aria-hidden="true" />
-            <span>Hadir</span>
+            <span aria-hidden="true" className="pointer-events-none absolute inset-[3px] rounded-full border border-[#1A120B]/25" />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/4 -skew-x-12 bg-white/35 opacity-0 blur-sm transition-all duration-700 group-hover:left-[110%] group-hover:opacity-100"
+            />
+            <Sparkles className="relative h-4 w-4 transition-transform group-hover:rotate-12" aria-hidden="true" />
+            <span className="relative">Hadir</span>
           </button>
         </form>
 
-        <p className="mt-5 font-serif text-sm italic text-[#FAF4E8]/60">
-          Tekan tombol Hadir untuk membuka undangan &amp; memutar alunan gamelan pengiring.
+        <p className="mt-5 text-center font-serif text-sm text-[#FAF4E8]/55 italic">
+          Tekan tombol Hadir untuk membuka undangan &amp; memutar musik pengiring.
         </p>
       </KeratonCard>
       </div>

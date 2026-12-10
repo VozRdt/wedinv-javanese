@@ -206,68 +206,367 @@ export function GununganWayang({ className = '' }: { className?: string }) {
   );
 }
 
+const KAWUNG_ANGLES = [45, 135, 225, 315];
+
 /**
- * Pembatas antar-bagian dengan motif simetris emas khas ukiran Jawa.
+ * Bunga kawung kecil (empat kelopak) sebagai aksen/penanda.
+ */
+export function KawungMark({ size = 16, className = '' }: { size?: number; className?: string }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="-10 -10 20 20"
+      fill="none"
+      className={className}
+      aria-hidden="true"
+    >
+      {KAWUNG_ANGLES.map((deg) => (
+        <ellipse
+          key={deg}
+          cx="0"
+          cy="-4.6"
+          rx="2.7"
+          ry="4.3"
+          transform={`rotate(${deg})`}
+          fill="#D4AF37"
+          fillOpacity="0.22"
+          stroke="#E5C366"
+          strokeWidth="0.9"
+        />
+      ))}
+      <circle r="1.3" fill="#F3D98B" />
+    </svg>
+  );
+}
+
+/**
+ * Pembatas antar-bagian: garis emas, belah ketupat, dan bunga kawung di tengah.
  */
 export function BatikDivider({ className = '' }: { className?: string }) {
   return (
-    <div className={`flex items-center justify-center gap-3 py-2 ${className}`} aria-hidden="true">
+    <div className={`flex items-center justify-center gap-2 py-2 ${className}`} aria-hidden="true">
       <div
         data-divider-line
-        className="h-px w-16 origin-right bg-gradient-to-r from-transparent to-[#D4AF37]/70 sm:w-28"
+        className="h-px w-14 origin-right bg-gradient-to-r from-transparent via-[#D4AF37]/35 to-[#D4AF37]/80 sm:w-24"
       />
-      <svg data-divider-crest width="36" height="20" viewBox="0 0 36 20" fill="none">
-        <path
-          d="M18 2L24 10L18 18L12 10L18 2Z"
-          stroke="#D4AF37"
-          strokeWidth="1.4"
-          fill="#D4AF37"
-          fillOpacity="0.2"
-        />
-        <circle cx="5" cy="10" r="2" fill="#D4AF37" fillOpacity="0.7" />
-        <circle cx="31" cy="10" r="2" fill="#D4AF37" fillOpacity="0.7" />
+      <svg data-divider-crest width="72" height="20" viewBox="0 0 72 20" fill="none">
+        <circle cx="3" cy="10" r="1.2" fill="#D4AF37" fillOpacity="0.55" />
+        <path d="M8 10h9" stroke="#D4AF37" strokeOpacity="0.55" strokeWidth="0.9" />
+        <path d="M17 10l3-3 3 3-3 3z" fill="#D4AF37" fillOpacity="0.6" />
+        <g transform="translate(36 10)">
+          {KAWUNG_ANGLES.map((deg) => (
+            <ellipse
+              key={deg}
+              cx="0"
+              cy="-4.4"
+              rx="2.6"
+              ry="4.1"
+              transform={`rotate(${deg})`}
+              fill="#D4AF37"
+              fillOpacity="0.18"
+              stroke="#E5C366"
+              strokeWidth="0.9"
+            />
+          ))}
+          <circle r="1.25" fill="#F3D98B" />
+        </g>
+        <path d="M55 10l-3-3-3 3 3 3z" fill="#D4AF37" fillOpacity="0.6" />
+        <path d="M55 10h9" stroke="#D4AF37" strokeOpacity="0.55" strokeWidth="0.9" />
+        <circle cx="69" cy="10" r="1.2" fill="#D4AF37" fillOpacity="0.55" />
       </svg>
       <div
         data-divider-line
-        className="h-px w-16 origin-left bg-gradient-to-l from-transparent to-[#D4AF37]/70 sm:w-28"
+        className="h-px w-14 origin-left bg-gradient-to-l from-transparent via-[#D4AF37]/35 to-[#D4AF37]/80 sm:w-24"
       />
     </div>
   );
 }
 
 /**
- * Bingkai kartu berornamen sudut keraton emas.
+ * Ornamen sudut kartu: dua garis lengkung dengan belah ketupat kecil.
+ */
+function CornerMark({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      data-keraton-corner
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className={`pointer-events-none absolute h-5 w-5 text-[#D4AF37] ${className}`}
+    >
+      <path
+        d="M1.5 22.5V9.5C1.5 5.1 5.1 1.5 9.5 1.5h13"
+        stroke="currentColor"
+        strokeOpacity="0.8"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M5.5 22.5V11.5c0-3.3 2.7-6 6-6h11"
+        stroke="currentColor"
+        strokeOpacity="0.35"
+        strokeWidth="0.9"
+        strokeLinecap="round"
+      />
+      <path d="M10 10l2.2-2.2 2.2 2.2-2.2 2.2z" fill="currentColor" fillOpacity="0.75" />
+    </svg>
+  );
+}
+
+/**
+ * Bingkai kartu keraton: garis emas ganda dengan ornamen sudut.
+ * `shape="arch"` membentuk kartu seperti pintu gapura melengkung.
  */
 export function KeratonCard({
   children,
   className = '',
+  shape = 'rounded',
   ...rest
 }: {
   children: ReactNode;
   className?: string;
+  shape?: 'rounded' | 'arch';
 } & HTMLAttributes<HTMLDivElement>) {
+  const isArch = shape === 'arch';
+  const radius = isArch ? 'rounded-b-2xl rounded-t-[10rem] sm:rounded-t-[16rem]' : 'rounded-2xl';
+
   return (
     <div
       {...rest}
-      className={`relative rounded-xl border border-[#D4AF37]/30 bg-[#23170E]/85 backdrop-blur-sm shadow-[0_18px_50px_rgba(0,0,0,0.45)] ${className}`}
+      className={`relative border border-[#D4AF37]/35 bg-gradient-to-b from-[#26190F]/95 via-[#1F150C]/95 to-[#170F08]/95 shadow-[0_30px_60px_-28px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(243,217,139,0.08)] backdrop-blur-sm ${radius} ${className}`}
     >
       <span
-        data-keraton-corner
-        className="pointer-events-none absolute top-2 left-2 h-4 w-4 rounded-tl-sm border-t-2 border-l-2 border-[#D4AF37]/70"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-[6px] rounded-[inherit] border border-[#D4AF37]/15"
       />
-      <span
-        data-keraton-corner
-        className="pointer-events-none absolute top-2 right-2 h-4 w-4 rounded-tr-sm border-t-2 border-r-2 border-[#D4AF37]/70"
-      />
-      <span
-        data-keraton-corner
-        className="pointer-events-none absolute bottom-2 left-2 h-4 w-4 rounded-bl-sm border-b-2 border-l-2 border-[#D4AF37]/70"
-      />
-      <span
-        data-keraton-corner
-        className="pointer-events-none absolute right-2 bottom-2 h-4 w-4 rounded-br-sm border-r-2 border-b-2 border-[#D4AF37]/70"
-      />
+      {isArch ? (
+        <span
+          data-keraton-corner
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-[13px] left-1/2 -translate-x-1/2 rounded-full bg-[#1F150C] p-1"
+        >
+          <KawungMark size={18} />
+        </span>
+      ) : (
+        <>
+          <CornerMark className="top-2 left-2" />
+          <CornerMark className="top-2 right-2 rotate-90" />
+        </>
+      )}
+      <CornerMark className="right-2 bottom-2 rotate-180" />
+      <CornerMark className="bottom-2 left-2 -rotate-90" />
       {children}
+    </div>
+  );
+}
+
+const GARLAND_STRANDS = [
+  { x: 7, end: 168 },
+  { x: 21, end: 118 },
+  { x: 35, end: 192 },
+  { x: 49, end: 96 },
+  { x: 63, end: 142 },
+  { x: 77, end: 74 },
+];
+
+/**
+ * Roncen melati: untaian kuntum melati yang menjuntai dari tali emas.
+ */
+export function MelatiGarland({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 84 210" fill="none" className={className} aria-hidden="true">
+      <path d="M0 4Q42 22 84 4" stroke="#D4AF37" strokeOpacity="0.75" strokeWidth="1.3" />
+      <path d="M0 8Q42 26 84 8" stroke="#D4AF37" strokeOpacity="0.3" strokeWidth="0.8" />
+      {GARLAND_STRANDS.map(({ x, end }, strandIndex) => {
+        const t = x / 84;
+        const start = 4 + 36 * t * (1 - t);
+        const count = Math.max(2, Math.floor((end - start - 8) / 13));
+        return (
+          <g key={x}>
+            <line
+              x1={x}
+              y1={start}
+              x2={x}
+              y2={end}
+              stroke="#E5C366"
+              strokeOpacity="0.35"
+              strokeWidth="0.7"
+            />
+            {Array.from({ length: count }, (_, i) => {
+              const cy = start + 9 + i * 13;
+              const isFlower = (i + strandIndex) % 3 === 0;
+              return (
+                <g key={i} transform={`translate(${x} ${cy})`}>
+                  {isFlower ? (
+                    <>
+                      {[0, 72, 144, 216, 288].map((deg) => (
+                        <ellipse
+                          key={deg}
+                          cx="0"
+                          cy="-2.3"
+                          rx="1.5"
+                          ry="2.3"
+                          transform={`rotate(${deg})`}
+                          fill="#FBF6EA"
+                          fillOpacity="0.95"
+                        />
+                      ))}
+                      <circle r="0.9" fill="#E5C366" />
+                    </>
+                  ) : (
+                    <>
+                      <ellipse rx="2.1" ry="3.4" fill="#F7F0DF" fillOpacity="0.9" />
+                      <path d="M0-3.4v6.8" stroke="#D9CBA6" strokeWidth="0.5" />
+                    </>
+                  )}
+                </g>
+              );
+            })}
+            <circle cx={x} cy={end + 2} r="1.6" fill="#D4AF37" />
+            <path d={`M${x - 2} ${end + 4}h4l-2 7z`} fill="#D4AF37" fillOpacity="0.8" />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+/**
+ * Ornamen sudut bersulur (tendril) dengan bunga kawung, untuk bingkai bagian.
+ * Bentuk dasar menghadap kiri-atas; putar untuk sudut lainnya.
+ */
+export function SulurCorner({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 120 120" fill="none" className={className} aria-hidden="true">
+      <path
+        d="M2 118V34C2 16.3 16.3 2 34 2h84"
+        stroke="#D4AF37"
+        strokeOpacity="0.6"
+        strokeWidth="1.2"
+      />
+      <path
+        d="M10 118V40c0-16.6 13.4-30 30-30h78"
+        stroke="#D4AF37"
+        strokeOpacity="0.22"
+        strokeWidth="0.8"
+      />
+      <path
+        d="M34 2c0 14-9 24-21 24-7 0-11-5-9-10 2-5 9-5 10 0 1 3-2 5-4 4"
+        stroke="#E5C366"
+        strokeOpacity="0.75"
+        strokeWidth="1"
+        strokeLinecap="round"
+      />
+      <path
+        d="M2 34c14 0 24 9 24 21 0 7-5 11-10 9-5-2-5-9 0-10 3-1 5 2 4 4"
+        stroke="#E5C366"
+        strokeOpacity="0.75"
+        strokeWidth="1"
+        strokeLinecap="round"
+      />
+      <path
+        d="M46 10c10-6 20-3 24 6-10 4-19 1-24-6z"
+        fill="#D4AF37"
+        fillOpacity="0.18"
+        stroke="#D4AF37"
+        strokeOpacity="0.5"
+        strokeWidth="0.7"
+      />
+      <path
+        d="M10 46c-6 10-3 20 6 24 4-10 1-19-6-24z"
+        fill="#D4AF37"
+        fillOpacity="0.18"
+        stroke="#D4AF37"
+        strokeOpacity="0.5"
+        strokeWidth="0.7"
+      />
+      <circle cx="82" cy="10" r="1.6" fill="#D4AF37" fillOpacity="0.7" />
+      <circle cx="93" cy="10" r="1.1" fill="#D4AF37" fillOpacity="0.5" />
+      <circle cx="10" cy="82" r="1.6" fill="#D4AF37" fillOpacity="0.7" />
+      <circle cx="10" cy="93" r="1.1" fill="#D4AF37" fillOpacity="0.5" />
+      <g transform="translate(34 34)">
+        {KAWUNG_ANGLES.map((deg) => (
+          <ellipse
+            key={deg}
+            cx="0"
+            cy="-4"
+            rx="2.3"
+            ry="3.6"
+            transform={`rotate(${deg})`}
+            fill="#D4AF37"
+            fillOpacity="0.25"
+            stroke="#E5C366"
+            strokeOpacity="0.8"
+            strokeWidth="0.8"
+          />
+        ))}
+        <circle r="1.1" fill="#F3D98B" />
+      </g>
+    </svg>
+  );
+}
+
+/**
+ * Judul bagian bergaya editorial: nomor romawi, label, judul, subjudul,
+ * dan teks latar aksara sambung yang samar.
+ */
+export function SectionHeading({
+  index,
+  eyebrow,
+  title,
+  subtitle,
+  watermark,
+  className = '',
+}: {
+  index?: string;
+  eyebrow: string;
+  title?: ReactNode;
+  subtitle?: ReactNode;
+  watermark?: string;
+  className?: string;
+}) {
+  return (
+    <div data-reveal="royal-header" className={`relative text-center ${className}`}>
+      {watermark && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 font-script text-[clamp(4rem,18vw,9rem)] leading-none whitespace-nowrap text-[#D4AF37]/[0.07] select-none sm:top-6"
+        >
+          {watermark}
+        </span>
+      )}
+      <div className="relative flex flex-col items-center">
+        {index && (
+          <span className="font-display text-xs tracking-[0.4em] text-[#D4AF37]/75">{index}</span>
+        )}
+        <span
+          aria-hidden="true"
+          className="my-2 h-6 w-px bg-gradient-to-b from-[#D4AF37]/0 via-[#D4AF37]/55 to-[#D4AF37]/0 sm:my-3 sm:h-8"
+        />
+        <p
+          data-header-eyebrow
+          className="inline-flex items-center gap-2.5 text-[10.5px] font-semibold tracking-[0.3em] text-[#D4AF37] uppercase sm:text-xs sm:tracking-[0.32em]"
+        >
+          <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 border border-[#D4AF37]/70" />
+          {eyebrow}
+          <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 border border-[#D4AF37]/70" />
+        </p>
+        {title && (
+          <h2 className="mt-2.5 text-[clamp(1.75rem,6.2vw,3rem)] leading-[1.15] font-semibold tracking-[0.03em] text-[#FAF4E8] sm:mt-3">
+            {title}
+          </h2>
+        )}
+        {subtitle && (
+          <p
+            data-header-subtitle
+            className="mx-auto mt-3 max-w-xl font-serif text-[1.05rem] leading-relaxed text-[#FAF4E8]/72 italic sm:mt-4 sm:text-xl"
+          >
+            {subtitle}
+          </p>
+        )}
+        <BatikDivider className="mt-3.5 sm:mt-5" />
+      </div>
     </div>
   );
 }

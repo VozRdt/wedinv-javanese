@@ -5,6 +5,7 @@
   --font-display: "Cinzel", Georgia, serif;
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-script: "Pinyon Script", "Cormorant Garamond", cursive;
   --color-sogan-950: #120c07;
   --color-sogan-900: #1a120b;
   --color-sogan-800: #271b11;
@@ -20,41 +21,68 @@
 @layer base {
   html {
     overflow-x: clip;
+    scroll-padding-top: 4.5rem;
     -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #1a120b;
+    background-color: #140d08;
     color: #faf4e8;
     overflow-x: clip;
     overscroll-behavior-y: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: rgba(212, 175, 55, 0.16);
   }
 
   button,
-  a {
+  a,
+  input,
+  textarea,
+  select {
     touch-action: manipulation;
   }
 
   h1, h2, h3 {
     font-family: var(--font-display);
   }
+
+  ::selection {
+    background: rgba(212, 175, 55, 0.3);
+    color: #faf4e8;
+  }
 }
 
+/* Padding horizontal proporsional & aman untuk notch / safe-area iPhone & Android */
+.section-px {
+  padding-left: max(1.375rem, env(safe-area-inset-left));
+  padding-right: max(1.375rem, env(safe-area-inset-right));
+}
+
+@media (min-width: 640px) {
+  .section-px {
+    padding-left: max(2rem, env(safe-area-inset-left));
+    padding-right: max(2rem, env(safe-area-inset-right));
+  }
+}
+
+/* ---------- Navigasi ---------- */
 .nav-scroll-mask {
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0,
-    #000 16px,
-    #000 calc(100% - 16px),
+    #000 24px,
+    #000 calc(100% - 24px),
     transparent 100%
   );
   mask-image: linear-gradient(
     to right,
     transparent 0,
-    #000 16px,
-    #000 calc(100% - 16px),
+    #000 24px,
+    #000 calc(100% - 24px),
     transparent 100%
   );
 }
@@ -75,6 +103,7 @@
   display: none;
 }
 
+/* ---------- Motif kain & tekstur ---------- */
 .bg-kawung-pattern {
   background-color: #1a120b;
   background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.07' stroke-width='1'%3E%3Ccircle cx='36' cy='18' r='14'/%3E%3Ccircle cx='36' cy='54' r='14'/%3E%3Ccircle cx='18' cy='36' r='14'/%3E%3Ccircle cx='54' cy='36' r='14'/%3E%3Ccircle cx='36' cy='36' r='4'/%3E%3C/g%3E%3C/svg%3E");
@@ -84,6 +113,116 @@
   background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 60L60 0M-15 15L15 -15M45 75L75 45' stroke='%23b68d23' stroke-opacity='0.08' stroke-width='1.5'/%3E%3C/svg%3E");
 }
 
+/* Kisi tenun songket: belah ketupat bertingkat dengan titik emas */
+.bg-songket {
+  background-image: url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.08'%3E%3Cpath d='M28 2 54 28 28 54 2 28Z'/%3E%3Cpath d='M28 15 41 28 28 41 15 28Z'/%3E%3C/g%3E%3Cg fill='%23d4af37' fill-opacity='0.14'%3E%3Ccircle cx='28' cy='28' r='1.6'/%3E%3Ccircle cx='0' cy='0' r='1.6'/%3E%3Ccircle cx='56' cy='0' r='1.6'/%3E%3Ccircle cx='0' cy='56' r='1.6'/%3E%3Ccircle cx='56' cy='56' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Butiran film halus agar warna tidak terasa "datar digital" */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  opacity: 0.065;
+  transform: translateZ(0);
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* Kertas surat gading untuk form ucapan */
+.paper-texture {
+  background-color: #f3e6cc;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 250, 238, 0.7), transparent 70%),
+    radial-gradient(ellipse 90% 70% at 50% 110%, rgba(140, 98, 38, 0.24), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.3 0 0 0 0 0.14 0.7 0 0 0 -0.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+
+/* Baris bergaris seperti kertas surat */
+.lined-paper {
+  background-image: linear-gradient(
+    to bottom,
+    transparent calc(1.75rem - 1px),
+    rgba(156, 122, 46, 0.3) calc(1.75rem - 1px),
+    rgba(156, 122, 46, 0.3) 1.75rem
+  );
+  background-size: 100% 1.75rem;
+  background-attachment: local;
+  line-height: 1.75rem;
+}
+
+/* ---------- Tipografi emas (kompatibel iOS Safari & Android Chrome) ---------- */
+.text-foil,
+.text-foil-shimmer {
+  background-image: linear-gradient(
+    100deg,
+    #b8892a 0%,
+    #f7e2a1 22%,
+    #d4af37 40%,
+    #fff3c4 52%,
+    #c79a2e 70%,
+    #f3d98b 100%
+  );
+  background-size: 200% 100%;
+  background-position: 30% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.text-foil-shimmer {
+  animation: foil-shimmer 9s ease-in-out infinite;
+}
+
+@keyframes foil-shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.text-outline-gold {
+  -webkit-text-stroke: 1px rgba(212, 175, 55, 0.55);
+  color: transparent;
+}
+
+/* Sinar keemasan dari atas (pendopo) */
+.hero-rays {
+  background: repeating-conic-gradient(
+    from 180deg at 50% -8%,
+    rgba(243, 217, 139, 0.075) 0deg 2.5deg,
+    transparent 2.5deg 11deg
+  );
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 0%, transparent 72%);
+}
+
+/* Kartu tiket dengan lubang sobekan halus (anti-aliased di Retina iOS & Android) */
+.ticket-notch {
+  --notch: 8.25rem;
+  -webkit-mask:
+    radial-gradient(circle 13px at 0 var(--notch), rgba(0, 0, 0, 0) 12.2px, #000 13.2px) left / 51% 100% no-repeat,
+    radial-gradient(circle 13px at 100% var(--notch), rgba(0, 0, 0, 0) 12.2px, #000 13.2px) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 13px at 0 var(--notch), rgba(0, 0, 0, 0) 12.2px, #000 13.2px) left / 51% 100% no-repeat,
+    radial-gradient(circle 13px at 100% var(--notch), rgba(0, 0, 0, 0) 12.2px, #000 13.2px) right / 51% 100% no-repeat;
+}
+
+@media (min-width: 768px) {
+  .ticket-notch {
+    --notch: 13rem;
+    -webkit-mask:
+      radial-gradient(circle 13px at var(--notch) 0, rgba(0, 0, 0, 0) 12.2px, #000 13.2px) top / 100% 51% no-repeat,
+      radial-gradient(circle 13px at var(--notch) 100%, rgba(0, 0, 0, 0) 12.2px, #000 13.2px) bottom / 100% 51% no-repeat;
+    mask:
+      radial-gradient(circle 13px at var(--notch) 0, rgba(0, 0, 0, 0) 12.2px, #000 13.2px) top / 100% 51% no-repeat,
+      radial-gradient(circle 13px at var(--notch) 100%, rgba(0, 0, 0, 0) 12.2px, #000 13.2px) bottom / 100% 51% no-repeat;
+  }
+}
+
+/* ---------- Animasi ---------- */
 @keyframes fadeSlideUp {
   from {
     opacity: 0;
@@ -114,9 +253,52 @@
   animation: softGlow 4s ease-in-out infinite;
 }
 
+/* Roncen melati yang bergoyang pelan */
+.garland-sway {
+  transform-origin: 50% 0;
+  animation: garland-sway 7s ease-in-out infinite;
+}
+
+.garland-sway--alt {
+  animation-delay: -3.5s;
+}
+
+@keyframes garland-sway {
+  0%, 100% { transform: rotate(1.4deg); }
+  50% { transform: rotate(-1.4deg); }
+}
+
+/* Tombol musik: cincin berputar & equalizer */
+.spin-slow {
+  animation: spin-slow 12s linear infinite;
+}
+
+.spin-slow.is-paused {
+  animation-play-state: paused;
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+.eq-bar {
+  height: 100%;
+  transform-origin: bottom;
+  animation: eq-bounce 1s ease-in-out infinite;
+}
+
+@keyframes eq-bounce {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-up,
-  .animate-soft-glow {
+  .animate-soft-glow,
+  .text-foil-shimmer,
+  .garland-sway,
+  .spin-slow,
+  .eq-bar {
     animation: none;
   }
 }
@@ -164,6 +346,12 @@
 
 .gunungan-slot.is-entering .gunungan-sway {
   animation: none;
+}
+
+.gate-bg-blur {
+  background-color: rgba(18, 12, 7, 0.22);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 
 .gate-card.is-entering {
@@ -225,9 +413,9 @@
 /* ---------- Mobile: gunungan di kiri/kanan layar, di belakang kartu blur ---------- */
 @media (max-width: 639px) {
   .gunungan-slot {
-    height: 66dvh;
-    max-height: 560px;
-    bottom: 6dvh;
+    height: 64svh;
+    max-height: 540px;
+    bottom: 5svh;
   }
 
   .gunungan-slot--left {
@@ -239,8 +427,8 @@
   }
 
   .gate-card {
-    max-width: 19.5rem !important;
-    background-color: rgba(35, 23, 14, 0.55) !important;
+    max-width: min(22.5rem, calc(100vw - 2.75rem)) !important;
+    background-image: linear-gradient(to bottom, rgba(38, 25, 15, 0.78), rgba(23, 15, 8, 0.84)) !important;
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
   }

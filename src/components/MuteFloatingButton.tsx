@@ -6,8 +6,11 @@ interface MuteFloatingButtonProps {
   onToggleMute: () => void;
 }
 
+const EQ_DELAYS = ['0s', '-0.4s', '-0.2s', '-0.6s'];
+
 /**
- * Tombol Mute/Unmute mengambang untuk musik latar undangan.
+ * Tombol Mute/Unmute mengambang bergaya piringan gamelan:
+ * cincin emas berputar dan equalizer kecil saat musik menyala.
  */
 export function MuteFloatingButton({
   isMuted,
@@ -21,16 +24,37 @@ export function MuteFloatingButton({
       aria-pressed={isMuted}
       aria-label={isMuted ? 'Nyalakan suara musik latar' : 'Bisukan musik latar'}
       title={audioTitle}
-      className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex min-h-[44px] min-w-[44px] cursor-pointer items-center gap-2 rounded-full border border-[#D4AF37]/50 bg-[#1A120B]/92 px-3.5 py-2.5 text-xs font-semibold tracking-wider text-[#FAF4E8] shadow-[0_10px_30px_rgba(0,0,0,0.55)] backdrop-blur-md transition hover:border-[#E5C366] hover:bg-[#271B11] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C366] sm:right-[max(1.5rem,env(safe-area-inset-right))] sm:bottom-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-4"
+      className="group fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border border-[#D4AF37]/55 bg-[#140D08]/92 py-1 pr-3.5 pl-1 text-[10.5px] font-semibold tracking-[0.16em] text-[#FAF4E8] shadow-[0_14px_34px_-8px_rgba(0,0,0,0.8)] backdrop-blur-md transition hover:border-[#E5C366] hover:bg-[#241709] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C366] sm:right-[max(1.5rem,env(safe-area-inset-right))] sm:bottom-[max(1.5rem,env(safe-area-inset-bottom))] sm:min-h-[48px] sm:gap-2.5 sm:py-1.5 sm:pr-4 sm:pl-1.5 sm:text-[11px] sm:tracking-[0.18em]"
     >
+      <span className="relative flex h-8 w-8 shrink-0 items-center justify-center sm:h-9 sm:w-9">
+        <span
+          aria-hidden="true"
+          className={`spin-slow absolute inset-0 rounded-full border border-dashed border-[#D4AF37]/70${
+            isMuted ? ' is-paused' : ''
+          }`}
+        />
+        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-b from-[#3A2814] to-[#1E130A] sm:h-7 sm:w-7">
+          {isMuted ? (
+            <VolumeX className="h-3.5 w-3.5 text-[#F5A89A]" aria-hidden="true" />
+          ) : (
+            <Volume2 className="h-3.5 w-3.5 text-[#E5C366]" aria-hidden="true" />
+          )}
+        </span>
+      </span>
+
       {isMuted ? (
-        <>
-          <VolumeX className="h-4 w-4 shrink-0 text-[#F5A89A]" aria-hidden="true" />
-          <span className="uppercase">Mute</span>
-        </>
+        <span className="uppercase">Mute</span>
       ) : (
         <>
-          <Volume2 className="h-4 w-4 shrink-0 animate-pulse text-[#E5C366]" aria-hidden="true" />
+          <span className="flex h-3.5 items-end gap-[2px]" aria-hidden="true">
+            {EQ_DELAYS.map((delay) => (
+              <span
+                key={delay}
+                className="eq-bar h-full w-[2px] rounded-full bg-[#E5C366]"
+                style={{ animationDelay: delay }}
+              />
+            ))}
+          </span>
           <span className="uppercase sm:hidden">Aktif</span>
           <span className="hidden uppercase sm:inline">Suara Aktif</span>
         </>

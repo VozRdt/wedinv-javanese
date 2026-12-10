@@ -1,9 +1,24 @@
 import { useEffect, useRef, useState } from 'react';
+import {
+  Link,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+  useParams,
+  useSearchParams,
+} from 'react-router-dom';
 import { CoverGate } from './components/CoverGate';
 import { CoupleProfileSection } from './components/CoupleProfileSection';
 import { EventDetailsSection } from './components/EventDetailsSection';
 import { HeroCountdownSection } from './components/HeroCountdownSection';
-import { BatikDivider, GununganEmblem, KeratonCard } from './components/JavaneseOrnaments';
+import {
+  BatikDivider,
+  GununganEmblem,
+  KeratonCard,
+  MelatiGarland,
+} from './components/JavaneseOrnaments';
 import { MuteFloatingButton } from './components/MuteFloatingButton';
 import { PreweddGallerySection } from './components/PreweddGallerySection';
 import { WishesLeaderboardSection } from './components/WishesLeaderboardSection';
@@ -11,42 +26,141 @@ import { WordsSection } from './components/WordsSection';
 import { WEDDING_CONFIG } from './config/weddingConfig';
 import { useBackgroundAudio } from './hooks/useBackgroundAudio';
 import { useLenisGsapReveal } from './hooks/useLenisGsapReveal';
-import { useWeddingStorage } from './hooks/useWeddingStorage';
+import {
+  useWeddingStorage,
+  type AddWishPayload,
+  type AttendanceSummary,
+} from './hooks/useWeddingStorage';
+import type { WishEntry } from './types/wedding';
 
-const NAV_LINKS = [
-  { href: '#beranda', label: 'Opening' },
-  { href: '#mempelai', label: 'Pernikahan' },
-  { href: '#detail-acara', label: 'Akad Nikah' },
-  { href: '#galeri-prewedd', label: 'Gallery' },
-  { href: '#kata-kata', label: 'Kata-Kata' },
-  { href: '#ucapan-doa', label: 'Doa & Ucapan' },
-  { href: '#terima-kasih', label: 'Terima Kasih' },
+interface NavLinkItem {
+  slug: string;
+  path: string;
+  sectionId: string;
+  label: string;
+}
+
+const NAV_LINKS: readonly NavLinkItem[] = [
+  { slug: '', path: '/undangan', sectionId: 'beranda', label: 'Opening' },
+  { slug: 'pernikahan', path: '/undangan/pernikahan', sectionId: 'mempelai', label: 'Pernikahan' },
+  { slug: 'akad-nikah', path: '/undangan/akad-nikah', sectionId: 'detail-acara', label: 'Akad Nikah' },
+  { slug: 'galeri', path: '/undangan/galeri', sectionId: 'galeri-prewedd', label: 'Gallery' },
+  { slug: 'kata-kata', path: '/undangan/kata-kata', sectionId: 'kata-kata', label: 'Kata-Kata' },
+  { slug: 'ucapan', path: '/undangan/ucapan', sectionId: 'ucapan-doa', label: 'Doa & Ucapan' },
+  { slug: 'terima-kasih', path: '/undangan/terima-kasih', sectionId: 'terima-kasih', label: 'Terima Kasih' },
 ];
 
-export function App() {
-  const [hasEntered, setHasEntered] = useState(false);
-  const [activeSection, setActiveSection] = useState('#beranda');
+const SECTION_SLUG_TO_ID: Record<string, string> = {
+  opening: 'beranda',
+  ...Object.fromEntries(NAV_LINKS.filter((item) => item.slug).map((item) => [item.slug, item.sectionId])),
+};
+
+function decodeGuestSlug(slug?: string): string {
+  if (!slug) return '';
+  try {
+    return decodeURIComponent(slug).replace(/[-_+]+/g, ' ').trim();
+  } catch {
+    return slug.replace(/[-_+]+/g, ' ').trim();
+  }
+}
+
+interface CoverGateRouteProps {
+  savedGuestName: string;
+  onStartAudio: () => void;
+  onEnter: (guestName: string) => void;
+}
+
+function CoverGateRoute({ savedGuestName, onStartAudio, onEnter }: CoverGateRouteProps) {
+  const { guestSlug } = useParams<{ guestSlug?: string }>();
+  const [searchParams] = useSearchParams();
+  const location = useLocation();
+
+  const guestFromUrl =
+    searchParams.get('to')?.trim() || decodeGuestSlug(guestSlug) || savedGuestName;
+
+  return (
+    <CoverGate
+      key={`${location.pathname}${location.search}`}
+      initialGuestName={guestFromUrl}
+      onStartAudio={onStartAudio}
+      onEnter={onEnter}
+    />
+  );
+}
+
+interface InvitationPageProps {
+  guestName: string;
+  saveGuestName: (name: string) => void;
+  wishes: WishEntry[];
+  topFiveLatestWishes: WishEntry[];
+  attendanceSummary: AttendanceSummary;
+  isLoadingWishes: boolean;
+  addWish: (payload: AddWishPayload) => Promise<void>;
+  isMuted: boolean;
+  toggleMute: () => void;
+}
+
+function InvitationPage({
+  guestName,
+  saveGuestName,
+  wishes,
+  topFiveLatestWishes,
+  attendanceSummary,
+  isLoadingWishes,
+  addWish,
+  isMuted,
+  toggleMute,
+}: InvitationPageProps) {
+  const { section } = useParams<{ section?: string }>();
+  const location = useLocation();
+  const [searchParams] = useSearchParams();
+  const queryGuestName = searchParams.get('to')?.trim() ?? '';
+  const effectiveGuestName = queryGuestName || guestName;
+
+  const isInvalidSection = Boolean(section && !SECTION_SLUG_TO_ID[section]);
+  const targetSectionId = section ? SECTION_SLUG_TO_ID[section] ?? 'beranda' : 'beranda';
+
+  const [activeSection, setActiveSection] = useState(targetSectionId);
   const mainContainerRef = useRef<HTMLDivElement | null>(null);
   const navRef = useRef<HTMLElement | null>(null);
-  const {
-    guestName,
-    saveGuestName,
-    wishes,
-    topFiveLatestWishes,
-    attendanceSummary,
-    addWish,
-  } = useWeddingStorage();
+  const hasMountedRef = useRef(false);
 
-  const { isMuted, startAudio, toggleMute } = useBackgroundAudio(WEDDING_CONFIG.audio.src);
-  useLenisGsapReveal(hasEntered, mainContainerRef);
+  const canRenderInvitation = Boolean(effectiveGuestName) && !isInvalidSection;
+  const { scrollToSection } = useLenisGsapReveal(canRenderInvitation, mainContainerRef);
 
   useEffect(() => {
-    if (!hasEntered) return;
+    if (queryGuestName && queryGuestName !== guestName) {
+      saveGuestName(queryGuestName);
+    }
+  }, [queryGuestName, guestName, saveGuestName]);
 
-    const sectionIds = NAV_LINKS.map((link) => link.href.slice(1));
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+  useEffect(() => {
+    if (!canRenderInvitation) return;
+
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      if (!section || targetSectionId === 'beranda') {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        setActiveSection('beranda');
+        return;
+      }
+      const rafId = window.requestAnimationFrame(() => {
+        setActiveSection(targetSectionId);
+        scrollToSection(targetSectionId);
+      });
+      return () => window.cancelAnimationFrame(rafId);
+    }
+
+    setActiveSection(targetSectionId);
+    scrollToSection(targetSectionId);
+  }, [canRenderInvitation, section, targetSectionId, location.key, scrollToSection]);
+
+  useEffect(() => {
+    if (!canRenderInvitation) return;
+
+    const elements = NAV_LINKS.map((link) => document.getElementById(link.sectionId)).filter(
+      (el): el is HTMLElement => el !== null,
+    );
 
     if (elements.length === 0) return;
 
@@ -56,7 +170,7 @@ export function App() {
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
         if (visible[0]?.target.id) {
-          setActiveSection(`#${visible[0].target.id}`);
+          setActiveSection(visible[0].target.id);
         }
       },
       {
@@ -70,13 +184,15 @@ export function App() {
     }
 
     return () => observer.disconnect();
-  }, [hasEntered]);
+  }, [canRenderInvitation]);
 
   useEffect(() => {
     const nav = navRef.current;
     if (!nav || window.innerWidth >= 768) return;
 
-    const activeLink = nav.querySelector<HTMLAnchorElement>(`a[href="${activeSection}"]`);
+    const activeLink = nav.querySelector<HTMLAnchorElement>(
+      `a[data-section-id="${activeSection}"]`,
+    );
     if (!activeLink) return;
 
     const targetLeft =
@@ -84,41 +200,43 @@ export function App() {
     nav.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
   }, [activeSection]);
 
-  const handleEnterInvitation = (enteredName: string) => {
-    saveGuestName(enteredName);
-    startAudio();
-    setHasEntered(true);
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  };
+  if (!effectiveGuestName) {
+    return <Navigate to="/" replace />;
+  }
 
-  if (!hasEntered) {
-    return <CoverGate initialGuestName={guestName} onEnter={handleEnterInvitation} />;
+  if (isInvalidSection) {
+    return <Navigate to="/undangan" replace />;
   }
 
   return (
     <div ref={mainContainerRef} className="min-h-dvh bg-[#1A120B] text-[#FAF4E8]">
+      <div className="grain-overlay" aria-hidden="true" />
       {/* Navigasi Responsif (Horizontal Scroll di HP dengan fade mask, Terpusat di Tablet/Desktop) */}
-      <header className="sticky top-0 z-30 border-b border-[#D4AF37]/20 bg-[#1A120B]/90 pt-[env(safe-area-inset-top)] backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-[#D4AF37]/25 bg-[#140D08]/88 pt-[env(safe-area-inset-top)] shadow-[0_10px_30px_-18px_rgba(0,0,0,0.9)] backdrop-blur-xl">
         <nav
           ref={navRef}
           aria-label="Navigasi Undangan"
-          className="no-scrollbar nav-scroll-mask mx-auto flex max-w-5xl snap-x snap-mandatory items-center gap-2 overflow-x-auto px-[max(1rem,env(safe-area-inset-left))] py-2 md:flex-wrap md:justify-center md:overflow-visible md:px-4 md:py-2.5"
+          className="no-scrollbar nav-scroll-mask mx-auto flex max-w-5xl snap-x snap-mandatory items-center gap-1.5 overflow-x-auto pl-[max(1.375rem,env(safe-area-inset-left))] pr-[max(1.375rem,env(safe-area-inset-right))] py-2 sm:gap-2 md:flex-wrap md:justify-center md:overflow-visible md:px-6 md:py-2.5"
         >
           {NAV_LINKS.map((link) => {
-            const isActive = activeSection === link.href;
+            const isActive = activeSection === link.sectionId;
             return (
-              <a
-                key={link.href}
-                href={link.href}
+              <Link
+                key={link.path}
+                to={link.path}
+                data-section-id={link.sectionId}
                 aria-current={isActive ? 'location' : undefined}
-                className={`inline-flex min-h-[40px] shrink-0 snap-center items-center rounded-full border px-3.5 py-1.5 text-xs font-medium tracking-wider whitespace-nowrap transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C366] md:min-h-[36px] ${
+                className={`relative inline-flex min-h-[40px] shrink-0 snap-center items-center gap-1.5 rounded-full border px-4 py-1.5 font-display text-[11px] font-medium tracking-[0.14em] whitespace-nowrap uppercase transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C366] md:min-h-[36px] ${
                   isActive
-                    ? 'border-[#E5C366] bg-[#332214] text-[#F3D98B] shadow-[0_0_16px_rgba(212,175,55,0.2)]'
-                    : 'border-[#D4AF37]/25 bg-[#23170E]/80 text-[#FAF4E8]/85 hover:border-[#D4AF37] hover:text-[#E5C366]'
+                    ? 'border-[#E5C366]/80 bg-gradient-to-b from-[#3A2814] to-[#26190D] text-[#F3D98B] shadow-[0_0_18px_rgba(212,175,55,0.22)]'
+                    : 'border-transparent text-[#FAF4E8]/70 hover:border-[#D4AF37]/35 hover:text-[#E5C366]'
                 }`}
               >
+                {isActive && (
+                  <span aria-hidden="true" className="h-1 w-1 rotate-45 bg-[#E5C366]" />
+                )}
                 {link.label}
-              </a>
+              </Link>
             );
           })}
         </nav>
@@ -126,7 +244,7 @@ export function App() {
 
       <main>
         {/* 1. Opening: Widodo & Wilujeng */}
-        <HeroCountdownSection guestName={guestName} />
+        <HeroCountdownSection guestName={effectiveGuestName} />
 
         {/* 2. Pernikahan: Heni Widodo putra Bapak Sanidjo & Wilujeng putri Bapak Keman (Alm.) */}
         <CoupleProfileSection />
@@ -142,10 +260,11 @@ export function App() {
 
         {/* Doa & Ucapan Tamu */}
         <WishesLeaderboardSection
-          defaultGuestName={guestName}
+          defaultGuestName={effectiveGuestName}
           topFiveLatestWishes={topFiveLatestWishes}
           allWishes={wishes}
           attendanceSummary={attendanceSummary}
+          isLoading={isLoadingWishes}
           onAddWish={addWish}
         />
       </main>
@@ -153,18 +272,28 @@ export function App() {
       {/* 6. Ucapan Terima Kasih */}
       <footer
         id="terima-kasih"
-        className="scroll-mt-20 border-t border-[#D4AF37]/25 bg-[#120B06] px-4 pt-14 pb-[max(6rem,calc(env(safe-area-inset-bottom)+4.5rem))] text-center sm:pt-20 sm:pb-24"
+        className="bg-kawung-pattern section-px relative scroll-mt-20 overflow-hidden border-t border-[#D4AF37]/25 bg-[#120B06] pt-12 pb-[max(5.5rem,calc(env(safe-area-inset-bottom)+4.25rem))] text-center sm:pt-20 sm:pb-24"
       >
-        <div className="mx-auto max-w-2xl">
-          <KeratonCard data-reveal="royal-card" className="px-5 py-9 sm:px-10 sm:py-12">
+        <div
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(212,175,55,0.14),transparent_62%)]"
+          aria-hidden="true"
+        />
+        <MelatiGarland className="garland-sway pointer-events-none absolute top-0 left-0 h-28 w-auto opacity-80 sm:h-44" />
+        <MelatiGarland className="garland-sway garland-sway--alt pointer-events-none absolute top-0 right-0 h-28 w-auto -scale-x-100 opacity-80 sm:h-44" />
+        <div className="relative mx-auto max-w-2xl">
+          <KeratonCard
+            shape="arch"
+            data-reveal="royal-card"
+            className="px-6 pt-12 pb-8 sm:px-12 sm:pt-20 sm:pb-12"
+          >
             <GununganEmblem className="mx-auto mb-3.5 h-16 w-12 opacity-90 sm:mb-4 sm:h-20 sm:w-14" />
             <p className="text-[11px] font-semibold tracking-[0.28em] text-[#D4AF37] uppercase sm:text-xs sm:tracking-[0.3em]">
               {WEDDING_CONFIG.thankYou.eyebrow}
             </p>
-            <h2 className="mt-2 text-2xl font-semibold text-[#FAF4E8] sm:text-4xl">
+            <h2 className="mt-2 text-[clamp(1.7rem,6vw,2.6rem)] font-semibold tracking-[0.03em] text-[#FAF4E8]">
               {WEDDING_CONFIG.thankYou.title}
             </h2>
-            <p className="mt-2 font-serif text-lg italic text-[#F3D98B] sm:text-xl">
+            <p className="text-foil mt-2 px-2 pb-1 font-script text-4xl leading-tight sm:text-5xl">
               {WEDDING_CONFIG.thankYou.javaneseGreeting}
             </p>
             <BatikDivider className="my-4 sm:my-5" />
@@ -172,8 +301,10 @@ export function App() {
               {WEDDING_CONFIG.thankYou.message}
             </p>
             <div className="mt-6 border-t border-[#D4AF37]/20 pt-5 sm:mt-7 sm:pt-6">
-              <p className="font-display text-xl font-semibold text-[#F3D98B] sm:text-2xl">
-                {WEDDING_CONFIG.couple.groom.fullName} &amp; {WEDDING_CONFIG.couple.bride.fullName}
+              <p className="text-foil font-display text-xl font-semibold tracking-[0.06em] sm:text-2xl">
+                {WEDDING_CONFIG.couple.groom.fullName}{' '}
+                <span className="font-script text-3xl font-normal">&amp;</span>{' '}
+                {WEDDING_CONFIG.couple.bride.fullName}
               </p>
               <p className="mt-2 text-xs tracking-wider text-[#FAF4E8]/70 uppercase">
                 {WEDDING_CONFIG.thankYou.familyNote}
@@ -190,6 +321,69 @@ export function App() {
         onToggleMute={toggleMute}
       />
     </div>
+  );
+}
+
+export function App() {
+  const navigate = useNavigate();
+  const {
+    guestName,
+    saveGuestName,
+    wishes,
+    topFiveLatestWishes,
+    attendanceSummary,
+    isLoadingWishes,
+    addWish,
+  } = useWeddingStorage();
+
+  const { isMuted, startAudio, toggleMute } = useBackgroundAudio(WEDDING_CONFIG.audio.src);
+
+  const handleEnterInvitation = (enteredName: string) => {
+    saveGuestName(enteredName);
+    startAudio();
+    navigate('/undangan');
+  };
+
+  return (
+    <Routes>
+      <Route
+        path="/"
+        element={
+          <CoverGateRoute
+            savedGuestName={guestName}
+            onStartAudio={startAudio}
+            onEnter={handleEnterInvitation}
+          />
+        }
+      />
+      <Route
+        path="/tamu/:guestSlug"
+        element={
+          <CoverGateRoute
+            savedGuestName={guestName}
+            onStartAudio={startAudio}
+            onEnter={handleEnterInvitation}
+          />
+        }
+      />
+      <Route
+        path="/undangan/:section?"
+        element={
+          <InvitationPage
+            guestName={guestName}
+            saveGuestName={saveGuestName}
+            wishes={wishes}
+            topFiveLatestWishes={topFiveLatestWishes}
+            attendanceSummary={attendanceSummary}
+            isLoadingWishes={isLoadingWishes}
+            addWish={addWish}
+            isMuted={isMuted}
+            toggleMute={toggleMute}
+          />
+        }
+      />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }
 

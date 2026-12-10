@@ -1,42 +1,87 @@
-import { Heart } from 'lucide-react';
 import { WEDDING_CONFIG } from '../config/weddingConfig';
 import type { PersonProfile } from '../types/wedding';
-import { BatikDivider, KeratonCard } from './JavaneseOrnaments';
+import { GununganEmblem, KawungMark, SectionHeading } from './JavaneseOrnaments';
 
-function ProfileCard({ person, roleLabel }: { person: PersonProfile; roleLabel: string }) {
-  const initial = person.shortName.charAt(0).toUpperCase();
+/**
+ * Jendela potret berbentuk gapura melengkung berisi inisial mempelai.
+ */
+function ArchPortrait({ initial }: { initial: string }) {
+  return (
+    <div className="relative mx-auto w-[10.25rem] sm:w-[12rem]">
+      <div className="relative aspect-[3/4] rounded-t-full rounded-b-2xl border border-[#D4AF37]/55 bg-[#1A110A] p-[7px] shadow-[0_30px_50px_-25px_rgba(0,0,0,0.9)]">
+        <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-t-full rounded-b-xl border border-[#D4AF37]/25 bg-gradient-to-b from-[#2E1F12] via-[#20150C] to-[#140C07]">
+          <div className="bg-songket pointer-events-none absolute inset-0" aria-hidden="true" />
+          <div
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(243,217,139,0.18),transparent_62%)]"
+            aria-hidden="true"
+          />
+          <GununganEmblem className="pointer-events-none absolute -bottom-[10%] left-1/2 h-[68%] w-auto -translate-x-1/2 opacity-[0.12]" />
+          <span className="text-foil relative font-display text-[5.5rem] leading-none font-semibold sm:text-[6.25rem]">
+            {initial}
+          </span>
+          <span
+            aria-hidden="true"
+            className="absolute inset-x-6 bottom-5 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/50 to-transparent"
+          />
+        </div>
+      </div>
+      <span
+        aria-hidden="true"
+        className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-[#160F09] p-1"
+      >
+        <KawungMark size={18} />
+      </span>
+    </div>
+  );
+}
+
+function ProfileCard({
+  person,
+  roleLabel,
+  className = '',
+}: {
+  person: PersonProfile;
+  roleLabel: string;
+  className?: string;
+}) {
+  const initial = person.fullName.charAt(0).toUpperCase();
 
   return (
-    <KeratonCard data-reveal-item className="flex h-full flex-col items-center justify-center px-6 py-7 text-center sm:px-7 sm:py-8">
-      {/* Medallion Inisial Mempelai */}
-      <div className="relative mb-4 flex h-20 w-20 items-center justify-center rounded-full border-2 border-[#D4AF37]/70 bg-gradient-to-b from-[#2F1F13] to-[#160E08] shadow-[0_0_30px_rgba(212,175,55,0.2)] sm:mb-5 sm:h-24 sm:w-24">
-        <span className="font-display text-2xl font-semibold text-[#F3D98B] sm:text-3xl">{initial}</span>
-        <span className="pointer-events-none absolute -inset-1.5 rounded-full border border-dashed border-[#D4AF37]/35" />
+    <div data-reveal-item className={`flex flex-col items-center text-center ${className}`}>
+      <ArchPortrait initial={initial} />
+
+      <p className="mt-5 inline-flex items-center gap-2.5 text-[10.5px] font-semibold tracking-[0.3em] text-[#D4AF37] uppercase sm:mt-6 sm:tracking-[0.32em]">
+        <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 border border-[#D4AF37]/70" />
+        {roleLabel}
+        <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 border border-[#D4AF37]/70" />
+      </p>
+
+      <h3 className="text-foil mt-1.5 px-4 pb-1 font-script text-[2.75rem] leading-[1.15] font-normal break-words sm:text-[3.3rem]">
+        {person.fullName}
+      </h3>
+
+      <div aria-hidden="true" className="my-3.5 flex items-center gap-2 sm:my-4">
+        <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#D4AF37]/55" />
+        <span className="h-1.5 w-1.5 rotate-45 bg-[#D4AF37]/70" />
+        <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#D4AF37]/55" />
       </div>
 
-      <span className="text-[11px] font-semibold tracking-[0.25em] text-[#D4AF37] uppercase sm:tracking-[0.28em]">
-        {roleLabel}
-      </span>
-
-      <h3 className="mt-2 break-words text-2xl font-semibold text-[#FAF4E8] sm:text-3xl">
-        {person.shortName}
-      </h3>
-      <p className="mt-1 break-words font-serif text-base font-medium text-[#E5C366] sm:text-lg">{person.fullName}</p>
-
-      <div className="my-4 h-px w-16 bg-[#D4AF37]/35" />
-
-      <p className="text-xs tracking-wide text-[#FAF4E8]/65 uppercase">{person.childOrder}</p>
-      <p className="mt-1.5 break-words text-sm font-medium text-[#FAF4E8]/90">{person.fatherName}</p>
+      <p className="font-serif text-[15px] text-[#FAF4E8]/60 italic sm:text-base">{person.childOrder}</p>
+      <p className="mt-1 font-display text-[15px] tracking-[0.06em] break-words text-[#F3D98B] sm:text-base">
+        {person.fatherName}
+      </p>
       {person.motherName && (
-        <p className="break-words text-sm font-medium text-[#FAF4E8]/90">&amp; {person.motherName}</p>
+        <p className="font-display text-[15px] tracking-[0.06em] break-words text-[#F3D98B] sm:text-base">
+          &amp; {person.motherName}
+        </p>
       )}
 
       {person.instagram && (
-        <span className="mt-4 inline-block rounded-full border border-[#D4AF37]/25 bg-[#1A120B]/80 px-3 py-1 text-xs text-[#D4AF37]">
+        <span className="mt-4 inline-block rounded-full border border-[#D4AF37]/30 bg-[#1A120B]/80 px-3.5 py-1 text-xs tracking-wide text-[#E5C366]">
           {person.instagram}
         </span>
       )}
-    </KeratonCard>
+    </div>
   );
 }
 
@@ -45,38 +90,55 @@ function ProfileCard({ person, roleLabel }: { person: PersonProfile; roleLabel: 
  */
 export function CoupleProfileSection() {
   return (
-    <section id="mempelai" className="scroll-mt-20 bg-[#1A120B] px-4 py-14 sm:py-20 lg:py-24">
-      <div className="mx-auto max-w-5xl">
-        <div data-reveal="royal-header" className="text-center">
-          <p
-            data-header-eyebrow
-            className="text-[11px] font-semibold tracking-[0.26em] text-[#D4AF37] uppercase sm:text-xs sm:tracking-[0.3em]"
-          >
-            Mempelai Berbahagia
-          </p>
-          <h2 className="mt-2 text-2xl font-semibold text-[#FAF4E8] sm:text-4xl">
-            Atur Pambagya &amp; Mempelai
-          </h2>
-          <p
-            data-header-subtitle
-            className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#FAF4E8]/75 sm:text-base"
-          >
-            Dengan memohon rahmat dan ridho Tuhan Yang Maha Esa, kami bermaksud menyelenggarakan
-            pernikahan putra-putri kami:
-          </p>
-          <BatikDivider className="mt-4" />
-        </div>
+    <section
+      id="mempelai"
+      className="section-px relative scroll-mt-20 overflow-hidden bg-[#160F09] py-12 sm:py-20 lg:py-24"
+    >
+      <div className="bg-songket pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-[#120B06] to-transparent"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#120B06] to-transparent"
+        aria-hidden="true"
+      />
 
-        <div data-reveal="stagger" className="mt-8 grid items-stretch gap-5 sm:mt-10 md:grid-cols-[1fr_auto_1fr] md:gap-6">
+      <div className="relative mx-auto max-w-5xl">
+        <SectionHeading
+          index="I"
+          eyebrow="Mempelai Berbahagia"
+          watermark="Pambagya"
+          title={
+            <>
+              Atur Pambagya <span className="font-script font-normal text-[#E5C366]">&amp;</span>{' '}
+              Mempelai
+            </>
+          }
+          subtitle="Dengan memohon rahmat dan ridho Tuhan Yang Maha Esa, kami bermaksud menyelenggarakan pernikahan putra-putri kami:"
+        />
+
+        <div
+          data-reveal="stagger"
+          className="mt-9 grid items-start gap-7 sm:mt-12 sm:gap-9 md:grid-cols-[1fr_auto_1fr] md:gap-8"
+        >
           <ProfileCard person={WEDDING_CONFIG.couple.groom} roleLabel="Mempelai Pria" />
 
-          <div data-reveal-item className="flex items-center justify-center" aria-hidden="true">
-            <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D4AF37]/50 bg-[#23170E] text-[#E5C366] shadow-lg sm:h-12 sm:w-12">
-              <Heart className="h-5 w-5 fill-[#D4AF37]/30" />
-            </div>
+          <div
+            data-reveal-item
+            className="flex items-center justify-center gap-4 md:mt-32 md:flex-col"
+            aria-hidden="true"
+          >
+            <span className="h-px w-14 bg-gradient-to-r from-transparent to-[#D4AF37]/60 md:h-16 md:w-px md:bg-gradient-to-b" />
+            <span className="font-script text-5xl leading-none text-[#E5C366] sm:text-6xl md:text-7xl">&amp;</span>
+            <span className="h-px w-14 bg-gradient-to-l from-transparent to-[#D4AF37]/60 md:h-16 md:w-px md:bg-gradient-to-t" />
           </div>
 
-          <ProfileCard person={WEDDING_CONFIG.couple.bride} roleLabel="Mempelai Wanita" />
+          <ProfileCard
+            person={WEDDING_CONFIG.couple.bride}
+            roleLabel="Mempelai Wanita"
+            className="md:mt-12"
+          />
         </div>
       </div>
     </section>

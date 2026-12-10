@@ -1,4 +1,4 @@
-import { useEffect, type RefObject } from 'react';
+import { useCallback, useEffect, useRef, type RefObject } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
@@ -14,6 +14,29 @@ export function useLenisGsapReveal(
   enabled: boolean,
   containerRef: RefObject<HTMLElement | null>,
 ) {
+  const lenisRef = useRef<Lenis | null>(null);
+
+  const scrollToSection = useCallback((sectionId: string, immediate = false) => {
+    const cleanId = sectionId.replace(/^#/, '');
+    const destination = document.getElementById(cleanId);
+    if (!destination) return;
+
+    const headerHeight = document.querySelector('header')?.offsetHeight ?? 64;
+    const offset = -(headerHeight + 8);
+
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(destination, {
+        offset,
+        duration: immediate ? 0 : 1.25,
+        immediate,
+      });
+      return;
+    }
+
+    const top = Math.max(0, destination.getBoundingClientRect().top + window.scrollY + offset);
+    window.scrollTo({ top, behavior: immediate ? 'instant' : 'smooth' });
+  }, []);
+
   useEffect(() => {
     const container = containerRef.current;
     if (!enabled || !container) return;
@@ -29,6 +52,7 @@ export function useLenisGsapReveal(
       smoothWheel: true,
       wheelMultiplier: 0.88,
     });
+    lenisRef.current = lenis;
 
     const handleLenisScroll = () => {
       ScrollTrigger.update();
@@ -187,7 +211,25 @@ export function useLenisGsapReveal(
         }
       }
 
-      // 3. Kaskade Stagger (Countdown, Profil Mempelai, Acara, Amplop Digital)
+      // 3a. Kaskade Stagger Hero (langsung tampil saat halaman dibuka tanpa menunggu scroll)
+      const heroStaggerGroups = gsap.utils.toArray<HTMLElement>('[data-reveal="hero-stagger"]');
+      for (const group of heroStaggerGroups) {
+        const items = group.querySelectorAll<HTMLElement>('[data-reveal-item]');
+        if (items.length === 0) continue;
+
+        gsap.from(items, {
+          y: 18,
+          scale: 0.96,
+          opacity: 0,
+          duration: 0.75,
+          delay: 0.15,
+          stagger: 0.08,
+          ease: 'expo.out',
+          clearProps: 'transform,opacity',
+        });
+      }
+
+      // 3b. Kaskade Stagger (Profil Mempelai, Acara, Amplop Digital)
       const staggerGroups = gsap.utils.toArray<HTMLElement>('[data-reveal="stagger"]');
       for (const group of staggerGroups) {
         const items = group.querySelectorAll<HTMLElement>('[data-reveal-item]');
@@ -203,7 +245,7 @@ export function useLenisGsapReveal(
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: group,
-            start: 'top 85%',
+            start: 'top 92%',
             once: true,
           },
         });
@@ -344,6 +386,9 @@ export function useLenisGsapReveal(
       ctx.revert();
       lenis.off('scroll', handleLenisScroll);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, [enabled, containerRef]);
+
+  return { scrollToSection };
 }

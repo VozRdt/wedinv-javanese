@@ -55,9 +55,8 @@ export const WEDDING_CONFIG: WeddingConfig = {
   },
 
   audio: {
-    // Anda dapat mengganti file audio ini dengan MP3 gending Jawa pilihan Anda di folder public/audio/
-    src: '/audio/javanese-ambient.wav',
-    title: 'Slendro Wilujeng — Instrumental Jawa',
+    src: '/audio/sotya.mp3',
+    title: 'Irenne Ghea Feat Widhi Arjuna — Sotya',
   },
 
   couple: {
