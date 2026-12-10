@@ -38,7 +38,7 @@ export function HeroCountdownSection({ guestName }: HeroCountdownSectionProps) {
   return (
     <section
       id="beranda"
-      className="bg-kawung-pattern section-px relative flex flex-1 flex-col justify-center overflow-hidden bg-[#160E08]/25 pt-[max(1.5rem,env(safe-area-inset-top))] pb-6 sm:py-10 lg:py-12"
+      className="bg-kawung-pattern section-px relative flex min-h-dvh flex-1 flex-col justify-center overflow-hidden bg-[#160E08]/25 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(5.5rem,calc(env(safe-area-inset-bottom)+4.5rem))] sm:pt-10 sm:pb-28 lg:pt-12"
     >
       {/* Cahaya hangat & sinar pendopo */}
       <div

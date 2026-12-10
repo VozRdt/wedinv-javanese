@@ -10,7 +10,7 @@ export function WordsSection() {
   return (
     <section
       id="kata-kata"
-      className="section-px relative flex flex-1 flex-col justify-center overflow-hidden bg-[#1A110A]/36 pt-[max(2rem,env(safe-area-inset-top))] pb-8 sm:py-14 lg:py-18"
+      className="section-px relative flex min-h-dvh flex-1 flex-col justify-center overflow-hidden bg-[#1A110A]/36 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(5.5rem,calc(env(safe-area-inset-bottom)+4.5rem))] sm:pt-14 sm:pb-28 lg:pt-18"
     >
       <div className="bg-parang-subtle pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
       <div

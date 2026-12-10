@@ -54,7 +54,7 @@ export function PreweddGallerySection() {
   return (
     <section
       id="galeri-prewedd"
-      className="section-px relative flex flex-1 flex-col justify-center overflow-hidden bg-[#120B06]/40 pt-[max(2rem,env(safe-area-inset-top))] pb-8 sm:py-14 lg:py-18"
+      className="section-px relative flex min-h-dvh flex-1 flex-col justify-center overflow-hidden bg-[#120B06]/40 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(5.5rem,calc(env(safe-area-inset-bottom)+4.5rem))] sm:pt-14 sm:pb-28 lg:pt-18"
     >
       <div className="bg-parang-subtle pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="relative mx-auto max-w-5xl">

@@ -162,7 +162,7 @@ function InvitationPage({
         return (
           <footer
             id="terima-kasih"
-            className="bg-kawung-pattern section-px relative flex flex-1 flex-col justify-center overflow-hidden bg-[#120B06]/40 py-10 text-center sm:py-16"
+            className="bg-kawung-pattern section-px relative flex min-h-dvh flex-1 flex-col justify-center overflow-hidden bg-[#120B06]/40 pt-10 pb-[max(5.5rem,calc(env(safe-area-inset-bottom)+4.5rem))] text-center sm:pt-16 sm:pb-28"
           >
             <div
               className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(212,175,55,0.14),transparent_62%)]"
@@ -221,13 +221,18 @@ function InvitationPage({
 
       <main className="flex flex-1 flex-col">{renderActiveSection()}</main>
 
-      <PageBottomNav links={NAV_LINKS} currentSectionId={targetSectionId} />
-
-      <MuteFloatingButton
-        isMuted={isMuted}
-        audioTitle={WEDDING_CONFIG.audio.title}
-        audioArtist={WEDDING_CONFIG.audio.artist}
-        onToggleMute={toggleMute}
+      <PageBottomNav
+        links={NAV_LINKS}
+        currentSectionId={targetSectionId}
+        rightSlot={
+          <MuteFloatingButton
+            inline
+            isMuted={isMuted}
+            audioTitle={WEDDING_CONFIG.audio.title}
+            audioArtist={WEDDING_CONFIG.audio.artist}
+            onToggleMute={toggleMute}
+          />
+        }
       />
     </div>
   );
