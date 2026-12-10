@@ -38,12 +38,12 @@ export function HeroCountdownSection({ guestName }: HeroCountdownSectionProps) {
   return (
     <section
       id="beranda"
-      className="bg-kawung-pattern section-px scroll-mt-20 relative flex min-h-[calc(100svh-3.5rem)] flex-col justify-center overflow-hidden border-b border-[#D4AF37]/20 py-5 sm:py-10 lg:py-14"
+      className="bg-kawung-pattern section-px scroll-mt-20 relative flex min-h-[calc(100svh-3.5rem)] flex-col justify-center overflow-hidden border-b border-[#D4AF37]/20 bg-[#160E08]/25 py-5 sm:py-10 lg:py-14"
     >
       {/* Cahaya hangat & sinar pendopo */}
       <div
         data-parallax="14"
-        className="pointer-events-none absolute -inset-y-12 inset-x-0 bg-[radial-gradient(ellipse_at_top,rgba(212,175,55,0.2)_0%,rgba(26,18,11,0.55)_52%,rgba(16,10,6,0.97)_100%)]"
+        className="pointer-events-none absolute -inset-y-12 inset-x-0 bg-[radial-gradient(ellipse_at_top,rgba(212,175,55,0.18)_0%,rgba(20,13,8,0.25)_55%,rgba(16,10,6,0.58)_100%)]"
         aria-hidden="true"
       />
       <div className="hero-rays pointer-events-none absolute inset-0" aria-hidden="true" />
@@ -56,7 +56,7 @@ export function HeroCountdownSection({ guestName }: HeroCountdownSectionProps) {
         {/* Bingkai gapura melengkung dengan sulur di kedua sudut bawah */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-[4.25rem] -bottom-2 rounded-tl-[50%_5.5rem] rounded-tr-[50%_5.5rem] rounded-b-[1.25rem] border border-[#D4AF37]/30 sm:-inset-x-4 sm:top-[5.75rem] sm:rounded-tl-[50%_8.5rem] sm:rounded-tr-[50%_8.5rem] lg:top-[6.25rem]"
+          className="pointer-events-none absolute inset-x-0 top-[4.25rem] -bottom-2 rounded-tl-[50%_5.5rem] rounded-tr-[50%_5.5rem] rounded-b-[1.25rem] border border-[#D4AF37]/30 bg-[#140D08]/32 backdrop-blur-[1.5px] sm:-inset-x-4 sm:top-[5.75rem] sm:rounded-tl-[50%_8.5rem] sm:rounded-tr-[50%_8.5rem] lg:top-[6.25rem]"
         >
           <div className="absolute inset-[6px] rounded-[inherit] border border-[#D4AF37]/12" />
           <SulurCorner className="absolute -bottom-px -left-px h-12 w-12 -rotate-90 sm:h-20 sm:w-20" />

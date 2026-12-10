@@ -54,7 +54,7 @@ export function PreweddGallerySection() {
   return (
     <section
       id="galeri-prewedd"
-      className="section-px relative scroll-mt-20 overflow-hidden border-t border-[#D4AF37]/15 bg-[#120B06] py-12 sm:py-20 lg:py-24"
+      className="section-px relative scroll-mt-20 overflow-hidden border-t border-[#D4AF37]/15 bg-[#120B06]/40 py-12 sm:py-20 lg:py-24"
     >
       <div className="bg-parang-subtle pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="relative mx-auto max-w-5xl">
@@ -82,6 +82,7 @@ export function PreweddGallerySection() {
                 src={photo.src}
                 alt={photo.alt}
                 loading="lazy"
+                style={photo.objectPosition ? { objectPosition: photo.objectPosition } : undefined}
                 className="absolute inset-0 h-full w-full object-cover transition duration-[1200ms] ease-out group-hover:scale-[1.06]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0E0804]/95 via-[#0E0804]/15 to-transparent" />

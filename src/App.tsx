@@ -209,7 +209,7 @@ function InvitationPage({
   }
 
   return (
-    <div ref={mainContainerRef} className="min-h-dvh bg-[#1A120B] text-[#FAF4E8]">
+    <div ref={mainContainerRef} className="relative z-[1] min-h-dvh text-[#FAF4E8]">
       <div className="grain-overlay" aria-hidden="true" />
       {/* Navigasi Responsif (Horizontal Scroll di HP dengan fade mask, Terpusat di Tablet/Desktop) */}
       <header className="sticky top-0 z-30 border-b border-[#D4AF37]/25 bg-[#140D08]/88 pt-[env(safe-area-inset-top)] shadow-[0_10px_30px_-18px_rgba(0,0,0,0.9)] backdrop-blur-xl">
@@ -272,7 +272,7 @@ function InvitationPage({
       {/* 6. Ucapan Terima Kasih */}
       <footer
         id="terima-kasih"
-        className="bg-kawung-pattern section-px relative scroll-mt-20 overflow-hidden border-t border-[#D4AF37]/25 bg-[#120B06] pt-12 pb-[max(5.5rem,calc(env(safe-area-inset-bottom)+4.25rem))] text-center sm:pt-20 sm:pb-24"
+        className="bg-kawung-pattern section-px relative scroll-mt-20 overflow-hidden border-t border-[#D4AF37]/25 bg-[#120B06]/40 pt-12 pb-[max(5.5rem,calc(env(safe-area-inset-bottom)+4.25rem))] text-center sm:pt-20 sm:pb-24"
       >
         <div
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(212,175,55,0.14),transparent_62%)]"
@@ -346,45 +346,61 @@ export function App() {
   };
 
   return (
-    <Routes>
-      <Route
-        path="/"
-        element={
-          <CoverGateRoute
-            savedGuestName={guestName}
-            onStartAudio={startAudio}
-            onEnter={handleEnterInvitation}
-          />
-        }
-      />
-      <Route
-        path="/tamu/:guestSlug"
-        element={
-          <CoverGateRoute
-            savedGuestName={guestName}
-            onStartAudio={startAudio}
-            onEnter={handleEnterInvitation}
-          />
-        }
-      />
-      <Route
-        path="/undangan/:section?"
-        element={
-          <InvitationPage
-            guestName={guestName}
-            saveGuestName={saveGuestName}
-            wishes={wishes}
-            topFiveLatestWishes={topFiveLatestWishes}
-            attendanceSummary={attendanceSummary}
-            isLoadingWishes={isLoadingWishes}
-            addWish={addWish}
-            isMuted={isMuted}
-            toggleMute={toggleMute}
-          />
-        }
-      />
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+    <>
+      {/* Background foto utama untuk seluruh halaman */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#140D08]"
+      >
+        <img
+          src={WEDDING_CONFIG.backgroundImage}
+          alt=""
+          className="h-full w-full scale-[1.02] object-cover object-[50%_28%]"
+        />
+        <div className="absolute inset-0 bg-[#140D08]/58" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_38%,rgba(26,18,11,0.12)_0%,rgba(16,10,6,0.56)_100%)]" />
+      </div>
+
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <CoverGateRoute
+              savedGuestName={guestName}
+              onStartAudio={startAudio}
+              onEnter={handleEnterInvitation}
+            />
+          }
+        />
+        <Route
+          path="/tamu/:guestSlug"
+          element={
+            <CoverGateRoute
+              savedGuestName={guestName}
+              onStartAudio={startAudio}
+              onEnter={handleEnterInvitation}
+            />
+          }
+        />
+        <Route
+          path="/undangan/:section?"
+          element={
+            <InvitationPage
+              guestName={guestName}
+              saveGuestName={saveGuestName}
+              wishes={wishes}
+              topFiveLatestWishes={topFiveLatestWishes}
+              attendanceSummary={attendanceSummary}
+              isLoadingWishes={isLoadingWishes}
+              addWish={addWish}
+              isMuted={isMuted}
+              toggleMute={toggleMute}
+            />
+          }
+        />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </>
   );
 }
 

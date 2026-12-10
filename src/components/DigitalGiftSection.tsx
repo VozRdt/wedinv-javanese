@@ -26,7 +26,7 @@ export function DigitalGiftSection() {
   return (
     <section
       id="amplop-digital"
-      className="bg-parang-subtle scroll-mt-20 border-t border-[#D4AF37]/20 bg-[#1B120B] px-4 py-14 sm:py-20 lg:py-24"
+      className="bg-parang-subtle scroll-mt-20 border-t border-[#D4AF37]/20 bg-[#1B120B]/38 px-4 py-14 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-4xl">
         <div data-reveal="royal-header" className="text-center">

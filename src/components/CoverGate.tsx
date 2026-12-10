@@ -49,13 +49,13 @@ export function CoverGate({ initialGuestName = '', onStartAudio, onEnter }: Cove
   };
 
   return (
-    <main className="relative overflow-hidden bg-[#120C07]">
+    <main className="relative z-[1] overflow-hidden">
       <div className="grain-overlay" aria-hidden="true" />
       <div className={`gate-scene bg-kawung-pattern relative${isEntering ? ' is-entering' : ''}`}>
       <div className="section-px relative flex min-h-svh overflow-x-hidden pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:py-12">
       {/* Cahaya radial hangat & sinar pendopo di belakang Gunungan */}
       <div
-        className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.16)_0%,rgba(26,18,11,0.4)_52%,rgba(18,12,7,0.95)_100%)]"
+        className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.14)_0%,rgba(26,18,11,0.2)_55%,rgba(18,12,7,0.58)_100%)]"
         aria-hidden="true"
       />
       <div className="hero-rays pointer-events-none fixed inset-0" aria-hidden="true" />

@@ -8,7 +8,7 @@ export function LoveStorySection() {
   return (
     <section
       id="kisah-cinta"
-      className="bg-parang-subtle scroll-mt-20 border-y border-[#D4AF37]/20 bg-[#150E09] px-4 py-14 sm:py-20 lg:py-24"
+      className="bg-parang-subtle scroll-mt-20 border-y border-[#D4AF37]/20 bg-[#150E09]/38 px-4 py-14 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-4xl">
         <div data-reveal="royal-header" className="text-center">

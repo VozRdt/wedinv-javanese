@@ -7,6 +7,8 @@ export interface PersonProfile {
   fatherName: string;
   motherName?: string;
   instagram?: string;
+  photoSrc?: string;
+  photoAlt?: string;
 }
 
 export interface EventDetail {
@@ -36,6 +38,7 @@ export interface PreweddPhoto {
   alt: string;
   title: string;
   caption: string;
+  objectPosition?: string;
 }
 
 export interface GiftAccount {
@@ -65,6 +68,7 @@ export interface WeddingConfig {
   openingLabel: string;
   displayDate: string;
   weddingDateISO: string;
+  backgroundImage: string;
   quote: {
     javanese: string;
     translation: string;

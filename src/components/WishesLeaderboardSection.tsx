@@ -112,7 +112,7 @@ export function WishesLeaderboardSection({
   return (
     <section
       id="ucapan-doa"
-      className="bg-kawung-pattern section-px relative scroll-mt-20 overflow-hidden border-t border-[#D4AF37]/20 py-12 sm:py-20 lg:py-24"
+      className="bg-kawung-pattern section-px relative scroll-mt-20 overflow-hidden border-t border-[#D4AF37]/20 bg-[#160E08]/38 py-12 sm:py-20 lg:py-24"
     >
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_30%_60%,rgba(212,175,55,0.09),transparent_60%)]"

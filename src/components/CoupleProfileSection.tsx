@@ -3,26 +3,55 @@ import type { PersonProfile } from '../types/wedding';
 import { GununganEmblem, KawungMark, SectionHeading } from './JavaneseOrnaments';
 
 /**
- * Jendela potret berbentuk gapura melengkung berisi inisial mempelai.
+ * Jendela potret berbentuk gapura melengkung berisi foto mempelai (atau inisial sebagai fallback).
  */
-function ArchPortrait({ initial }: { initial: string }) {
+function ArchPortrait({
+  initial,
+  photoSrc,
+  photoAlt,
+}: {
+  initial: string;
+  photoSrc?: string;
+  photoAlt?: string;
+}) {
   return (
-    <div className="relative mx-auto w-[10.25rem] sm:w-[12rem]">
-      <div className="relative aspect-[3/4] rounded-t-full rounded-b-2xl border border-[#D4AF37]/55 bg-[#1A110A] p-[7px] shadow-[0_30px_50px_-25px_rgba(0,0,0,0.9)]">
+    <div className="relative mx-auto w-[11.5rem] sm:w-[13.5rem]">
+      <div className="relative aspect-[3/4] rounded-t-full rounded-b-2xl border border-[#D4AF37]/55 bg-[#1A110A]/90 p-[7px] shadow-[0_30px_50px_-25px_rgba(0,0,0,0.9)]">
         <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-t-full rounded-b-xl border border-[#D4AF37]/25 bg-gradient-to-b from-[#2E1F12] via-[#20150C] to-[#140C07]">
-          <div className="bg-songket pointer-events-none absolute inset-0" aria-hidden="true" />
-          <div
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(243,217,139,0.18),transparent_62%)]"
-            aria-hidden="true"
-          />
-          <GununganEmblem className="pointer-events-none absolute -bottom-[10%] left-1/2 h-[68%] w-auto -translate-x-1/2 opacity-[0.12]" />
-          <span className="text-foil relative font-display text-[5.5rem] leading-none font-semibold sm:text-[6.25rem]">
-            {initial}
-          </span>
-          <span
-            aria-hidden="true"
-            className="absolute inset-x-6 bottom-5 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/50 to-transparent"
-          />
+          {photoSrc ? (
+            <>
+              <img
+                src={photoSrc}
+                alt={photoAlt ?? `Potret ${initial}`}
+                loading="lazy"
+                className="h-full w-full object-cover object-[50%_20%]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#140C07]/55 via-transparent to-[#140C07]/15"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-1.5 rounded-t-full rounded-b-lg border border-[#F3D98B]/25"
+              />
+            </>
+          ) : (
+            <>
+              <div className="bg-songket pointer-events-none absolute inset-0" aria-hidden="true" />
+              <div
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(243,217,139,0.18),transparent_62%)]"
+                aria-hidden="true"
+              />
+              <GununganEmblem className="pointer-events-none absolute -bottom-[10%] left-1/2 h-[68%] w-auto -translate-x-1/2 opacity-[0.12]" />
+              <span className="text-foil relative font-display text-[5.5rem] leading-none font-semibold sm:text-[6.25rem]">
+                {initial}
+              </span>
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-6 bottom-5 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/50 to-transparent"
+              />
+            </>
+          )}
         </div>
       </div>
       <span
@@ -48,7 +77,11 @@ function ProfileCard({
 
   return (
     <div data-reveal-item className={`flex flex-col items-center text-center ${className}`}>
-      <ArchPortrait initial={initial} />
+      <ArchPortrait
+        initial={initial}
+        photoSrc={person.photoSrc}
+        photoAlt={person.photoAlt ?? `Potret ${person.fullName}`}
+      />
 
       <p className="mt-5 inline-flex items-center gap-2.5 text-[10.5px] font-semibold tracking-[0.3em] text-[#D4AF37] uppercase sm:mt-6 sm:tracking-[0.32em]">
         <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 border border-[#D4AF37]/70" />
@@ -92,15 +125,15 @@ export function CoupleProfileSection() {
   return (
     <section
       id="mempelai"
-      className="section-px relative scroll-mt-20 overflow-hidden bg-[#160F09] py-12 sm:py-20 lg:py-24"
+      className="section-px relative scroll-mt-20 overflow-hidden bg-[#160F09]/38 py-12 sm:py-20 lg:py-24"
     >
       <div className="bg-songket pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-[#120B06] to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-[#120B06]/45 to-transparent"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#120B06] to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#120B06]/45 to-transparent"
         aria-hidden="true"
       />
 
