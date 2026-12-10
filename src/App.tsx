@@ -318,6 +318,7 @@ function InvitationPage({
       <MuteFloatingButton
         isMuted={isMuted}
         audioTitle={WEDDING_CONFIG.audio.title}
+        audioArtist={WEDDING_CONFIG.audio.artist}
         onToggleMute={toggleMute}
       />
     </div>

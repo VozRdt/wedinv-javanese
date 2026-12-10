@@ -81,6 +81,7 @@ export interface WeddingConfig {
   audio: {
     src: string;
     title: string;
+    artist?: string;
   };
   couple: {
     groom: PersonProfile;

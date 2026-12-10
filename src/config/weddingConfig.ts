@@ -56,7 +56,8 @@ export const WEDDING_CONFIG: WeddingConfig = {
 
   audio: {
     src: '/audio/sotya.mp3',
-    title: 'Irenne Ghea Feat Widhi Arjuna — Sotya',
+    title: 'Sotya',
+    artist: 'Irenne Ghea Feat Widhi Arjuna',
   },
 
   couple: {
