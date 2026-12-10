@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronDown, Clock, MapPin } from 'lucide-react';
+import { Clock, MapPin } from 'lucide-react';
 import { WEDDING_CONFIG } from '../config/weddingConfig';
 import { getCountdownParts } from '../utils/weddingHelpers';
 import { BatikDivider, GununganEmblem, MelatiGarland, SulurCorner } from './JavaneseOrnaments';
@@ -38,7 +38,7 @@ export function HeroCountdownSection({ guestName }: HeroCountdownSectionProps) {
   return (
     <section
       id="beranda"
-      className="bg-kawung-pattern section-px scroll-mt-20 relative flex min-h-[calc(100svh-3.5rem)] flex-col justify-center overflow-hidden border-b border-[#D4AF37]/20 bg-[#160E08]/25 py-5 sm:py-10 lg:py-14"
+      className="bg-kawung-pattern section-px relative flex flex-1 flex-col justify-center overflow-hidden bg-[#160E08]/25 pt-[max(1.5rem,env(safe-area-inset-top))] pb-6 sm:py-10 lg:py-12"
     >
       {/* Cahaya hangat & sinar pendopo */}
       <div
@@ -183,16 +183,6 @@ export function HeroCountdownSection({ guestName }: HeroCountdownSectionProps) {
             ))}
           </div>
         </div>
-
-        <Link
-          to="/undangan/pernikahan"
-          aria-label="Gulir ke profil mempelai"
-          className="group mt-5 inline-flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E5C366] sm:mt-7"
-        >
-          <span className="flex h-8 w-8 rotate-45 items-center justify-center border border-[#D4AF37]/45 bg-[#1A120B]/60 text-[#D4AF37] transition group-hover:border-[#E5C366] group-hover:bg-[#D4AF37]/10">
-            <ChevronDown className="h-4 w-4 -rotate-45 animate-bounce" />
-          </span>
-        </Link>
       </div>
     </section>
   );

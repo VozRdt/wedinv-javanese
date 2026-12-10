@@ -26,7 +26,7 @@ export function EventDetailsSection() {
   return (
     <section
       id="detail-acara"
-      className="bg-kawung-pattern section-px relative scroll-mt-20 overflow-hidden bg-[#1A120B]/30 py-12 sm:py-20 lg:py-24"
+      className="bg-kawung-pattern section-px relative flex flex-1 flex-col justify-center overflow-hidden bg-[#1A120B]/30 pt-[max(2rem,env(safe-area-inset-top))] pb-8 sm:py-14 lg:py-18"
     >
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_55%,rgba(212,175,55,0.1),transparent_65%)]"

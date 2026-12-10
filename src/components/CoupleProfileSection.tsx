@@ -125,7 +125,7 @@ export function CoupleProfileSection() {
   return (
     <section
       id="mempelai"
-      className="section-px relative scroll-mt-20 overflow-hidden bg-[#160F09]/38 py-12 sm:py-20 lg:py-24"
+      className="section-px relative flex flex-1 flex-col justify-center overflow-hidden bg-[#160F09]/38 pt-[max(2rem,env(safe-area-inset-top))] pb-8 sm:py-14 lg:py-18"
     >
       <div className="bg-songket pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
       <div

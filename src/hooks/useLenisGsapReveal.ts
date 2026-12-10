@@ -13,6 +13,7 @@ ScrollTrigger.config({ ignoreMobileResize: true });
 export function useLenisGsapReveal(
   enabled: boolean,
   containerRef: RefObject<HTMLElement | null>,
+  pageKey?: string,
 ) {
   const lenisRef = useRef<Lenis | null>(null);
 
@@ -388,7 +389,7 @@ export function useLenisGsapReveal(
       lenis.destroy();
       lenisRef.current = null;
     };
-  }, [enabled, containerRef]);
+  }, [enabled, containerRef, pageKey]);
 
   return { scrollToSection };
 }

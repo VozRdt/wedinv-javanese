@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import {
-  Link,
   Navigate,
   Route,
   Routes,
@@ -20,6 +19,7 @@ import {
   MelatiGarland,
 } from './components/JavaneseOrnaments';
 import { MuteFloatingButton } from './components/MuteFloatingButton';
+import { PageBottomNav, type NavLinkItem } from './components/PageBottomNav';
 import { PreweddGallerySection } from './components/PreweddGallerySection';
 import { WishesLeaderboardSection } from './components/WishesLeaderboardSection';
 import { WordsSection } from './components/WordsSection';
@@ -32,13 +32,6 @@ import {
   type AttendanceSummary,
 } from './hooks/useWeddingStorage';
 import type { WishEntry } from './types/wedding';
-
-interface NavLinkItem {
-  slug: string;
-  path: string;
-  sectionId: string;
-  label: string;
-}
 
 const NAV_LINKS: readonly NavLinkItem[] = [
   { slug: '', path: '/undangan', sectionId: 'beranda', label: 'Opening' },
@@ -120,13 +113,10 @@ function InvitationPage({
   const isInvalidSection = Boolean(section && !SECTION_SLUG_TO_ID[section]);
   const targetSectionId = section ? SECTION_SLUG_TO_ID[section] ?? 'beranda' : 'beranda';
 
-  const [activeSection, setActiveSection] = useState(targetSectionId);
   const mainContainerRef = useRef<HTMLDivElement | null>(null);
-  const navRef = useRef<HTMLElement | null>(null);
-  const hasMountedRef = useRef(false);
 
   const canRenderInvitation = Boolean(effectiveGuestName) && !isInvalidSection;
-  const { scrollToSection } = useLenisGsapReveal(canRenderInvitation, mainContainerRef);
+  useLenisGsapReveal(canRenderInvitation, mainContainerRef, targetSectionId);
 
   useEffect(() => {
     if (queryGuestName && queryGuestName !== guestName) {
@@ -136,69 +126,8 @@ function InvitationPage({
 
   useEffect(() => {
     if (!canRenderInvitation) return;
-
-    if (!hasMountedRef.current) {
-      hasMountedRef.current = true;
-      if (!section || targetSectionId === 'beranda') {
-        window.scrollTo({ top: 0, behavior: 'instant' });
-        setActiveSection('beranda');
-        return;
-      }
-      const rafId = window.requestAnimationFrame(() => {
-        setActiveSection(targetSectionId);
-        scrollToSection(targetSectionId);
-      });
-      return () => window.cancelAnimationFrame(rafId);
-    }
-
-    setActiveSection(targetSectionId);
-    scrollToSection(targetSectionId);
-  }, [canRenderInvitation, section, targetSectionId, location.key, scrollToSection]);
-
-  useEffect(() => {
-    if (!canRenderInvitation) return;
-
-    const elements = NAV_LINKS.map((link) => document.getElementById(link.sectionId)).filter(
-      (el): el is HTMLElement => el !== null,
-    );
-
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveSection(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: '-25% 0px -55% 0px',
-        threshold: [0.1, 0.35, 0.6],
-      },
-    );
-
-    for (const el of elements) {
-      observer.observe(el);
-    }
-
-    return () => observer.disconnect();
-  }, [canRenderInvitation]);
-
-  useEffect(() => {
-    const nav = navRef.current;
-    if (!nav || window.innerWidth >= 768) return;
-
-    const activeLink = nav.querySelector<HTMLAnchorElement>(
-      `a[data-section-id="${activeSection}"]`,
-    );
-    if (!activeLink) return;
-
-    const targetLeft =
-      activeLink.offsetLeft - nav.clientWidth / 2 + activeLink.offsetWidth / 2;
-    nav.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
-  }, [activeSection]);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [canRenderInvitation, targetSectionId, location.key]);
 
   if (!effectiveGuestName) {
     return <Navigate to="/" replace />;
@@ -208,112 +137,91 @@ function InvitationPage({
     return <Navigate to="/undangan" replace />;
   }
 
-  return (
-    <div ref={mainContainerRef} className="relative z-[1] min-h-dvh text-[#FAF4E8]">
-      <div className="grain-overlay" aria-hidden="true" />
-      {/* Navigasi Responsif (Horizontal Scroll di HP dengan fade mask, Terpusat di Tablet/Desktop) */}
-      <header className="sticky top-0 z-30 border-b border-[#D4AF37]/25 bg-[#140D08]/88 pt-[env(safe-area-inset-top)] shadow-[0_10px_30px_-18px_rgba(0,0,0,0.9)] backdrop-blur-xl">
-        <nav
-          ref={navRef}
-          aria-label="Navigasi Undangan"
-          className="no-scrollbar nav-scroll-mask mx-auto flex max-w-5xl snap-x snap-mandatory items-center gap-1.5 overflow-x-auto pl-[max(1.375rem,env(safe-area-inset-left))] pr-[max(1.375rem,env(safe-area-inset-right))] py-2 sm:gap-2 md:flex-wrap md:justify-center md:overflow-visible md:px-6 md:py-2.5"
-        >
-          {NAV_LINKS.map((link) => {
-            const isActive = activeSection === link.sectionId;
-            return (
-              <Link
-                key={link.path}
-                to={link.path}
-                data-section-id={link.sectionId}
-                aria-current={isActive ? 'location' : undefined}
-                className={`relative inline-flex min-h-[40px] shrink-0 snap-center items-center gap-1.5 rounded-full border px-4 py-1.5 font-display text-[11px] font-medium tracking-[0.14em] whitespace-nowrap uppercase transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C366] md:min-h-[36px] ${
-                  isActive
-                    ? 'border-[#E5C366]/80 bg-gradient-to-b from-[#3A2814] to-[#26190D] text-[#F3D98B] shadow-[0_0_18px_rgba(212,175,55,0.22)]'
-                    : 'border-transparent text-[#FAF4E8]/70 hover:border-[#D4AF37]/35 hover:text-[#E5C366]'
-                }`}
-              >
-                {isActive && (
-                  <span aria-hidden="true" className="h-1 w-1 rotate-45 bg-[#E5C366]" />
-                )}
-                {link.label}
-              </Link>
-            );
-          })}
-        </nav>
-      </header>
-
-      <main>
-        {/* 1. Opening: Widodo & Wilujeng */}
-        <HeroCountdownSection guestName={effectiveGuestName} />
-
-        {/* 2. Pernikahan: Heni Widodo putra Bapak Sanidjo & Wilujeng putri Bapak Keman (Alm.) */}
-        <CoupleProfileSection />
-
-        {/* 3. Akad Nikah: 1 Januari 2027 jam 10.00 WIB, Jl. Karang Pucang No. 14 Sidorejo Tuban */}
-        <EventDetailsSection />
-
-        {/* 4. Gallery Foto */}
-        <PreweddGallerySection />
-
-        {/* 5. Kata-Kata */}
-        <WordsSection />
-
-        {/* Doa & Ucapan Tamu */}
-        <WishesLeaderboardSection
-          defaultGuestName={effectiveGuestName}
-          topFiveLatestWishes={topFiveLatestWishes}
-          allWishes={wishes}
-          attendanceSummary={attendanceSummary}
-          isLoading={isLoadingWishes}
-          onAddWish={addWish}
-        />
-      </main>
-
-      {/* 6. Ucapan Terima Kasih */}
-      <footer
-        id="terima-kasih"
-        className="bg-kawung-pattern section-px relative scroll-mt-20 overflow-hidden border-t border-[#D4AF37]/25 bg-[#120B06]/40 pt-12 pb-[max(5.5rem,calc(env(safe-area-inset-bottom)+4.25rem))] text-center sm:pt-20 sm:pb-24"
-      >
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(212,175,55,0.14),transparent_62%)]"
-          aria-hidden="true"
-        />
-        <MelatiGarland className="garland-sway pointer-events-none absolute top-0 left-0 h-28 w-auto opacity-80 sm:h-44" />
-        <MelatiGarland className="garland-sway garland-sway--alt pointer-events-none absolute top-0 right-0 h-28 w-auto -scale-x-100 opacity-80 sm:h-44" />
-        <div className="relative mx-auto max-w-2xl">
-          <KeratonCard
-            shape="arch"
-            data-reveal="royal-card"
-            className="px-6 pt-12 pb-8 sm:px-12 sm:pt-20 sm:pb-12"
+  const renderActiveSection = () => {
+    switch (targetSectionId) {
+      case 'mempelai':
+        return <CoupleProfileSection />;
+      case 'detail-acara':
+        return <EventDetailsSection />;
+      case 'galeri-prewedd':
+        return <PreweddGallerySection />;
+      case 'kata-kata':
+        return <WordsSection />;
+      case 'ucapan-doa':
+        return (
+          <WishesLeaderboardSection
+            defaultGuestName={effectiveGuestName}
+            topFiveLatestWishes={topFiveLatestWishes}
+            allWishes={wishes}
+            attendanceSummary={attendanceSummary}
+            isLoading={isLoadingWishes}
+            onAddWish={addWish}
+          />
+        );
+      case 'terima-kasih':
+        return (
+          <footer
+            id="terima-kasih"
+            className="bg-kawung-pattern section-px relative flex flex-1 flex-col justify-center overflow-hidden bg-[#120B06]/40 py-10 text-center sm:py-16"
           >
-            <GununganEmblem className="mx-auto mb-3.5 h-16 w-12 opacity-90 sm:mb-4 sm:h-20 sm:w-14" />
-            <p className="text-[11px] font-semibold tracking-[0.28em] text-[#D4AF37] uppercase sm:text-xs sm:tracking-[0.3em]">
-              {WEDDING_CONFIG.thankYou.eyebrow}
-            </p>
-            <h2 className="mt-2 text-[clamp(1.7rem,6vw,2.6rem)] font-semibold tracking-[0.03em] text-[#FAF4E8]">
-              {WEDDING_CONFIG.thankYou.title}
-            </h2>
-            <p className="text-foil mt-2 px-2 pb-1 font-script text-4xl leading-tight sm:text-5xl">
-              {WEDDING_CONFIG.thankYou.javaneseGreeting}
-            </p>
-            <BatikDivider className="my-4 sm:my-5" />
-            <p className="text-sm leading-relaxed text-[#FAF4E8]/85 sm:text-base">
-              {WEDDING_CONFIG.thankYou.message}
-            </p>
-            <div className="mt-6 border-t border-[#D4AF37]/20 pt-5 sm:mt-7 sm:pt-6">
-              <p className="text-foil font-display text-xl font-semibold tracking-[0.06em] sm:text-2xl">
-                {WEDDING_CONFIG.couple.groom.fullName}{' '}
-                <span className="font-script text-3xl font-normal">&amp;</span>{' '}
-                {WEDDING_CONFIG.couple.bride.fullName}
-              </p>
-              <p className="mt-2 text-xs tracking-wider text-[#FAF4E8]/70 uppercase">
-                {WEDDING_CONFIG.thankYou.familyNote}
-              </p>
-              <p className="mt-1 text-xs text-[#FAF4E8]/55">{WEDDING_CONFIG.displayDate}</p>
+            <div
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(212,175,55,0.14),transparent_62%)]"
+              aria-hidden="true"
+            />
+            <MelatiGarland className="garland-sway pointer-events-none absolute top-0 left-0 h-28 w-auto opacity-80 sm:h-44" />
+            <MelatiGarland className="garland-sway garland-sway--alt pointer-events-none absolute top-0 right-0 h-28 w-auto -scale-x-100 opacity-80 sm:h-44" />
+            <div className="relative mx-auto w-full max-w-2xl">
+              <KeratonCard
+                shape="arch"
+                data-reveal="royal-card"
+                className="px-6 pt-12 pb-8 sm:px-12 sm:pt-20 sm:pb-12"
+              >
+                <GununganEmblem className="mx-auto mb-3.5 h-16 w-12 opacity-90 sm:mb-4 sm:h-20 sm:w-14" />
+                <p className="text-[11px] font-semibold tracking-[0.28em] text-[#D4AF37] uppercase sm:text-xs sm:tracking-[0.3em]">
+                  {WEDDING_CONFIG.thankYou.eyebrow}
+                </p>
+                <h2 className="mt-2 text-[clamp(1.7rem,6vw,2.6rem)] font-semibold tracking-[0.03em] text-[#FAF4E8]">
+                  {WEDDING_CONFIG.thankYou.title}
+                </h2>
+                <p className="text-foil mt-2 px-2 pb-1 font-script text-4xl leading-tight sm:text-5xl">
+                  {WEDDING_CONFIG.thankYou.javaneseGreeting}
+                </p>
+                <BatikDivider className="my-4 sm:my-5" />
+                <p className="text-sm leading-relaxed text-[#FAF4E8]/85 sm:text-base">
+                  {WEDDING_CONFIG.thankYou.message}
+                </p>
+                <div className="mt-6 border-t border-[#D4AF37]/20 pt-5 sm:mt-7 sm:pt-6">
+                  <p className="text-foil font-display text-xl font-semibold tracking-[0.06em] sm:text-2xl">
+                    {WEDDING_CONFIG.couple.groom.fullName}{' '}
+                    <span className="font-script text-3xl font-normal">&amp;</span>{' '}
+                    {WEDDING_CONFIG.couple.bride.fullName}
+                  </p>
+                  <p className="mt-2 text-xs tracking-wider text-[#FAF4E8]/70 uppercase">
+                    {WEDDING_CONFIG.thankYou.familyNote}
+                  </p>
+                  <p className="mt-1 text-xs text-[#FAF4E8]/55">{WEDDING_CONFIG.displayDate}</p>
+                </div>
+              </KeratonCard>
             </div>
-          </KeratonCard>
-        </div>
-      </footer>
+          </footer>
+        );
+      case 'beranda':
+      default:
+        return <HeroCountdownSection guestName={effectiveGuestName} />;
+    }
+  };
+
+  return (
+    <div
+      ref={mainContainerRef}
+      key={targetSectionId}
+      className="relative z-[1] flex min-h-dvh flex-col text-[#FAF4E8]"
+    >
+      <div className="grain-overlay" aria-hidden="true" />
+
+      <main className="flex flex-1 flex-col">{renderActiveSection()}</main>
+
+      <PageBottomNav links={NAV_LINKS} currentSectionId={targetSectionId} />
 
       <MuteFloatingButton
         isMuted={isMuted}
