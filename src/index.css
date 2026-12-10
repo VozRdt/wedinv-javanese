@@ -200,13 +200,19 @@
 
 /* Kartu tiket dengan lubang sobekan halus (anti-aliased di Retina iOS & Android) */
 .ticket-notch {
-  --notch: 8.25rem;
+  --notch: 5.75rem;
   -webkit-mask:
     radial-gradient(circle 13px at 0 var(--notch), rgba(0, 0, 0, 0) 12.2px, #000 13.2px) left / 51% 100% no-repeat,
     radial-gradient(circle 13px at 100% var(--notch), rgba(0, 0, 0, 0) 12.2px, #000 13.2px) right / 51% 100% no-repeat;
   mask:
     radial-gradient(circle 13px at 0 var(--notch), rgba(0, 0, 0, 0) 12.2px, #000 13.2px) left / 51% 100% no-repeat,
     radial-gradient(circle 13px at 100% var(--notch), rgba(0, 0, 0, 0) 12.2px, #000 13.2px) right / 51% 100% no-repeat;
+}
+
+@media (min-width: 640px) {
+  .ticket-notch {
+    --notch: 7rem;
+  }
 }
 
 @media (min-width: 768px) {

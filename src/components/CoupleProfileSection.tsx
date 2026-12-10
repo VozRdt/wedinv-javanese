@@ -15,8 +15,8 @@ function ArchPortrait({
   photoAlt?: string;
 }) {
   return (
-    <div className="relative mx-auto w-[11.5rem] sm:w-[13.5rem]">
-      <div className="relative aspect-[3/4] rounded-t-full rounded-b-2xl border border-[#D4AF37]/55 bg-[#1A110A]/90 p-[7px] shadow-[0_30px_50px_-25px_rgba(0,0,0,0.9)]">
+    <div className="relative mx-auto w-[6.75rem] min-[390px]:w-[7.75rem] sm:w-[11rem] md:w-[12.5rem]">
+      <div className="relative aspect-[3/4] rounded-t-full rounded-b-2xl border border-[#D4AF37]/55 bg-[#1A110A]/90 p-[5px] shadow-[0_30px_50px_-25px_rgba(0,0,0,0.9)] sm:p-[7px]">
         <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-t-full rounded-b-xl border border-[#D4AF37]/25 bg-gradient-to-b from-[#2E1F12] via-[#20150C] to-[#140C07]">
           {photoSrc ? (
             <>
@@ -76,41 +76,41 @@ function ProfileCard({
   const initial = person.fullName.charAt(0).toUpperCase();
 
   return (
-    <div data-reveal-item className={`flex flex-col items-center text-center ${className}`}>
+    <div data-reveal-item className={`flex min-w-0 flex-col items-center text-center ${className}`}>
       <ArchPortrait
         initial={initial}
         photoSrc={person.photoSrc}
         photoAlt={person.photoAlt ?? `Potret ${person.fullName}`}
       />
 
-      <p className="mt-5 inline-flex items-center gap-2.5 text-[10.5px] font-semibold tracking-[0.3em] text-[#D4AF37] uppercase sm:mt-6 sm:tracking-[0.32em]">
-        <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 border border-[#D4AF37]/70" />
+      <p className="mt-3 inline-flex items-center gap-1.5 text-[8.5px] font-semibold tracking-[0.18em] text-[#D4AF37] uppercase sm:mt-5 sm:gap-2.5 sm:text-[10.5px] sm:tracking-[0.32em]">
+        <span aria-hidden="true" className="hidden h-1.5 w-1.5 rotate-45 border border-[#D4AF37]/70 sm:inline-block" />
         {roleLabel}
-        <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 border border-[#D4AF37]/70" />
+        <span aria-hidden="true" className="hidden h-1.5 w-1.5 rotate-45 border border-[#D4AF37]/70 sm:inline-block" />
       </p>
 
-      <h3 className="text-foil mt-1.5 px-4 pb-1 font-script text-[2.75rem] leading-[1.15] font-normal break-words sm:text-[3.3rem]">
+      <h3 className="text-foil mt-1 px-1 pb-0.5 font-script text-[1.65rem] leading-[1.1] font-normal break-words min-[390px]:text-[1.9rem] sm:mt-1.5 sm:px-4 sm:text-[3rem]">
         {person.fullName}
       </h3>
 
-      <div aria-hidden="true" className="my-3.5 flex items-center gap-2 sm:my-4">
-        <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#D4AF37]/55" />
-        <span className="h-1.5 w-1.5 rotate-45 bg-[#D4AF37]/70" />
-        <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#D4AF37]/55" />
+      <div aria-hidden="true" className="my-2 flex items-center gap-1.5 sm:my-3.5 sm:gap-2">
+        <span className="h-px w-6 bg-gradient-to-r from-transparent to-[#D4AF37]/55 sm:w-10" />
+        <span className="h-1 w-1 rotate-45 bg-[#D4AF37]/70 sm:h-1.5 sm:w-1.5" />
+        <span className="h-px w-6 bg-gradient-to-l from-transparent to-[#D4AF37]/55 sm:w-10" />
       </div>
 
-      <p className="font-serif text-[15px] text-[#FAF4E8]/60 italic sm:text-base">{person.childOrder}</p>
-      <p className="mt-1 font-display text-[15px] tracking-[0.06em] break-words text-[#F3D98B] sm:text-base">
+      <p className="font-serif text-[12px] text-[#FAF4E8]/65 italic sm:text-base">{person.childOrder}</p>
+      <p className="mt-0.5 font-display text-[11px] leading-snug tracking-[0.04em] break-words text-[#F3D98B] min-[390px]:text-[12px] sm:mt-1 sm:text-base sm:tracking-[0.06em]">
         {person.fatherName}
       </p>
       {person.motherName && (
-        <p className="font-display text-[15px] tracking-[0.06em] break-words text-[#F3D98B] sm:text-base">
+        <p className="font-display text-[11px] leading-snug tracking-[0.04em] break-words text-[#F3D98B] min-[390px]:text-[12px] sm:text-base sm:tracking-[0.06em]">
           &amp; {person.motherName}
         </p>
       )}
 
       {person.instagram && (
-        <span className="mt-4 inline-block rounded-full border border-[#D4AF37]/30 bg-[#1A120B]/80 px-3.5 py-1 text-xs tracking-wide text-[#E5C366]">
+        <span className="mt-2.5 inline-block rounded-full border border-[#D4AF37]/30 bg-[#1A120B]/80 px-2.5 py-0.5 text-[10px] tracking-wide text-[#E5C366] sm:mt-4 sm:px-3.5 sm:py-1 sm:text-xs">
           {person.instagram}
         </span>
       )}
@@ -125,20 +125,21 @@ export function CoupleProfileSection() {
   return (
     <section
       id="mempelai"
-      className="section-px relative flex min-h-dvh flex-1 flex-col justify-center overflow-hidden bg-[#160F09]/38 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(5.5rem,calc(env(safe-area-inset-bottom)+4.5rem))] sm:pt-14 sm:pb-28 lg:pt-18"
+      className="section-px relative flex min-h-dvh flex-1 flex-col justify-center overflow-hidden bg-[#160F09]/38 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(4.75rem,calc(env(safe-area-inset-bottom)+4rem))] sm:pt-10 sm:pb-24"
     >
       <div className="bg-songket pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-[#120B06]/45 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#120B06]/45 to-transparent sm:h-48"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#120B06]/45 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#120B06]/45 to-transparent sm:h-48"
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto max-w-5xl">
+      <div className="relative mx-auto w-full max-w-4xl">
         <SectionHeading
+          compact
           index="I"
           eyebrow="Mempelai Berbahagia"
           watermark="Pambagya"
@@ -153,24 +154,23 @@ export function CoupleProfileSection() {
 
         <div
           data-reveal="stagger"
-          className="mt-9 grid items-start gap-7 sm:mt-12 sm:gap-9 md:grid-cols-[1fr_auto_1fr] md:gap-8"
+          className="mt-5 grid grid-cols-[1fr_auto_1fr] items-start gap-2 sm:mt-9 sm:gap-6 md:gap-8"
         >
           <ProfileCard person={WEDDING_CONFIG.couple.groom} roleLabel="Mempelai Pria" />
 
           <div
             data-reveal-item
-            className="flex items-center justify-center gap-4 md:mt-32 md:flex-col"
+            className="mt-14 flex flex-col items-center justify-center gap-2 sm:mt-24 sm:gap-3 md:mt-28"
             aria-hidden="true"
           >
-            <span className="h-px w-14 bg-gradient-to-r from-transparent to-[#D4AF37]/60 md:h-16 md:w-px md:bg-gradient-to-b" />
-            <span className="font-script text-5xl leading-none text-[#E5C366] sm:text-6xl md:text-7xl">&amp;</span>
-            <span className="h-px w-14 bg-gradient-to-l from-transparent to-[#D4AF37]/60 md:h-16 md:w-px md:bg-gradient-to-t" />
+            <span className="h-8 w-px bg-gradient-to-b from-transparent to-[#D4AF37]/60 sm:h-14" />
+            <span className="font-script text-3xl leading-none text-[#E5C366] sm:text-5xl md:text-6xl">&amp;</span>
+            <span className="h-8 w-px bg-gradient-to-t from-transparent to-[#D4AF37]/60 sm:h-14" />
           </div>
 
           <ProfileCard
             person={WEDDING_CONFIG.couple.bride}
             roleLabel="Mempelai Wanita"
-            className="md:mt-12"
           />
         </div>
       </div>

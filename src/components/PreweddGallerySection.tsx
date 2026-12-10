@@ -3,8 +3,8 @@ import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import { WEDDING_CONFIG } from '../config/weddingConfig';
 import { SectionHeading } from './JavaneseOrnaments';
 
-/** Pola kolase editorial: satu foto besar, satu memanjang, dua kecil. */
-const COLLAGE_SPANS = ['col-span-2 row-span-2', 'row-span-2', '', ''];
+/** Pola kolase editorial di layar besar, 2x2 ringkas di HP agar tampil penuh tanpa scroll. */
+const COLLAGE_SPANS = ['lg:col-span-2 lg:row-span-2', 'lg:row-span-2', '', ''];
 
 /**
  * Galeri foto prewedding bernuansa Adat Jawa lengkap dengan modal lightbox.
@@ -54,11 +54,12 @@ export function PreweddGallerySection() {
   return (
     <section
       id="galeri-prewedd"
-      className="section-px relative flex min-h-dvh flex-1 flex-col justify-center overflow-hidden bg-[#120B06]/40 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(5.5rem,calc(env(safe-area-inset-bottom)+4.5rem))] sm:pt-14 sm:pb-28 lg:pt-18"
+      className="section-px relative flex min-h-dvh flex-1 flex-col justify-center overflow-hidden bg-[#120B06]/40 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(4.75rem,calc(env(safe-area-inset-bottom)+4rem))] sm:pt-10 sm:pb-24"
     >
       <div className="bg-parang-subtle pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div className="relative mx-auto max-w-5xl">
+      <div className="relative mx-auto w-full max-w-5xl">
         <SectionHeading
+          compact
           index="III"
           eyebrow="Potret Kenangan"
           title="Gallery Foto"
@@ -68,7 +69,7 @@ export function PreweddGallerySection() {
 
         <div
           data-reveal="gallery-grid"
-          className="mt-8 grid auto-rows-[8.75rem] grid-cols-2 gap-3 sm:mt-12 sm:auto-rows-[12rem] sm:gap-4 lg:auto-rows-[13.5rem] lg:grid-cols-4 lg:gap-5"
+          className="mt-4 grid auto-rows-[clamp(8.5rem,24dvh,12.5rem)] grid-cols-2 gap-2.5 sm:mt-8 sm:auto-rows-[clamp(10rem,25dvh,13.5rem)] sm:gap-4 lg:auto-rows-[clamp(10rem,22dvh,13rem)] lg:grid-cols-4 lg:gap-5"
         >
           {photos.map((photo, index) => (
             <button
@@ -88,19 +89,19 @@ export function PreweddGallerySection() {
               <div className="absolute inset-0 bg-gradient-to-t from-[#0E0804]/95 via-[#0E0804]/15 to-transparent" />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-2 rounded-xl border border-[#F3D98B]/20 transition-all duration-500 group-hover:inset-2.5 group-hover:border-[#F3D98B]/50"
+                className="pointer-events-none absolute inset-1.5 rounded-xl border border-[#F3D98B]/20 transition-all duration-500 group-hover:inset-2 group-hover:border-[#F3D98B]/50 sm:inset-2"
               />
-              <span className="absolute top-3.5 left-4 font-display text-[10px] tracking-[0.3em] text-[#F3D98B]/85">
+              <span className="absolute top-2.5 left-3 font-display text-[9px] tracking-[0.26em] text-[#F3D98B]/85 sm:top-3.5 sm:left-4 sm:text-[10px]">
                 No. {String(index + 1).padStart(2, '0')}
               </span>
-              <div className="absolute top-3 right-3 flex h-7 w-7 items-center justify-center rounded-full border border-[#D4AF37]/40 bg-[#1A120B]/80 text-[#E5C366] opacity-85 transition group-hover:opacity-100 group-focus-visible:opacity-100 sm:h-8 sm:w-8 sm:opacity-0">
-                <Expand className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
+              <div className="absolute top-2.5 right-2.5 flex h-6 w-6 items-center justify-center rounded-full border border-[#D4AF37]/40 bg-[#1A120B]/80 text-[#E5C366] opacity-85 transition group-hover:opacity-100 group-focus-visible:opacity-100 sm:top-3 sm:right-3 sm:h-8 sm:w-8 sm:opacity-0">
+                <Expand className="h-3 w-3 sm:h-4 sm:w-4" aria-hidden="true" />
               </div>
-              <div className="absolute right-0 bottom-0 left-0 p-3.5 sm:p-5">
-                <h3 className="font-display text-xs font-semibold tracking-[0.18em] text-[#F3D98B] uppercase sm:text-sm">
+              <div className="absolute right-0 bottom-0 left-0 p-2.5 sm:p-4">
+                <h3 className="font-display text-[11px] font-semibold tracking-[0.14em] text-[#F3D98B] uppercase sm:text-sm sm:tracking-[0.18em]">
                   {photo.title}
                 </h3>
-                <p className="mt-1 hidden font-serif text-[13px] leading-snug text-[#FAF4E8]/75 italic min-[420px]:line-clamp-2 sm:text-sm">
+                <p className="mt-0.5 hidden font-serif text-[12px] leading-snug text-[#FAF4E8]/75 italic sm:mt-1 sm:line-clamp-2 sm:text-sm">
                   {photo.caption}
                 </p>
               </div>

@@ -517,6 +517,7 @@ export function SectionHeading({
   title,
   subtitle,
   watermark,
+  compact = false,
   className = '',
 }: {
   index?: string;
@@ -524,6 +525,7 @@ export function SectionHeading({
   title?: ReactNode;
   subtitle?: ReactNode;
   watermark?: string;
+  compact?: boolean;
   className?: string;
 }) {
   return (
@@ -531,41 +533,67 @@ export function SectionHeading({
       {watermark && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 font-script text-[clamp(4rem,18vw,9rem)] leading-none whitespace-nowrap text-[#D4AF37]/[0.07] select-none sm:top-6"
+          className={`pointer-events-none absolute left-1/2 -translate-x-1/2 font-script leading-none whitespace-nowrap text-[#D4AF37]/[0.07] select-none ${
+            compact
+              ? 'top-2 text-[clamp(3.2rem,14vw,7rem)] sm:top-4'
+              : 'top-4 text-[clamp(4rem,18vw,9rem)] sm:top-6'
+          }`}
         >
           {watermark}
         </span>
       )}
       <div className="relative flex flex-col items-center">
         {index && (
-          <span className="font-display text-xs tracking-[0.4em] text-[#D4AF37]/75">{index}</span>
+          <span
+            className={`font-display tracking-[0.4em] text-[#D4AF37]/75 ${
+              compact ? 'text-[10px] sm:text-xs' : 'text-xs'
+            }`}
+          >
+            {index}
+          </span>
         )}
         <span
           aria-hidden="true"
-          className="my-2 h-6 w-px bg-gradient-to-b from-[#D4AF37]/0 via-[#D4AF37]/55 to-[#D4AF37]/0 sm:my-3 sm:h-8"
+          className={`w-px bg-gradient-to-b from-[#D4AF37]/0 via-[#D4AF37]/55 to-[#D4AF37]/0 ${
+            compact ? 'my-1 h-3.5 sm:my-2 sm:h-6' : 'my-2 h-6 sm:my-3 sm:h-8'
+          }`}
         />
         <p
           data-header-eyebrow
-          className="inline-flex items-center gap-2.5 text-[10.5px] font-semibold tracking-[0.3em] text-[#D4AF37] uppercase sm:text-xs sm:tracking-[0.32em]"
+          className={`inline-flex items-center gap-2 font-semibold text-[#D4AF37] uppercase ${
+            compact
+              ? 'text-[9.5px] tracking-[0.24em] sm:text-xs sm:tracking-[0.32em]'
+              : 'text-[10.5px] tracking-[0.3em] sm:text-xs sm:tracking-[0.32em]'
+          }`}
         >
           <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 border border-[#D4AF37]/70" />
           {eyebrow}
           <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 border border-[#D4AF37]/70" />
         </p>
         {title && (
-          <h2 className="mt-2.5 text-[clamp(1.75rem,6.2vw,3rem)] leading-[1.15] font-semibold tracking-[0.03em] text-[#FAF4E8] sm:mt-3">
+          <h2
+            className={`leading-[1.15] font-semibold tracking-[0.03em] text-[#FAF4E8] ${
+              compact
+                ? 'mt-1.5 text-[clamp(1.35rem,5.2vw,2.5rem)] sm:mt-2'
+                : 'mt-2.5 text-[clamp(1.75rem,6.2vw,3rem)] sm:mt-3'
+            }`}
+          >
             {title}
           </h2>
         )}
         {subtitle && (
           <p
             data-header-subtitle
-            className="mx-auto mt-3 max-w-xl font-serif text-[1.05rem] leading-relaxed text-[#FAF4E8]/72 italic sm:mt-4 sm:text-xl"
+            className={`mx-auto max-w-xl font-serif text-[#FAF4E8]/72 italic ${
+              compact
+                ? 'mt-1.5 text-[0.85rem] leading-snug sm:mt-2.5 sm:text-lg sm:leading-relaxed'
+                : 'mt-3 text-[1.05rem] leading-relaxed sm:mt-4 sm:text-xl'
+            }`}
           >
             {subtitle}
           </p>
         )}
-        <BatikDivider className="mt-3.5 sm:mt-5" />
+        <BatikDivider className={compact ? 'mt-1.5 !py-0.5 sm:mt-3 sm:!py-1.5' : 'mt-3.5 sm:mt-5'} />
       </div>
     </div>
   );
