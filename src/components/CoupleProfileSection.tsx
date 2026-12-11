@@ -154,7 +154,15 @@ export function CoupleProfileSection() {
               Mempelai
             </>
           }
-          subtitle="Dengan memohon rahmat dan ridho Tuhan Yang Maha Esa, kami bermaksud menyelenggarakan pernikahan putra-putri kami:"
+          subtitle={
+            <>
+              <span className="mb-1 block font-semibold text-[#F3D98B]/90">
+                Assalamu&apos;alaikum Warahmatullahi Wabarakatuh
+              </span>
+              Kanthi nyadong sihberkahing Gusti Allah SWT ingkang Maha Asih, ing pangangkah kawula
+              sagotrah badhe anglaksanakaken pawiwahan anak kulo:
+            </>
+          }
         />
 
         <div
