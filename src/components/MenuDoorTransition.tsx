@@ -122,10 +122,10 @@ export function MenuDoorTransition({
       0.34,
     );
 
-    // FASE 2: Melaju masuk menembus siluet Gunungan Wayang menuju halaman baru (0.40s - 1.00s)
+    // FASE 2: Melaju masuk menembus siluet Gunungan Wayang menuju halaman baru (0.40s - 0.98s)
     tl.to(
       crest,
-      { opacity: 0, scale: 1.45, duration: 0.26, ease: 'power2.in' },
+      { opacity: 0, scale: 1.32, duration: 0.24, ease: 'power2.in' },
       0.4,
     )
       .to(
@@ -135,14 +135,14 @@ export function MenuDoorTransition({
       )
       .to(
         lightSpill,
-        { opacity: 0, scale: 2.6, duration: 0.5, ease: 'power2.out' },
+        { opacity: 0, scale: 2.2, duration: 0.46, ease: 'power2.out' },
         0.42,
       )
       .to(
         portal,
         {
-          scale: 5.8,
-          duration: 0.6,
+          scale: 4.8,
+          duration: 0.56,
           ease: 'power3.in',
           force3D: true,
         },
@@ -155,7 +155,7 @@ export function MenuDoorTransition({
           duration: 0.22,
           ease: 'power2.out',
         },
-        0.78,
+        0.74,
       );
 
     // Halaman baru mendekat dari dalam Gunungan hingga memenuhi layar
@@ -296,20 +296,20 @@ export function MenuDoorTransition({
             strokeLinecap="round"
           />
         </svg>
+      </div>
 
-        {/* Wayang Gunungan & judul menu tujuan di jantung siluet */}
-        <div
-          ref={crestRef}
-          className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-6 pt-4 text-center will-change-transform"
-        >
-          <GununganWayang className="h-36 w-auto opacity-95 drop-shadow-[0_0_26px_rgba(212,175,55,0.45)] sm:h-48" />
-          <p className="mt-2 text-[9.5px] font-semibold tracking-[0.36em] text-[#D4AF37]/90 uppercase sm:text-[11px]">
-            Memasuki
-          </p>
-          <p className="text-foil mt-1 font-display text-lg font-semibold tracking-[0.14em] uppercase sm:text-2xl">
-            {request.label}
-          </p>
-        </div>
+      {/* Wayang Gunungan & judul menu tujuan terpisah dari zoom besar portal agar GPU selalu ringan */}
+      <div
+        ref={crestRef}
+        className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-6 pt-4 text-center will-change-transform"
+      >
+        <GununganWayang className="h-36 w-auto opacity-95 sm:h-48" />
+        <p className="mt-2 text-[9.5px] font-semibold tracking-[0.36em] text-[#D4AF37]/90 uppercase sm:text-[11px]">
+          Memasuki
+        </p>
+        <p className="text-foil mt-1 font-display text-lg font-semibold tracking-[0.14em] uppercase sm:text-2xl">
+          {request.label}
+        </p>
       </div>
     </div>
   );

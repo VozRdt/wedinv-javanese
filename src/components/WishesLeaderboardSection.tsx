@@ -135,7 +135,7 @@ export function WishesLeaderboardSection({
         {/* Ringkasan Kehadiran */}
         <div
           data-reveal="stagger"
-          className="mx-auto mt-8 grid max-w-3xl grid-cols-3 overflow-hidden rounded-2xl border border-[#D4AF37]/30 bg-[#1C130B]/85 text-center shadow-[0_24px_50px_-30px_rgba(0,0,0,0.9)] backdrop-blur-sm sm:mt-10"
+          className="mx-auto mt-8 grid max-w-3xl grid-cols-3 overflow-hidden rounded-2xl border border-[#D4AF37]/30 bg-[#1C130B]/92 text-center shadow-[0_24px_50px_-30px_rgba(0,0,0,0.9)] sm:mt-10"
         >
           <div data-reveal-item className="px-1.5 py-3.5 sm:px-2 sm:py-5">
             <div className="text-foil font-display text-2xl font-semibold tabular-nums sm:text-3xl">

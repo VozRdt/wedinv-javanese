@@ -9,10 +9,12 @@ function ArchPortrait({
   initial,
   photoSrc,
   photoAlt,
+  photoPosition,
 }: {
   initial: string;
   photoSrc?: string;
   photoAlt?: string;
+  photoPosition?: string;
 }) {
   return (
     <div className="relative mx-auto w-[6.75rem] min-[390px]:w-[7.75rem] sm:w-[11rem] md:w-[12.5rem]">
@@ -23,8 +25,10 @@ function ArchPortrait({
               <img
                 src={photoSrc}
                 alt={photoAlt ?? `Potret ${initial}`}
-                loading="lazy"
-                className="h-full w-full object-cover object-[50%_20%]"
+                loading="eager"
+                decoding="async"
+                style={{ objectPosition: photoPosition ?? '50% 24%' }}
+                className="h-full w-full object-cover"
               />
               <div
                 aria-hidden="true"
@@ -81,6 +85,7 @@ function ProfileCard({
         initial={initial}
         photoSrc={person.photoSrc}
         photoAlt={person.photoAlt ?? `Potret ${person.fullName}`}
+        photoPosition={person.photoPosition}
       />
 
       <p className="mt-3 inline-flex items-center gap-1.5 text-[8.5px] font-semibold tracking-[0.18em] text-[#D4AF37] uppercase sm:mt-5 sm:gap-2.5 sm:text-[10.5px] sm:tracking-[0.32em]">

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import {
   Navigate,
   Route,
@@ -9,8 +9,6 @@ import {
   useSearchParams,
 } from 'react-router-dom';
 import { CoverGate } from './components/CoverGate';
-import { CoupleProfileSection } from './components/CoupleProfileSection';
-import { EventDetailsSection } from './components/EventDetailsSection';
 import { HeroCountdownSection } from './components/HeroCountdownSection';
 import {
   BatikDivider,
@@ -24,9 +22,6 @@ import {
 } from './components/MenuDoorTransition';
 import { MuteFloatingButton } from './components/MuteFloatingButton';
 import { PageBottomNav, type NavLinkItem } from './components/PageBottomNav';
-import { PreweddGallerySection } from './components/PreweddGallerySection';
-import { WishesLeaderboardSection } from './components/WishesLeaderboardSection';
-import { WordsSection } from './components/WordsSection';
 import { WEDDING_CONFIG } from './config/weddingConfig';
 import { useBackgroundAudio } from './hooks/useBackgroundAudio';
 import { useLenisGsapReveal } from './hooks/useLenisGsapReveal';
@@ -36,6 +31,25 @@ import {
   type AttendanceSummary,
 } from './hooks/useWeddingStorage';
 import type { WishEntry } from './types/wedding';
+
+const loadCoupleProfileSection = () =>
+  import('./components/CoupleProfileSection').then((m) => ({ default: m.CoupleProfileSection }));
+const loadEventDetailsSection = () =>
+  import('./components/EventDetailsSection').then((m) => ({ default: m.EventDetailsSection }));
+const loadPreweddGallerySection = () =>
+  import('./components/PreweddGallerySection').then((m) => ({ default: m.PreweddGallerySection }));
+const loadWordsSection = () =>
+  import('./components/WordsSection').then((m) => ({ default: m.WordsSection }));
+const loadWishesLeaderboardSection = () =>
+  import('./components/WishesLeaderboardSection').then((m) => ({
+    default: m.WishesLeaderboardSection,
+  }));
+
+const CoupleProfileSection = lazy(loadCoupleProfileSection);
+const EventDetailsSection = lazy(loadEventDetailsSection);
+const PreweddGallerySection = lazy(loadPreweddGallerySection);
+const WordsSection = lazy(loadWordsSection);
+const WishesLeaderboardSection = lazy(loadWishesLeaderboardSection);
 
 const NAV_LINKS: readonly NavLinkItem[] = [
   { slug: '', path: '/undangan', sectionId: 'beranda', label: 'Opening' },
@@ -138,6 +152,19 @@ function InvitationPage({
       saveGuestName(queryGuestName);
     }
   }, [queryGuestName, guestName, saveGuestName]);
+
+  // Prefetch ringan halaman menu lainnya saat idle agar perpindahan menu selalu instan
+  useEffect(() => {
+    if (!canRenderInvitation) return;
+    const timer = window.setTimeout(() => {
+      void loadCoupleProfileSection();
+      void loadEventDetailsSection();
+      void loadPreweddGallerySection();
+      void loadWordsSection();
+      void loadWishesLeaderboardSection();
+    }, 800);
+    return () => window.clearTimeout(timer);
+  }, [canRenderInvitation]);
 
   useEffect(() => {
     if (!canRenderInvitation) return;
@@ -280,7 +307,9 @@ function InvitationPage({
           key={displayedSectionId}
           className="flex flex-1 flex-col"
         >
-          <main className="flex flex-1 flex-col">{renderActiveSection()}</main>
+          <main className="flex flex-1 flex-col">
+            <Suspense fallback={null}>{renderActiveSection()}</Suspense>
+          </main>
         </div>
       </div>
 
@@ -338,6 +367,8 @@ export function App() {
         <img
           src={WEDDING_CONFIG.backgroundImage}
           alt=""
+          decoding="async"
+          fetchPriority="high"
           className="h-full w-full scale-[1.02] object-cover object-[50%_28%]"
         />
         <div className="absolute inset-0 bg-[#140D08]/58" />

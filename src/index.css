@@ -117,25 +117,26 @@
   background-image: url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.08'%3E%3Cpath d='M28 2 54 28 28 54 2 28Z'/%3E%3Cpath d='M28 15 41 28 28 41 15 28Z'/%3E%3C/g%3E%3Cg fill='%23d4af37' fill-opacity='0.14'%3E%3Ccircle cx='28' cy='28' r='1.6'/%3E%3Ccircle cx='0' cy='0' r='1.6'/%3E%3Ccircle cx='56' cy='0' r='1.6'/%3E%3Ccircle cx='0' cy='56' r='1.6'/%3E%3Ccircle cx='56' cy='56' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-/* Butiran film halus agar warna tidak terasa "datar digital" */
+/* Lapisan suasana halus tanpa filter SVG feTurbulence / mix-blend-mode agar 60fps di semua perangkat */
 .grain-overlay {
   position: fixed;
   inset: 0;
   z-index: 45;
   pointer-events: none;
-  opacity: 0.065;
-  transform: translateZ(0);
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-image: radial-gradient(
+    ellipse 85% 75% at 50% 45%,
+    transparent 55%,
+    rgba(10, 6, 3, 0.24) 100%
+  );
 }
 
-/* Kertas surat gading untuk form ucapan */
+/* Kertas surat gading untuk form ucapan (ringan tanpa filter SVG feTurbulence) */
 .paper-texture {
   background-color: #f3e6cc;
   background-image:
-    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 250, 238, 0.7), transparent 70%),
-    radial-gradient(ellipse 90% 70% at 50% 110%, rgba(140, 98, 38, 0.24), transparent 70%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.3 0 0 0 0 0.14 0.7 0 0 0 -0.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 250, 238, 0.72), transparent 70%),
+    radial-gradient(ellipse 90% 70% at 50% 110%, rgba(140, 98, 38, 0.22), transparent 70%),
+    linear-gradient(180deg, rgba(255, 251, 240, 0.25) 0%, rgba(212, 184, 134, 0.14) 100%);
 }
 
 /* Baris bergaris seperti kertas surat */
@@ -173,8 +174,10 @@
   box-decoration-break: clone;
 }
 
-.text-foil-shimmer {
-  animation: foil-shimmer 9s ease-in-out infinite;
+@media (hover: hover) and (pointer: fine) {
+  .text-foil-shimmer {
+    animation: foil-shimmer 9s ease-in-out infinite;
+  }
 }
 
 @keyframes foil-shimmer {
@@ -354,9 +357,15 @@
 }
 
 .gate-bg-blur {
-  background-color: rgba(18, 12, 7, 0.14);
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
+  background-color: rgba(18, 12, 7, 0.34);
+}
+
+@media (min-width: 640px) and (pointer: fine) {
+  .gate-bg-blur {
+    background-color: rgba(18, 12, 7, 0.18);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+  }
 }
 
 .gate-card.is-entering {
@@ -397,7 +406,7 @@
 }
 
 @keyframes gate-card-out {
-  to { opacity: 0; transform: scale(0.88) translateY(-12px); filter: blur(4px); }
+  to { opacity: 0; transform: scale(0.88) translateY(-12px); }
 }
 
 @keyframes gate-scene-zoom {
@@ -433,9 +442,7 @@
 
   .gate-card {
     max-width: min(22.5rem, calc(100vw - 2.75rem)) !important;
-    background-image: linear-gradient(to bottom, rgba(38, 25, 15, 0.78), rgba(23, 15, 8, 0.84)) !important;
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    background-image: linear-gradient(to bottom, rgba(38, 25, 15, 0.9), rgba(23, 15, 8, 0.94)) !important;
   }
 }
 

@@ -13,7 +13,7 @@ export function useBackgroundAudio(src: string) {
   useEffect(() => {
     const audio = new Audio(src);
     audio.loop = true;
-    audio.preload = 'auto';
+    audio.preload = 'none';
     audio.volume = 0.55;
     audioRef.current = audio;
 

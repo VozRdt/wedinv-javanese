@@ -83,8 +83,9 @@ export function PreweddGallerySection() {
                 src={photo.src}
                 alt={photo.alt}
                 loading="lazy"
+                decoding="async"
                 style={photo.objectPosition ? { objectPosition: photo.objectPosition } : undefined}
-                className="absolute inset-0 h-full w-full object-cover transition duration-[1200ms] ease-out group-hover:scale-[1.06]"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0E0804]/95 via-[#0E0804]/15 to-transparent" />
               <span
@@ -116,7 +117,7 @@ export function PreweddGallerySection() {
           role="dialog"
           aria-modal="true"
           aria-label={`Foto prewedding: ${activePhoto.title}`}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/88 p-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-sm sm:p-5"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/92 p-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:backdrop-blur-sm sm:p-5"
           onClick={() => setSelectedIndex(null)}
         >
           <div
@@ -154,6 +155,7 @@ export function PreweddGallerySection() {
               <img
                 src={activePhoto.src}
                 alt={activePhoto.alt}
+                decoding="async"
                 className="max-h-[60dvh] w-auto max-w-full object-contain sm:max-h-[70dvh]"
               />
             </div>

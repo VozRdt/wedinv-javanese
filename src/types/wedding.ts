@@ -9,6 +9,7 @@ export interface PersonProfile {
   instagram?: string;
   photoSrc?: string;
   photoAlt?: string;
+  photoPosition?: string;
 }
 
 export interface EventDetail {

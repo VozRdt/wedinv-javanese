@@ -47,24 +47,32 @@ export function useLenisGsapReveal(
     ).matches;
     if (prefersReducedMotion) return;
 
-    const lenis = new Lenis({
-      duration: 1.35,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      wheelMultiplier: 0.88,
-    });
-    lenisRef.current = lenis;
+    const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+    let lenis: Lenis | null = null;
+    let handleLenisScroll: (() => void) | null = null;
+    let tickerCallback: ((time: number) => void) | null = null;
 
-    const handleLenisScroll = () => {
-      ScrollTrigger.update();
-    };
-    lenis.on('scroll', handleLenisScroll);
+    // Jalankan Lenis hanya pada desktop (mouse/trackpad); perangkat sentuh memakai native GPU scroll
+    if (isFinePointer) {
+      lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        wheelMultiplier: 0.9,
+      });
+      lenisRef.current = lenis;
 
-    const tickerCallback = (time: number) => {
-      lenis.raf(time * 1000);
-    };
-    gsap.ticker.add(tickerCallback);
-    gsap.ticker.lagSmoothing(0);
+      handleLenisScroll = () => {
+        ScrollTrigger.update();
+      };
+      lenis.on('scroll', handleLenisScroll);
+
+      tickerCallback = (time: number) => {
+        lenis?.raf(time * 1000);
+      };
+      gsap.ticker.add(tickerCallback);
+      gsap.ticker.lagSmoothing(0);
+    }
 
     const handleAnchorClick = (event: MouseEvent) => {
       const target = event.target as HTMLElement | null;
@@ -79,7 +87,15 @@ export function useLenisGsapReveal(
 
       event.preventDefault();
       const headerHeight = document.querySelector('header')?.offsetHeight ?? 64;
-      lenis.scrollTo(destination, { offset: -(headerHeight + 8), duration: 1.25 });
+      if (lenis) {
+        lenis.scrollTo(destination, { offset: -(headerHeight + 8), duration: 1.2 });
+      } else {
+        const top = Math.max(
+          0,
+          destination.getBoundingClientRect().top + window.scrollY - (headerHeight + 8),
+        );
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
     };
 
     container.addEventListener('click', handleAnchorClick);
@@ -104,12 +120,12 @@ export function useLenisGsapReveal(
 
         if (eyebrow) {
           tl.from(eyebrow, {
-            y: 18,
+            y: 16,
             opacity: 0,
-            letterSpacing: '0.45em',
-            duration: 0.8,
+            duration: 0.72,
             ease: 'power3.out',
-            clearProps: 'transform,opacity,letterSpacing',
+            force3D: true,
+            clearProps: 'transform,opacity',
           });
         }
 
@@ -117,15 +133,15 @@ export function useLenisGsapReveal(
           tl.from(
             title,
             {
-              y: 34,
-              scale: 0.95,
+              y: 26,
+              scale: 0.96,
               opacity: 0,
-              clipPath: 'inset(0 0 100% 0)',
-              duration: 1.05,
+              duration: 0.9,
               ease: 'expo.out',
-              clearProps: 'transform,opacity,clipPath',
+              force3D: true,
+              clearProps: 'transform,opacity',
             },
-            eyebrow ? '-=0.55' : 0,
+            eyebrow ? '-=0.5' : 0,
           );
         }
 
@@ -268,23 +284,25 @@ export function useLenisGsapReveal(
         });
 
         tl.from(items, {
-          y: 48,
+          y: 34,
+          scale: 0.96,
           opacity: 0,
-          clipPath: 'inset(14% 0% 0% 0%)',
-          duration: 1.15,
-          stagger: 0.15,
+          duration: 0.9,
+          stagger: 0.1,
           ease: 'expo.out',
-          clearProps: 'transform,opacity,clipPath',
+          force3D: true,
+          clearProps: 'transform,opacity',
         });
 
-        if (images.length > 0) {
+        if (images.length > 0 && isFinePointer) {
           tl.from(
             images,
             {
-              scale: 1.12,
-              duration: 1.4,
-              stagger: 0.15,
+              scale: 1.08,
+              duration: 1.15,
+              stagger: 0.1,
               ease: 'power2.out',
+              force3D: true,
               clearProps: 'transform',
             },
             '<',
@@ -351,20 +369,23 @@ export function useLenisGsapReveal(
         }
       }
 
-      // 6. Kedalaman Paralaks Halus pada Aksen Cahaya & Ornamen
-      const parallaxEls = gsap.utils.toArray<HTMLElement>('[data-parallax]');
-      for (const el of parallaxEls) {
-        const speed = Number(el.getAttribute('data-parallax')) || 12;
-        gsap.to(el, {
-          yPercent: speed,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: el.parentElement ?? el,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true,
-          },
-        });
+      // 6. Kedalaman Paralaks Halus hanya pada desktop agar scroll mobile tetap 60fps
+      if (isFinePointer) {
+        const parallaxEls = gsap.utils.toArray<HTMLElement>('[data-parallax]');
+        for (const el of parallaxEls) {
+          const speed = Number(el.getAttribute('data-parallax')) || 12;
+          gsap.to(el, {
+            yPercent: speed,
+            ease: 'none',
+            force3D: true,
+            scrollTrigger: {
+              trigger: el.parentElement ?? el,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true,
+            },
+          });
+        }
       }
     }, container);
 
@@ -383,10 +404,16 @@ export function useLenisGsapReveal(
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('orientationchange', handleOrientationChange);
       container.removeEventListener('click', handleAnchorClick);
-      gsap.ticker.remove(tickerCallback);
+      if (tickerCallback) {
+        gsap.ticker.remove(tickerCallback);
+      }
       ctx.revert();
-      lenis.off('scroll', handleLenisScroll);
-      lenis.destroy();
+      if (lenis) {
+        if (handleLenisScroll) {
+          lenis.off('scroll', handleLenisScroll);
+        }
+        lenis.destroy();
+      }
       lenisRef.current = null;
     };
   }, [enabled, containerRef, pageKey]);

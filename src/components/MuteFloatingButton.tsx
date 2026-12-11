@@ -38,7 +38,7 @@ export function MuteFloatingButton({
           : `Bisukan musik latar: ${fullAudioLabel}`
       }
       title={fullAudioLabel}
-      className={`group ${positionClasses} flex h-11 min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-[#D4AF37]/55 bg-[#140D08]/92 p-1.5 text-[#FAF4E8] shadow-[0_14px_34px_-8px_rgba(0,0,0,0.85)] backdrop-blur-xl transition hover:border-[#E5C366] hover:bg-[#241709] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C366] sm:h-12 sm:min-h-[48px] sm:gap-2.5 sm:py-1.5 sm:pr-4 sm:pl-1.5 ${
+      className={`group ${positionClasses} flex h-11 min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-[#D4AF37]/55 bg-[#140D08]/95 p-1.5 text-[#FAF4E8] shadow-[0_14px_34px_-8px_rgba(0,0,0,0.85)] transition hover:border-[#E5C366] hover:bg-[#241709] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C366] sm:h-12 sm:min-h-[48px] sm:gap-2.5 sm:py-1.5 sm:pr-4 sm:pl-1.5 sm:backdrop-blur-md ${
         inline ? 'pr-2.5 sm:pr-4' : 'max-w-[calc(100vw-2rem)] pr-3.5'
       }`}
     >

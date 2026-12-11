@@ -59,7 +59,7 @@ export function HeroCountdownSection({ guestName }: HeroCountdownSectionProps) {
             aria-hidden="true"
             className="h-px w-6 bg-gradient-to-r from-transparent to-[#D4AF37]/60 sm:w-12"
           />
-          <p className="inline-flex max-w-[82%] items-baseline gap-1.5 rounded-full border border-[#D4AF37]/30 bg-[#1E140C]/80 px-3 py-1 text-[10.5px] tracking-[0.12em] text-[#FAF4E8]/70 uppercase backdrop-blur-sm sm:px-4 sm:py-1.5 sm:text-xs">
+          <p className="inline-flex max-w-[82%] items-baseline gap-1.5 rounded-full border border-[#D4AF37]/30 bg-[#1E140C]/88 px-3 py-1 text-[10.5px] tracking-[0.12em] text-[#FAF4E8]/70 uppercase sm:px-4 sm:py-1.5 sm:text-xs">
             <span className="shrink-0">Sugeng Rawuh,</span>
             <strong className="min-w-0 truncate font-serif text-[14px] font-semibold tracking-normal text-[#F3D98B] normal-case italic sm:text-base">
               {guestName}
@@ -72,7 +72,7 @@ export function HeroCountdownSection({ guestName }: HeroCountdownSectionProps) {
         </div>
 
         {/* Bingkai gapura tengah dengan ruang kosong lega di bagian atas dan bawah */}
-        <div className="relative rounded-tl-[50%_5rem] rounded-tr-[50%_5rem] rounded-b-[1.25rem] border border-[#D4AF37]/35 bg-[#140D08]/35 px-4 pt-9 pb-10 backdrop-blur-[1.5px] sm:rounded-tl-[50%_8rem] sm:rounded-tr-[50%_8rem] sm:px-9 sm:pt-14 sm:pb-14">
+        <div className="relative rounded-tl-[50%_5rem] rounded-tr-[50%_5rem] rounded-b-[1.25rem] border border-[#D4AF37]/35 bg-[#140D08]/45 px-4 pt-9 pb-10 sm:rounded-tl-[50%_8rem] sm:rounded-tr-[50%_8rem] sm:px-9 sm:pt-14 sm:pb-14">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-[6px] rounded-[inherit] border border-[#D4AF37]/15"

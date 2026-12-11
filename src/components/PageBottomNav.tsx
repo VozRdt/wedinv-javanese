@@ -39,7 +39,7 @@ export function PageBottomNav({ links, currentSectionId, rightSlot }: PageBottom
         {/* Panel pilihan semua menu jika tombol Menu dibuka */}
         {menuOpen && (
           <div
-            className="w-full max-w-2xl rounded-2xl border border-[#D4AF37]/40 bg-[#18100A]/95 p-3 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.9)] backdrop-blur-xl"
+            className="w-full max-w-2xl rounded-2xl border border-[#D4AF37]/40 bg-[#18100A]/96 p-3 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.9)] sm:backdrop-blur-md"
             role="region"
             aria-label="Daftar Semua Halaman"
           >
@@ -84,7 +84,7 @@ export function PageBottomNav({ links, currentSectionId, rightSlot }: PageBottom
         <div className="flex w-full items-center justify-center gap-2 sm:justify-between sm:gap-4">
           <div className="hidden sm:block sm:flex-1" aria-hidden="true" />
 
-          <div className="flex min-w-0 flex-1 items-center justify-between gap-1.5 rounded-full border border-[#D4AF37]/35 bg-[#140D08]/92 p-1 shadow-[0_18px_40px_-14px_rgba(0,0,0,0.88)] backdrop-blur-xl sm:max-w-lg sm:flex-initial sm:gap-2 sm:p-1.5">
+          <div className="flex min-w-0 flex-1 items-center justify-between gap-1.5 rounded-full border border-[#D4AF37]/35 bg-[#140D08]/95 p-1 shadow-[0_18px_40px_-14px_rgba(0,0,0,0.88)] sm:max-w-lg sm:flex-initial sm:gap-2 sm:p-1.5 sm:backdrop-blur-md">
             {prevItem ? (
               <Link
                 to={prevItem.path}

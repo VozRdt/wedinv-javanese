@@ -84,12 +84,9 @@ export function GununganWayang({ className = '' }: { className?: string }) {
         <pattern id="gw-hole" width="12" height="12" patternUnits="userSpaceOnUse">
           <circle cx="6" cy="6" r="1.6" fill="#120A04" />
         </pattern>
-        <filter id="gw-shadow" x="-30%" y="-10%" width="160%" height="130%">
-          <feDropShadow dx="0" dy="8" stdDeviation="8" floodColor="#000" floodOpacity=".6" />
-        </filter>
       </defs>
 
-      <g filter="url(#gw-shadow)">
+      <g>
         {/* Tangkai penancap */}
         <path d="M118 380H122V420H118Z" fill="#8C6A2F" />
         {/* Siluet utama berbentuk daun */}
@@ -334,7 +331,7 @@ export function KeratonCard({
   return (
     <div
       {...rest}
-      className={`relative border border-[#D4AF37]/35 bg-gradient-to-b from-[#26190F]/95 via-[#1F150C]/95 to-[#170F08]/95 shadow-[0_30px_60px_-28px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(243,217,139,0.08)] backdrop-blur-sm ${radius} ${className}`}
+      className={`relative border border-[#D4AF37]/35 bg-gradient-to-b from-[#26190F]/95 via-[#1F150C]/95 to-[#170F08]/95 shadow-[0_30px_60px_-28px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(243,217,139,0.08)] ${radius} ${className}`}
     >
       <span
         aria-hidden="true"
