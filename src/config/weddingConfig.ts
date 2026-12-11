@@ -7,7 +7,7 @@ import type { WeddingConfig } from '../types/wedding';
  * untuk menyesuaikan seluruh konten website undangan dalam satu tempat.
  */
 export const WEDDING_CONFIG: WeddingConfig = {
-  openingLabel: 'Pawiwahan Ageng',
+  openingLabel: 'Pawiwahan',
   displayDate: 'Jumat, 1 Januari 2027',
   weddingDateISO: '2027-01-01T10:00:00+07:00',
   backgroundImage: '/images/bg.jpeg',

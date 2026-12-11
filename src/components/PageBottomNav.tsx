@@ -113,13 +113,14 @@ export function PageBottomNav({ links, currentSectionId, rightSlot }: PageBottom
               <Link
                 to={nextItem.path}
                 onClick={() => setMenuOpen(false)}
+                aria-label={`Halaman selanjutnya: ${nextItem.label}`}
                 className="relative inline-flex h-10 min-w-0 flex-1 items-center justify-center gap-1 overflow-hidden rounded-full bg-gradient-to-r from-[#A87F1F] via-[#E2C062] to-[#A87F1F] px-3 font-display text-[10px] font-bold tracking-[0.1em] text-[#1A120B] uppercase shadow-[0_8px_20px_-8px_rgba(212,175,55,0.65)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C366] sm:h-11 sm:px-5 sm:text-[11px]"
               >
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-[2px] rounded-full border border-[#1A120B]/20"
                 />
-                <span className="relative truncate">{nextItem.label}</span>
+                <span className="relative truncate">Selanjutnya</span>
                 <ChevronRight className="relative h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
               </Link>
             ) : (
