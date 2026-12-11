@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Navigate,
   Route,
@@ -18,6 +18,10 @@ import {
   KeratonCard,
   MelatiGarland,
 } from './components/JavaneseOrnaments';
+import {
+  MenuDoorTransition,
+  type DoorTransitionRequest,
+} from './components/MenuDoorTransition';
 import { MuteFloatingButton } from './components/MuteFloatingButton';
 import { PageBottomNav, type NavLinkItem } from './components/PageBottomNav';
 import { PreweddGallerySection } from './components/PreweddGallerySection';
@@ -47,6 +51,10 @@ const SECTION_SLUG_TO_ID: Record<string, string> = {
   opening: 'beranda',
   ...Object.fromEntries(NAV_LINKS.filter((item) => item.slug).map((item) => [item.slug, item.sectionId])),
 };
+
+const SECTION_ID_TO_LABEL: Record<string, string> = Object.fromEntries(
+  NAV_LINKS.map((item) => [item.sectionId, item.label]),
+);
 
 function decodeGuestSlug(slug?: string): string {
   if (!slug) return '';
@@ -105,7 +113,6 @@ function InvitationPage({
   toggleMute,
 }: InvitationPageProps) {
   const { section } = useParams<{ section?: string }>();
-  const location = useLocation();
   const [searchParams] = useSearchParams();
   const queryGuestName = searchParams.get('to')?.trim() ?? '';
   const effectiveGuestName = queryGuestName || guestName;
@@ -113,10 +120,18 @@ function InvitationPage({
   const isInvalidSection = Boolean(section && !SECTION_SLUG_TO_ID[section]);
   const targetSectionId = section ? SECTION_SLUG_TO_ID[section] ?? 'beranda' : 'beranda';
 
+  const [displayedSectionId, setDisplayedSectionId] = useState(targetSectionId);
+  const [doorRequest, setDoorRequest] = useState<DoorTransitionRequest | null>(null);
+
+  const pageStageRef = useRef<HTMLDivElement | null>(null);
   const mainContainerRef = useRef<HTMLDivElement | null>(null);
+  const transitionIdRef = useRef(0);
+  const pendingSectionRef = useRef(targetSectionId);
+  const isTransitionActiveRef = useRef(false);
+  const hasSwappedRef = useRef(true);
 
   const canRenderInvitation = Boolean(effectiveGuestName) && !isInvalidSection;
-  useLenisGsapReveal(canRenderInvitation, mainContainerRef, targetSectionId);
+  useLenisGsapReveal(canRenderInvitation, mainContainerRef, displayedSectionId);
 
   useEffect(() => {
     if (queryGuestName && queryGuestName !== guestName) {
@@ -126,8 +141,52 @@ function InvitationPage({
 
   useEffect(() => {
     if (!canRenderInvitation) return;
+    if (
+      targetSectionId === pendingSectionRef.current &&
+      (isTransitionActiveRef.current || targetSectionId === displayedSectionId)
+    ) {
+      return;
+    }
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      pendingSectionRef.current = targetSectionId;
+      isTransitionActiveRef.current = false;
+      hasSwappedRef.current = true;
+      setDoorRequest(null);
+      setDisplayedSectionId(targetSectionId);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+
+    const nextLabel = SECTION_ID_TO_LABEL[targetSectionId] ?? 'Undangan';
+    pendingSectionRef.current = targetSectionId;
+
+    // Jika pintu masih dalam fase menutup, cukup perbarui tujuan tanpa mengulang fase tutup
+    if (isTransitionActiveRef.current && !hasSwappedRef.current) {
+      setDoorRequest((prev) =>
+        prev && prev.label !== nextLabel ? { ...prev, label: nextLabel } : prev,
+      );
+      return;
+    }
+
+    hasSwappedRef.current = false;
+    isTransitionActiveRef.current = true;
+    transitionIdRef.current += 1;
+    setDoorRequest({ id: transitionIdRef.current, label: nextLabel });
+  }, [canRenderInvitation, targetSectionId, displayedSectionId]);
+
+  const handleDoorSwap = useCallback(() => {
+    hasSwappedRef.current = true;
+    const nextSectionId = pendingSectionRef.current;
+    setDisplayedSectionId(nextSectionId);
     window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [canRenderInvitation, targetSectionId, location.key]);
+  }, []);
+
+  const handleDoorComplete = useCallback(() => {
+    isTransitionActiveRef.current = false;
+    setDoorRequest(null);
+  }, []);
 
   if (!effectiveGuestName) {
     return <Navigate to="/" replace />;
@@ -138,7 +197,7 @@ function InvitationPage({
   }
 
   const renderActiveSection = () => {
-    switch (targetSectionId) {
+    switch (displayedSectionId) {
       case 'mempelai':
         return <CoupleProfileSection />;
       case 'detail-acara':
@@ -212,14 +271,25 @@ function InvitationPage({
   };
 
   return (
-    <div
-      ref={mainContainerRef}
-      key={targetSectionId}
-      className="relative z-[1] flex min-h-dvh flex-col text-[#FAF4E8]"
-    >
+    <div className="relative z-[1] flex min-h-dvh flex-col text-[#FAF4E8]">
       <div className="grain-overlay" aria-hidden="true" />
 
-      <main className="flex flex-1 flex-col">{renderActiveSection()}</main>
+      <div ref={pageStageRef} className="flex flex-1 flex-col">
+        <div
+          ref={mainContainerRef}
+          key={displayedSectionId}
+          className="flex flex-1 flex-col"
+        >
+          <main className="flex flex-1 flex-col">{renderActiveSection()}</main>
+        </div>
+      </div>
+
+      <MenuDoorTransition
+        request={doorRequest}
+        pageStageRef={pageStageRef}
+        onSwapContent={handleDoorSwap}
+        onComplete={handleDoorComplete}
+      />
 
       <PageBottomNav
         links={NAV_LINKS}
