@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, type RefObject } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { GununganEmblem } from './JavaneseOrnaments';
+import { GununganWayang } from './JavaneseOrnaments';
 
 export interface DoorTransitionRequest {
   id: number;
@@ -15,12 +15,18 @@ interface MenuDoorTransitionProps {
   onComplete: () => void;
 }
 
+// Siluet Gunungan Wayang (Kayon) simetris pada viewBox 0 0 800 1000
+const GUNUNGAN_PORTAL_PATH =
+  'M 400 72 C 335 168 196 296 138 468 C 88 618 106 762 162 850 C 202 914 282 942 400 946 C 518 942 598 914 638 850 C 694 762 712 618 662 468 C 604 296 465 168 400 72 Z';
+
+const GUNUNGAN_OUTER_HALO_PATH =
+  'M 400 48 C 325 154 176 286 114 464 C 60 622 80 774 142 868 C 186 936 274 966 400 970 C 526 966 614 936 658 868 C 720 774 740 622 686 464 C 624 286 475 154 400 48 Z';
+
 /**
- * Animasi transisi antar-menu seperti melangkah masuk melewati pintu gapura Keraton Jawa
- * (tanpa animasi membuka daun pintu):
- * 1. Bingkai pintu gapura terbuka muncul di depan sembari halaman lama melesap.
- * 2. Konten halaman diganti di balik kabut cahaya emas ambang pintu & scroll kembali ke atas.
- * 3. Kamera melaju lurus masuk melewati lengkungan pintu sementara halaman baru mendekat memenuhi layar.
+ * Animasi transisi antar-menu bergaya Gunungan Wayang (Kayon):
+ * 1. Siluet & ornamen Gunungan Wayang muncul di depan dengan kilau keemasan.
+ * 2. Konten halaman diganti di balik cahaya emas Gunungan & scroll kembali ke atas.
+ * 3. Kamera melaju masuk menembus siluet Gunungan menuju halaman menu baru.
  */
 export function MenuDoorTransition({
   request,
@@ -58,12 +64,12 @@ export function MenuDoorTransition({
 
     gsap.killTweensOf([overlay, portal, veil, lightSpill, crest, pageStage]);
 
-    // Posisi awal: gapura muncul di depan, siap dimasuki
+    // Posisi awal: Gunungan Wayang muncul dari kejauhan siap dimasuki
     gsap.set(overlay, { opacity: 1 });
-    gsap.set(portal, { scale: 0.72, opacity: 0, force3D: true });
+    gsap.set(portal, { scale: 0.68, opacity: 0, force3D: true });
     gsap.set(veil, { opacity: 0 });
-    gsap.set(lightSpill, { opacity: 0, scale: 0.7, force3D: true });
-    gsap.set(crest, { opacity: 0, scale: 0.88, y: 10, force3D: true });
+    gsap.set(lightSpill, { opacity: 0, scale: 0.68, force3D: true });
+    gsap.set(crest, { opacity: 0, scale: 0.84, y: 12, force3D: true });
 
     let enterStageTween: gsap.core.Tween | null = null;
 
@@ -77,19 +83,19 @@ export function MenuDoorTransition({
       },
     });
 
-    // FASE 1: Mendekati ambang pintu gapura (0.00s - 0.30s)
+    // FASE 1: Gunungan Wayang muncul & mendekat di tengah layar (0.00s - 0.32s)
     tl.to(portal, { opacity: 1, duration: 0.14, ease: 'power1.out' }, 0)
-      .to(portal, { scale: 1, duration: 0.3, ease: 'power3.out' }, 0)
+      .to(portal, { scale: 1, duration: 0.32, ease: 'power3.out' }, 0)
       .to(veil, { opacity: 0.94, duration: 0.26, ease: 'power2.inOut' }, 0.04)
-      .to(lightSpill, { opacity: 0.78, scale: 1.06, duration: 0.26, ease: 'power2.out' }, 0.06)
-      .to(crest, { opacity: 1, scale: 1, y: 0, duration: 0.2, ease: 'power2.out' }, 0.1);
+      .to(lightSpill, { opacity: 0.84, scale: 1.08, duration: 0.28, ease: 'power2.out' }, 0.06)
+      .to(crest, { opacity: 1, scale: 1, y: 0, duration: 0.22, ease: 'power2.out' }, 0.1);
 
     if (pageStage) {
       tl.to(
         pageStage,
         {
           scale: 1.08,
-          opacity: 0.22,
+          opacity: 0.2,
           duration: 0.28,
           ease: 'power2.in',
           force3D: true,
@@ -98,7 +104,7 @@ export function MenuDoorTransition({
       );
     }
 
-    // TITIK TENGAH (0.32s): Ganti konten menu di balik cahaya ambang pintu
+    // TITIK TENGAH (0.34s): Ganti konten menu di balik Gunungan Wayang
     tl.call(
       () => {
         onSwapContentRef.current();
@@ -107,40 +113,40 @@ export function MenuDoorTransition({
           gsap.set(currentStage, {
             scale: 0.78,
             opacity: 0.15,
-            transformOrigin: '50% 48%',
+            transformOrigin: '50% 50%',
             force3D: true,
           });
         }
       },
       undefined,
-      0.32,
+      0.34,
     );
 
-    // FASE 2: Melaju masuk menembus pintu gapura menuju halaman baru (0.38s - 0.96s)
+    // FASE 2: Melaju masuk menembus siluet Gunungan Wayang menuju halaman baru (0.40s - 1.00s)
     tl.to(
       crest,
-      { opacity: 0, scale: 1.28, duration: 0.22, ease: 'power2.in' },
-      0.38,
+      { opacity: 0, scale: 1.45, duration: 0.26, ease: 'power2.in' },
+      0.4,
     )
       .to(
         veil,
         { opacity: 0, duration: 0.34, ease: 'power2.out' },
-        0.38,
+        0.4,
       )
       .to(
         lightSpill,
-        { opacity: 0, scale: 2.4, duration: 0.48, ease: 'power2.out' },
-        0.4,
+        { opacity: 0, scale: 2.6, duration: 0.5, ease: 'power2.out' },
+        0.42,
       )
       .to(
         portal,
         {
-          scale: 4.2,
-          duration: 0.58,
+          scale: 5.8,
+          duration: 0.6,
           ease: 'power3.in',
           force3D: true,
         },
-        0.38,
+        0.4,
       )
       .to(
         overlay,
@@ -149,10 +155,10 @@ export function MenuDoorTransition({
           duration: 0.22,
           ease: 'power2.out',
         },
-        0.74,
+        0.78,
       );
 
-    // Halaman baru mendekat dari dalam pintu hingga memenuhi layar
+    // Halaman baru mendekat dari dalam Gunungan hingga memenuhi layar
     tl.call(
       () => {
         const currentStage = pageStageRef.current;
@@ -161,14 +167,14 @@ export function MenuDoorTransition({
           enterStageTween = gsap.to(currentStage, {
             scale: 1,
             opacity: 1,
-            duration: 0.6,
+            duration: 0.62,
             ease: 'power3.out',
             force3D: true,
           });
         }
       },
       undefined,
-      0.36,
+      0.38,
     );
 
     return () => {
@@ -195,24 +201,24 @@ export function MenuDoorTransition({
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-[60] overflow-hidden select-none"
     >
-      {/* Kabut cahaya gelap-emas tipis saat pergantian halaman tepat di ambang pintu */}
+      {/* Kabut sogan-emas saat pergantian konten tepat di tengah Gunungan */}
       <div
         ref={veilRef}
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_50%_48%,rgba(34,21,11,0.88)_0%,rgba(16,10,6,0.97)_75%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_56%_68%_at_50%_52%,rgba(38,23,11,0.88)_0%,rgba(14,9,5,0.97)_75%)]"
       />
 
-      {/* Portal Pintu Gapura Keraton terbuka yang membesar seolah kamera masuk melewatinya */}
+      {/* Portal Gunungan Wayang yang membesar seolah kamera melaju masuk ke dalamnya */}
       <div
         ref={portalRef}
-        className="door-portal relative flex h-full w-full items-center justify-center will-change-transform"
+        className="gunungan-portal relative flex h-full w-full items-center justify-center will-change-transform"
       >
-        {/* Pancaran cahaya keemasan di dalam lengkungan pintu */}
+        {/* Pancaran cahaya keemasan dari jantung Gunungan */}
         <div
           ref={lightSpillRef}
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_36%_56%_at_50%_50%,rgba(251,232,166,0.42)_0%,rgba(212,175,55,0.16)_44%,transparent_74%)] will-change-transform"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_36%_54%_at_50%_54%,rgba(251,232,166,0.46)_0%,rgba(212,175,55,0.18)_44%,transparent_74%)] will-change-transform"
         />
 
-        {/* Dinding & Kusen Pintu Gapura dengan lubang tengah transparan (evenodd) */}
+        {/* Dinding gelap dengan potongan siluet Gunungan Wayang berbingkai emas & sulur */}
         <svg
           viewBox="0 0 800 1000"
           preserveAspectRatio="xMidYMid meet"
@@ -220,64 +226,84 @@ export function MenuDoorTransition({
           className="h-full w-full overflow-visible"
         >
           <defs>
-            <linearGradient id="portal-gold" x1="0" y1="0" x2="1" y2="1">
+            <linearGradient id="gp-gold" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#FFF2BF" />
               <stop offset="45%" stopColor="#D4AF37" />
               <stop offset="100%" stopColor="#8C6518" />
             </linearGradient>
-            <radialGradient id="portal-wall" cx="50%" cy="48%" r="72%">
+            <radialGradient id="gp-wall" cx="50%" cy="54%" r="72%">
               <stop offset="0%" stopColor="#26170C" />
-              <stop offset="55%" stopColor="#170E08" />
-              <stop offset="100%" stopColor="#0D0804" />
+              <stop offset="55%" stopColor="#160D07" />
+              <stop offset="100%" stopColor="#0C0704" />
             </radialGradient>
           </defs>
 
-          {/* Dinding sogan dengan potongan lubang pintu melengkung di tengah */}
+          {/* Latar sogan dengan lubang siluet Gunungan Wayang di tengah (evenodd) */}
           <path
             fillRule="evenodd"
             clipRule="evenodd"
-            d="M -2400 -2400 H 3200 V 3400 H -2400 Z M 125 948 V 365 C 125 215 255 156 400 104 C 545 156 675 215 675 365 V 948 Z"
-            fill="url(#portal-wall)"
+            d={`M -2400 -2400 H 3200 V 3400 H -2400 Z ${GUNUNGAN_PORTAL_PATH}`}
+            fill="url(#gp-wall)"
           />
 
-          {/* Bingkai luar ukiran emas ganda */}
+          {/* Garis halo luar Gunungan */}
           <path
-            d="M 103 956 V 360 C 103 198 242 135 400 80 C 558 135 697 198 697 360 V 956"
+            d={GUNUNGAN_OUTER_HALO_PATH}
             stroke="#D4AF37"
             strokeOpacity="0.38"
             strokeWidth="2.4"
           />
 
-          {/* Kusen emas utama tepat di tepi lubang pintu */}
+          {/* Bingkai emas utama siluet Gunungan Wayang */}
           <path
-            d="M 125 948 V 365 C 125 215 255 156 400 104 C 545 156 675 215 675 365 V 948 Z"
-            stroke="url(#portal-gold)"
-            strokeWidth="5"
+            d={GUNUNGAN_PORTAL_PATH}
+            stroke="url(#gp-gold)"
+            strokeWidth="5.5"
           />
 
-          {/* Pilar kiri & kanan */}
-          <line x1="76" y1="220" x2="76" y2="964" stroke="#D4AF37" strokeOpacity="0.28" strokeWidth="2" />
-          <line x1="724" y1="220" x2="724" y2="964" stroke="#D4AF37" strokeOpacity="0.28" strokeWidth="2" />
+          {/* Ornamen sulur khas tepi Gunungan Wayang di kiri & kanan */}
+          <path
+            d="M 106 520 C 74 548 76 592 104 614 M 694 520 C 726 548 724 592 696 614 M 156 346 C 122 374 124 414 152 434 M 644 346 C 678 374 676 414 648 434 M 112 710 C 84 738 88 776 118 796 M 688 710 C 716 738 712 776 682 796"
+            stroke="url(#gp-gold)"
+            strokeOpacity="0.72"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+          />
 
-          {/* Garis ambang bawah */}
-          <line x1="60" y1="956" x2="740" y2="956" stroke="url(#portal-gold)" strokeOpacity="0.65" strokeWidth="3" />
+          {/* Puncak mustika / mahkota Gunungan */}
+          <circle cx="400" cy="48" r="8" fill="#FBE8A6" />
+          <path
+            d="M 400 22 L 410 48 L 400 66 L 390 48 Z"
+            fill="#1D1108"
+            stroke="url(#gp-gold)"
+            strokeWidth="2"
+          />
 
-          {/* Mahkota puncak gapura */}
-          <g transform="translate(400 78)">
-            <path d="M 0 -22 L 15 0 L 0 22 L -15 0 Z" fill="#1C1109" stroke="url(#portal-gold)" strokeWidth="2.4" />
-            <circle cx="0" cy="0" r="4.5" fill="#FBE8A6" />
-            <line x1="-58" y1="0" x2="-22" y2="0" stroke="#D4AF37" strokeOpacity="0.6" strokeWidth="1.5" />
-            <line x1="22" y1="0" x2="58" y2="0" stroke="#D4AF37" strokeOpacity="0.6" strokeWidth="1.5" />
-          </g>
+          {/* Tangkai & umpak dasar Gunungan */}
+          <path
+            d="M 394 946 H 406 V 1040 H 394 Z"
+            fill="url(#gp-gold)"
+            fillOpacity="0.65"
+          />
+          <line
+            x1="280"
+            y1="974"
+            x2="520"
+            y2="974"
+            stroke="url(#gp-gold)"
+            strokeOpacity="0.5"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
         </svg>
 
-        {/* Medali Gunungan & nama menu tujuan di tengah ambang pintu */}
+        {/* Wayang Gunungan & judul menu tujuan di jantung siluet */}
         <div
           ref={crestRef}
-          className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center will-change-transform"
+          className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-6 pt-4 text-center will-change-transform"
         >
-          <GununganEmblem className="h-12 w-9 drop-shadow-[0_0_18px_rgba(212,175,55,0.5)] sm:h-16 sm:w-12" />
-          <p className="mt-2 text-[9.5px] font-semibold tracking-[0.36em] text-[#D4AF37]/85 uppercase sm:text-[11px]">
+          <GununganWayang className="h-36 w-auto opacity-95 drop-shadow-[0_0_26px_rgba(212,175,55,0.45)] sm:h-48" />
+          <p className="mt-2 text-[9.5px] font-semibold tracking-[0.36em] text-[#D4AF37]/90 uppercase sm:text-[11px]">
             Memasuki
           </p>
           <p className="text-foil mt-1 font-display text-lg font-semibold tracking-[0.14em] uppercase sm:text-2xl">

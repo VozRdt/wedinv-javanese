@@ -439,7 +439,7 @@
   }
 }
 
-/* ---------- Transisi Masuk Pintu Gapura Keraton antar-menu ---------- */
-.door-portal {
-  transform-origin: 50% 50%;
+/* ---------- Transisi Masuk Gunungan Wayang antar-menu ---------- */
+.gunungan-portal {
+  transform-origin: 50% 56%;
 }
