@@ -24,7 +24,7 @@ export function WordsSection() {
           index="IV"
           eyebrow="Pitutur Luhur & Donga"
           watermark="Pitutur"
-          subtitle="Untaian pitutur adat Jawa dan doa suci sebagai bekal mengarungi bahtera rumah tangga."
+          subtitle="Pitedah luhur adat Jawi sarta donga suci minangka sangu nglampahi gesang bebrayan."
         />
 
         <div

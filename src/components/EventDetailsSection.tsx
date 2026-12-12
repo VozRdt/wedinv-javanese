@@ -42,7 +42,7 @@ export function EventDetailsSection() {
           eyebrow="Wekdal & Papan"
           title="Akad Nikah"
           watermark="Ijab Qobul"
-          subtitle="Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir memberikan doa restu pada acara akad nikah kami."
+          subtitle="Dados satunggaling kaurmatan saha kabingahan kagem kula sakulawarga, mbok bilih Bapak/Ibu/Sadherek kersa rawuh paring donga pangestu wonten ing adicara ijab kabul kula sakembaran."
         />
 
         <div

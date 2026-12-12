@@ -51,7 +51,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
     title: 'Ucapan Terima Kasih',
     javaneseGreeting: 'Matur Nuwun Sanget',
     message:
-      'Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada kedua mempelai. Atas kehadiran serta doa restu yang tulus, kami menghaturkan terima kasih yang sebesar-besarnya.',
+      'Dados satunggaling kaurmatan saha kabingahan kagem kula sakulawarga, menawi Bapak/Ibu/Sadherek kersa rawuh kagem paring donga pangestu dhumateng temanten kekalih. Awit saking rawuh saha donga pangestu ingkang tulus, kula ngaturaken agunging panuwun.',
     familyNote: 'Kel. Bapak Sanidjo & Kel. Bapak Keman (Alm.)',
   },
 

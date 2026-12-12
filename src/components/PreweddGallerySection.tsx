@@ -64,7 +64,7 @@ export function PreweddGallerySection() {
           eyebrow="Potret Kenangan"
           title="Gallery Foto"
           watermark="Kenangan"
-          subtitle="Abadikan kehangatan tradisi dalam bingkai kebersamaan kami sebelum melangkah ke pelaminan."
+          subtitle="Ngawetaken raos kekadangan ing salebetipun bingkai kebersamaan kita sadengipun ngancik dhateng pelaminan."
         />
 
         <div
