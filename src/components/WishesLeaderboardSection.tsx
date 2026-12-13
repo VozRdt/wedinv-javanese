@@ -119,7 +119,7 @@ export function WishesLeaderboardSection({
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto w-full max-w-6xl">
+      <div className="relative mx-auto w-full max-w-5xl">
         <SectionHeading
           compact
           index="V"

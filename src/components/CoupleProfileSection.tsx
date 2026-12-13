@@ -161,7 +161,7 @@ export function CoupleProfileSection() {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto w-full max-w-4xl">
+      <div className="relative mx-auto w-full max-w-[42rem]">
         <SectionHeading
           compact
           index="I"

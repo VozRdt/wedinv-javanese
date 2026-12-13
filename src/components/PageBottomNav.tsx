@@ -80,11 +80,9 @@ export function PageBottomNav({ links, currentSectionId, rightSlot }: PageBottom
           </div>
         )}
 
-        {/* Baris tunggal: Navigasi Halaman + Tombol Mute sejajar tanpa bertumpukan */}
-        <div className="flex w-full items-center justify-center gap-2 sm:justify-between sm:gap-4">
-          <div className="hidden sm:block sm:flex-1" aria-hidden="true" />
-
-          <div className="flex min-w-0 flex-1 items-center justify-between gap-1 rounded-full border border-[#D4AF37]/35 bg-[#140D08]/95 p-1 shadow-[0_18px_40px_-14px_rgba(0,0,0,0.88)] min-[390px]:gap-1.5 sm:max-w-lg sm:flex-initial sm:gap-2 sm:p-1.5 sm:backdrop-blur-md">
+        {/* Baris tunggal: Navigasi Halaman + Tombol Mute terpusat seperti tampilan mobile */}
+        <div className="flex w-full items-center justify-center gap-2 sm:gap-3">
+          <div className="flex min-w-0 flex-1 items-center justify-between gap-1 rounded-full border border-[#D4AF37]/35 bg-[#140D08]/95 p-1 shadow-[0_18px_40px_-14px_rgba(0,0,0,0.88)] min-[390px]:gap-1.5 sm:w-[24rem] sm:flex-initial sm:gap-2 sm:p-1.5 sm:backdrop-blur-md">
             {prevItem ? (
               <Link
                 to={prevItem.path}
@@ -139,9 +137,7 @@ export function PageBottomNav({ links, currentSectionId, rightSlot }: PageBottom
             )}
           </div>
 
-          {rightSlot && (
-            <div className="flex shrink-0 items-center justify-end sm:flex-1">{rightSlot}</div>
-          )}
+          {rightSlot && <div className="flex shrink-0 items-center">{rightSlot}</div>}
         </div>
       </nav>
     </div>

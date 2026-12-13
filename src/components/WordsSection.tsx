@@ -18,7 +18,7 @@ export function WordsSection() {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto w-full max-w-5xl">
+      <div className="relative mx-auto w-full max-w-4xl">
         <SectionHeading
           compact
           index="IV"

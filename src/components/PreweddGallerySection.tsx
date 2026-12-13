@@ -3,11 +3,9 @@ import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import { WEDDING_CONFIG } from '../config/weddingConfig';
 import { SectionHeading } from './JavaneseOrnaments';
 
-/** Pola kolase editorial di layar besar, 2x2 ringkas di HP agar tampil penuh tanpa scroll. */
-const COLLAGE_SPANS = ['lg:col-span-2 lg:row-span-2', 'lg:row-span-2', '', ''];
-
 /**
- * Galeri foto prewedding bernuansa Adat Jawa lengkap dengan modal lightbox.
+ * Galeri foto prewedding bernuansa Adat Jawa dengan grid 2x2 simetris di semua perangkat
+ * lengkap dengan modal lightbox.
  */
 export function PreweddGallerySection() {
   const photos = WEDDING_CONFIG.gallery;
@@ -57,7 +55,7 @@ export function PreweddGallerySection() {
       className="section-px relative flex min-h-dvh flex-1 flex-col justify-center overflow-hidden bg-[#120B06]/40 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(4.75rem,calc(env(safe-area-inset-bottom)+4rem))] sm:pt-4 sm:pb-20"
     >
       <div className="bg-parang-subtle pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div className="relative mx-auto w-full max-w-5xl">
+      <div className="relative mx-auto w-full max-w-[44rem]">
         <SectionHeading
           compact
           index="III"
@@ -69,7 +67,7 @@ export function PreweddGallerySection() {
 
         <div
           data-reveal="gallery-grid"
-          className="mt-4 grid auto-rows-[clamp(7.75rem,22dvh,12rem)] grid-cols-2 gap-2 min-[390px]:auto-rows-[clamp(8.5rem,24dvh,12.5rem)] min-[390px]:gap-2.5 sm:mt-5 sm:auto-rows-[clamp(8.5rem,23dvh,13rem)] sm:gap-3.5 lg:auto-rows-[clamp(7.5rem,22dvh,12.5rem)] lg:grid-cols-4 lg:gap-4"
+          className="mt-4 grid auto-rows-[clamp(7.75rem,22dvh,12rem)] grid-cols-2 gap-2 min-[390px]:auto-rows-[clamp(8.5rem,24dvh,12.5rem)] min-[390px]:gap-2.5 sm:mt-4 sm:auto-rows-[clamp(8.5rem,24dvh,14rem)] sm:gap-3.5 lg:gap-4"
         >
           {photos.map((photo, index) => (
             <button
@@ -77,7 +75,7 @@ export function PreweddGallerySection() {
               type="button"
               data-reveal-item
               onClick={() => setSelectedIndex(index)}
-              className={`group relative cursor-pointer overflow-hidden rounded-2xl border border-[#D4AF37]/35 bg-[#23170E] text-left shadow-[0_24px_40px_-24px_rgba(0,0,0,0.9)] transition duration-500 hover:border-[#E5C366]/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C366] ${COLLAGE_SPANS[index % COLLAGE_SPANS.length]}`}
+              className="group relative cursor-pointer overflow-hidden rounded-2xl border border-[#D4AF37]/35 bg-[#23170E] text-left shadow-[0_24px_40px_-24px_rgba(0,0,0,0.9)] transition duration-500 hover:border-[#E5C366]/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C366]"
             >
               <img
                 src={photo.src}

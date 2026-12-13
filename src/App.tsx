@@ -256,7 +256,7 @@ function InvitationPage({
             />
             <MelatiGarland className="garland-sway pointer-events-none absolute top-0 left-0 h-24 w-auto opacity-80 sm:h-36" />
             <MelatiGarland className="garland-sway garland-sway--alt pointer-events-none absolute top-0 right-0 h-24 w-auto -scale-x-100 opacity-80 sm:h-36" />
-            <div className="relative mx-auto w-full max-w-2xl">
+            <div className="relative mx-auto w-full max-w-[31rem]">
               <KeratonCard
                 shape="arch"
                 data-reveal="royal-card"

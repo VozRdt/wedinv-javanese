@@ -84,7 +84,7 @@ export function CoverGate({ initialGuestName = '', onStartAudio, onEnter }: Cove
 
       <KeratonCard
         shape="arch"
-        className={`gate-card${isEntering ? ' is-entering' : ''} animate-fade-up relative z-10 m-auto w-full max-w-lg px-5 pt-10 pb-6 text-center min-[390px]:px-6 min-[390px]:pt-11 min-[390px]:pb-7 sm:px-10 sm:pt-[clamp(2rem,5.5dvh,4.25rem)] sm:pb-[clamp(1.25rem,3dvh,2.5rem)]`}
+        className={`gate-card${isEntering ? ' is-entering' : ''} animate-fade-up relative z-10 m-auto w-full max-w-[27.5rem] px-5 pt-10 pb-6 text-center min-[390px]:px-6 min-[390px]:pt-11 min-[390px]:pb-7 sm:px-9 sm:pt-[clamp(2rem,5.5dvh,4rem)] sm:pb-[clamp(1.25rem,3dvh,2.25rem)]`}
       >
         <div className="mx-auto flex flex-col items-center">
           <GununganEmblem className="animate-soft-glow mb-3 h-16 w-12 drop-shadow-[0_0_18px_rgba(212,175,55,0.35)] sm:mb-2 sm:h-[clamp(3rem,7.5dvh,5rem)] sm:w-auto" />

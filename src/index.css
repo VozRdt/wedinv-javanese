@@ -221,19 +221,7 @@
 
 @media (min-width: 640px) {
   .ticket-notch {
-    --notch: 7rem;
-  }
-}
-
-@media (min-width: 768px) {
-  .ticket-notch {
-    --notch: 13rem;
-    -webkit-mask:
-      radial-gradient(circle 13px at var(--notch) 0, rgba(0, 0, 0, 0) 12.2px, #000 13.2px) top / 100% 51% no-repeat,
-      radial-gradient(circle 13px at var(--notch) 100%, rgba(0, 0, 0, 0) 12.2px, #000 13.2px) bottom / 100% 51% no-repeat;
-    mask:
-      radial-gradient(circle 13px at var(--notch) 0, rgba(0, 0, 0, 0) 12.2px, #000 13.2px) top / 100% 51% no-repeat,
-      radial-gradient(circle 13px at var(--notch) 100%, rgba(0, 0, 0, 0) 12.2px, #000 13.2px) bottom / 100% 51% no-repeat;
+    --notch: 6.5rem;
   }
 }
 
