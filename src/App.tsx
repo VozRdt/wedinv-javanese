@@ -248,35 +248,35 @@ function InvitationPage({
         return (
           <footer
             id="terima-kasih"
-            className="bg-kawung-pattern section-px relative flex min-h-dvh flex-1 flex-col justify-center overflow-hidden bg-[#120B06]/40 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(4.75rem,calc(env(safe-area-inset-bottom)+4rem))] text-center sm:pt-12 sm:pb-24"
+            className="bg-kawung-pattern section-px relative flex min-h-dvh flex-1 flex-col justify-center overflow-hidden bg-[#120B06]/40 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(4.75rem,calc(env(safe-area-inset-bottom)+4rem))] text-center sm:pt-4 sm:pb-20"
           >
             <div
               className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(212,175,55,0.14),transparent_62%)]"
               aria-hidden="true"
             />
-            <MelatiGarland className="garland-sway pointer-events-none absolute top-0 left-0 h-24 w-auto opacity-80 sm:h-40" />
-            <MelatiGarland className="garland-sway garland-sway--alt pointer-events-none absolute top-0 right-0 h-24 w-auto -scale-x-100 opacity-80 sm:h-40" />
+            <MelatiGarland className="garland-sway pointer-events-none absolute top-0 left-0 h-24 w-auto opacity-80 sm:h-36" />
+            <MelatiGarland className="garland-sway garland-sway--alt pointer-events-none absolute top-0 right-0 h-24 w-auto -scale-x-100 opacity-80 sm:h-36" />
             <div className="relative mx-auto w-full max-w-2xl">
               <KeratonCard
                 shape="arch"
                 data-reveal="royal-card"
-                className="px-5 pt-9 pb-6 sm:px-11 sm:pt-14 sm:pb-10"
+                className="px-5 pt-9 pb-6 sm:px-10 sm:pt-[clamp(1.75rem,4.5dvh,3.25rem)] sm:pb-[clamp(1.25rem,3dvh,2.25rem)]"
               >
-                <GununganEmblem className="mx-auto mb-2.5 h-12 w-9 opacity-90 sm:mb-3.5 sm:h-16 sm:w-12" />
+                <GununganEmblem className="mx-auto mb-2.5 h-12 w-9 opacity-90 sm:mb-2 sm:h-[clamp(2.5rem,6dvh,3.75rem)] sm:w-auto" />
                 <p className="text-[10px] font-semibold tracking-[0.26em] text-[#D4AF37] uppercase sm:text-xs sm:tracking-[0.3em]">
                   {WEDDING_CONFIG.thankYou.eyebrow}
                 </p>
-                <h2 className="mt-1.5 text-[clamp(1.35rem,5vw,2.4rem)] font-semibold tracking-[0.03em] text-balance text-[#FAF4E8]">
+                <h2 className="mt-1.5 text-[clamp(1.35rem,min(5vw,3.6dvh),2.25rem)] font-semibold tracking-[0.03em] text-balance text-[#FAF4E8]">
                   {WEDDING_CONFIG.thankYou.title}
                 </h2>
-                <p className="text-foil mt-1 px-2 pb-0.5 font-script text-3xl leading-tight sm:mt-2 sm:text-5xl">
+                <p className="text-foil mt-1 px-2 pb-0.5 font-script text-3xl leading-tight sm:mt-1 sm:text-[clamp(2rem,4.8dvh,3rem)]">
                   {WEDDING_CONFIG.thankYou.javaneseGreeting}
                 </p>
-                <BatikDivider className="my-2.5 !py-1 sm:my-4" />
-                <p className="text-[13px] leading-relaxed text-balance text-[#FAF4E8]/85 sm:text-base">
+                <BatikDivider className="my-2 !py-0.5 sm:my-2.5" />
+                <p className="text-[13px] leading-relaxed text-balance text-[#FAF4E8]/85 sm:text-[clamp(0.875rem,1.8dvh,0.975rem)] sm:leading-relaxed">
                   {WEDDING_CONFIG.thankYou.message}
                 </p>
-                <div className="mt-4 border-t border-[#D4AF37]/20 pt-4 sm:mt-6 sm:pt-5">
+                <div className="mt-4 border-t border-[#D4AF37]/20 pt-3.5 sm:mt-4 sm:pt-4">
                   <p className="text-foil font-display text-base font-semibold tracking-[0.05em] min-[390px]:text-lg sm:text-2xl sm:tracking-[0.06em]">
                     {WEDDING_CONFIG.couple.groom.fullName}{' '}
                     <span className="font-script text-2xl font-normal sm:text-3xl">&amp;</span>{' '}

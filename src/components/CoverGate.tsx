@@ -52,7 +52,7 @@ export function CoverGate({ initialGuestName = '', onStartAudio, onEnter }: Cove
     <main className="relative z-[1] overflow-hidden">
       <div className="grain-overlay" aria-hidden="true" />
       <div className={`gate-scene bg-kawung-pattern relative${isEntering ? ' is-entering' : ''}`}>
-      <div className="section-px relative flex min-h-svh overflow-x-hidden pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:py-12">
+      <div className="section-px relative flex min-h-dvh overflow-x-hidden pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:py-4">
       {/* Cahaya radial hangat & sinar pendopo di belakang Gunungan */}
       <div
         className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.14)_0%,rgba(26,18,11,0.2)_55%,rgba(18,12,7,0.58)_100%)]"
@@ -84,10 +84,10 @@ export function CoverGate({ initialGuestName = '', onStartAudio, onEnter }: Cove
 
       <KeratonCard
         shape="arch"
-        className={`gate-card${isEntering ? ' is-entering' : ''} animate-fade-up relative z-10 m-auto w-full max-w-lg px-5 pt-10 pb-6 text-center min-[390px]:px-6 min-[390px]:pt-11 min-[390px]:pb-7 sm:px-11 sm:pt-20 sm:pb-11`}
+        className={`gate-card${isEntering ? ' is-entering' : ''} animate-fade-up relative z-10 m-auto w-full max-w-lg px-5 pt-10 pb-6 text-center min-[390px]:px-6 min-[390px]:pt-11 min-[390px]:pb-7 sm:px-10 sm:pt-[clamp(2rem,5.5dvh,4.25rem)] sm:pb-[clamp(1.25rem,3dvh,2.5rem)]`}
       >
         <div className="mx-auto flex flex-col items-center">
-          <GununganEmblem className="animate-soft-glow mb-3 h-16 w-12 drop-shadow-[0_0_18px_rgba(212,175,55,0.35)] sm:mb-4 sm:h-24 sm:w-18" />
+          <GununganEmblem className="animate-soft-glow mb-3 h-16 w-12 drop-shadow-[0_0_18px_rgba(212,175,55,0.35)] sm:mb-2 sm:h-[clamp(3rem,7.5dvh,5rem)] sm:w-auto" />
 
           <p className="flex items-center gap-2.5 text-[10.5px] font-semibold tracking-[0.32em] text-[#E5C366] uppercase sm:text-xs sm:tracking-[0.38em]">
             <span aria-hidden="true" className="h-px w-5 bg-[#D4AF37]/55 sm:w-8" />
@@ -95,19 +95,19 @@ export function CoverGate({ initialGuestName = '', onStartAudio, onEnter }: Cove
             <span aria-hidden="true" className="h-px w-5 bg-[#D4AF37]/55 sm:w-8" />
           </p>
 
-          <h1 className="mt-3 flex flex-col items-center font-semibold sm:mt-4">
-            <span className="text-foil-shimmer block text-[clamp(2rem,9vw,3.3rem)] leading-[1.08] tracking-[0.06em]">
+          <h1 className="mt-3 flex flex-col items-center font-semibold sm:mt-2">
+            <span className="text-foil-shimmer block text-[clamp(1.9rem,min(9vw,5dvh),3.1rem)] leading-[1.06] tracking-[0.06em]">
               {WEDDING_CONFIG.couple.groom.shortName}
             </span>
-            <span className="block font-script text-[clamp(2rem,8vw,3rem)] leading-[0.95] font-normal text-[#E5C366]">
+            <span className="block font-script text-[clamp(1.75rem,min(8vw,4.1dvh),2.7rem)] leading-[0.9] font-normal text-[#E5C366]">
               &amp;
             </span>
-            <span className="text-foil-shimmer block text-[clamp(2rem,9vw,3.3rem)] leading-[1.08] tracking-[0.06em]">
+            <span className="text-foil-shimmer block text-[clamp(1.9rem,min(9vw,5dvh),3.1rem)] leading-[1.06] tracking-[0.06em]">
               {WEDDING_CONFIG.couple.bride.shortName}
             </span>
           </h1>
 
-          <div className="mt-4 inline-flex max-w-full flex-wrap items-center justify-center gap-2 text-[#FAF4E8]/90 sm:mt-5">
+          <div className="mt-3 inline-flex max-w-full flex-wrap items-center justify-center gap-2 text-[#FAF4E8]/90 sm:mt-2.5">
             <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-[#D4AF37]/70" />
             <CalendarHeart className="h-4 w-4 shrink-0 text-[#D4AF37]" aria-hidden="true" />
             <span className="font-serif text-[1.05rem] font-medium tracking-wide italic sm:text-lg">
@@ -117,9 +117,9 @@ export function CoverGate({ initialGuestName = '', onStartAudio, onEnter }: Cove
           </div>
         </div>
 
-        <BatikDivider className="my-4 sm:my-6" />
+        <BatikDivider className="my-3.5 !py-0.5 sm:my-[clamp(0.6rem,1.6dvh,1.25rem)]" />
 
-        <form onSubmit={handleSubmit} className="space-y-5 text-left" noValidate>
+        <form onSubmit={handleSubmit} className="space-y-4 text-left sm:space-y-3.5" noValidate>
           <div>
             <label
               htmlFor="guest-name-input"
@@ -168,7 +168,7 @@ export function CoverGate({ initialGuestName = '', onStartAudio, onEnter }: Cove
           </button>
         </form>
 
-        <p className="mt-5 text-center font-serif text-sm text-[#FAF4E8]/55 italic">
+        <p className="mt-3.5 text-center font-serif text-sm text-[#FAF4E8]/55 italic sm:mt-3">
           Tekan tombol Hadir untuk membuka undangan &amp; memutar musik pengiring.
         </p>
       </KeratonCard>

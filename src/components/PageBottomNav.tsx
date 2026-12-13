@@ -31,7 +31,7 @@ export function PageBottomNav({ links, currentSectionId, rightSlot }: PageBottom
   const firstItem = links[0];
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 pl-[max(0.625rem,env(safe-area-inset-left))] pr-[max(0.625rem,env(safe-area-inset-right))] sm:bottom-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-6">
+    <div className="pointer-events-none fixed inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 pl-[max(0.625rem,env(safe-area-inset-left))] pr-[max(0.625rem,env(safe-area-inset-right))] sm:bottom-[max(0.875rem,env(safe-area-inset-bottom))] sm:px-6">
       <nav
         aria-label="Navigasi Halaman Undangan"
         className="pointer-events-auto mx-auto flex w-full max-w-5xl flex-col items-center gap-2.5"

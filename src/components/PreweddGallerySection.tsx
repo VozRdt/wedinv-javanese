@@ -54,7 +54,7 @@ export function PreweddGallerySection() {
   return (
     <section
       id="galeri-prewedd"
-      className="section-px relative flex min-h-dvh flex-1 flex-col justify-center overflow-hidden bg-[#120B06]/40 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(4.75rem,calc(env(safe-area-inset-bottom)+4rem))] sm:pt-10 sm:pb-24"
+      className="section-px relative flex min-h-dvh flex-1 flex-col justify-center overflow-hidden bg-[#120B06]/40 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(4.75rem,calc(env(safe-area-inset-bottom)+4rem))] sm:pt-4 sm:pb-20"
     >
       <div className="bg-parang-subtle pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="relative mx-auto w-full max-w-5xl">
@@ -69,7 +69,7 @@ export function PreweddGallerySection() {
 
         <div
           data-reveal="gallery-grid"
-          className="mt-4 grid auto-rows-[clamp(7.75rem,22dvh,12rem)] grid-cols-2 gap-2 min-[390px]:auto-rows-[clamp(8.5rem,24dvh,12.5rem)] min-[390px]:gap-2.5 sm:mt-8 sm:auto-rows-[clamp(10rem,25dvh,13.5rem)] sm:gap-4 lg:auto-rows-[clamp(10rem,22dvh,13rem)] lg:grid-cols-4 lg:gap-5"
+          className="mt-4 grid auto-rows-[clamp(7.75rem,22dvh,12rem)] grid-cols-2 gap-2 min-[390px]:auto-rows-[clamp(8.5rem,24dvh,12.5rem)] min-[390px]:gap-2.5 sm:mt-5 sm:auto-rows-[clamp(8.5rem,23dvh,13rem)] sm:gap-3.5 lg:auto-rows-[clamp(7.5rem,22dvh,12.5rem)] lg:grid-cols-4 lg:gap-4"
         >
           {photos.map((photo, index) => (
             <button

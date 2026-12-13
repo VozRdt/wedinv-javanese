@@ -552,14 +552,14 @@ export function SectionHeading({
         <span
           aria-hidden="true"
           className={`w-px bg-gradient-to-b from-[#D4AF37]/0 via-[#D4AF37]/55 to-[#D4AF37]/0 ${
-            compact ? 'my-1 h-3.5 sm:my-2 sm:h-6' : 'my-2 h-6 sm:my-3 sm:h-8'
+            compact ? 'my-1 h-3 sm:my-1.5 sm:h-4' : 'my-2 h-6 sm:my-2.5 sm:h-7'
           }`}
         />
         <p
           data-header-eyebrow
           className={`inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 font-semibold text-[#D4AF37] uppercase sm:gap-2 ${
             compact
-              ? 'text-[9.5px] tracking-[0.2em] min-[390px]:tracking-[0.24em] sm:text-xs sm:tracking-[0.32em]'
+              ? 'text-[9.5px] tracking-[0.2em] min-[390px]:tracking-[0.24em] sm:text-[11px] sm:tracking-[0.3em]'
               : 'text-[10px] tracking-[0.22em] min-[390px]:text-[10.5px] min-[390px]:tracking-[0.3em] sm:text-xs sm:tracking-[0.32em]'
           }`}
         >
@@ -569,10 +569,10 @@ export function SectionHeading({
         </p>
         {title && (
           <h2
-            className={`max-w-full leading-[1.18] font-semibold tracking-[0.02em] text-balance break-words text-[#FAF4E8] sm:tracking-[0.03em] ${
+            className={`max-w-full leading-[1.15] font-semibold tracking-[0.02em] text-balance break-words text-[#FAF4E8] sm:tracking-[0.03em] ${
               compact
-                ? 'mt-1.5 text-[clamp(1.15rem,4.6vw,2.45rem)] sm:mt-2'
-                : 'mt-2.5 text-[clamp(1.45rem,5.5vw,2.9rem)] sm:mt-3'
+                ? 'mt-1 text-[clamp(1.15rem,min(4.6vw,3.6dvh),2.35rem)] sm:mt-1.5'
+                : 'mt-2.5 text-[clamp(1.45rem,min(5.5vw,4.4dvh),2.85rem)] sm:mt-3'
             }`}
           >
             {title}
@@ -581,16 +581,16 @@ export function SectionHeading({
         {subtitle && (
           <p
             data-header-subtitle
-            className={`mx-auto max-w-xl px-1 font-serif text-balance text-[#FAF4E8]/72 italic sm:px-0 ${
+            className={`mx-auto max-w-2xl px-1 font-serif text-balance text-[#FAF4E8]/72 italic sm:px-0 ${
               compact
-                ? 'mt-1.5 text-[0.875rem] leading-snug sm:mt-2.5 sm:text-lg sm:leading-relaxed'
-                : 'mt-3 text-[1rem] leading-relaxed sm:mt-4 sm:text-xl'
+                ? 'mt-1 text-[0.875rem] leading-snug sm:mt-1.5 sm:text-[clamp(0.9rem,1.9dvh,1.08rem)] sm:leading-snug'
+                : 'mt-3 text-[1rem] leading-relaxed sm:mt-3.5 sm:text-lg'
             }`}
           >
             {subtitle}
           </p>
         )}
-        <BatikDivider className={compact ? 'mt-1.5 !py-0.5 sm:mt-3 sm:!py-1.5' : 'mt-3.5 sm:mt-5'} />
+        <BatikDivider className={compact ? 'mt-1 !py-0.5 sm:mt-2 sm:!py-1' : 'mt-3 sm:mt-4'} />
       </div>
     </div>
   );

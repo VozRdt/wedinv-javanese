@@ -26,7 +26,7 @@ export function EventDetailsSection() {
   return (
     <section
       id="detail-acara"
-      className="bg-kawung-pattern section-px relative flex min-h-dvh flex-1 flex-col justify-center overflow-hidden bg-[#1A120B]/30 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(4.75rem,calc(env(safe-area-inset-bottom)+4rem))] sm:pt-10 sm:pb-24"
+      className="bg-kawung-pattern section-px relative flex min-h-dvh flex-1 flex-col justify-center overflow-hidden bg-[#1A120B]/30 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(4.75rem,calc(env(safe-area-inset-bottom)+4rem))] sm:pt-4 sm:pb-20"
     >
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_55%,rgba(212,175,55,0.1),transparent_65%)]"
@@ -47,7 +47,7 @@ export function EventDetailsSection() {
 
         <div
           data-reveal="stagger"
-          className={`mt-4 sm:mt-8 ${
+          className={`mt-4 sm:mt-5 ${
             WEDDING_CONFIG.events.length === 1 ? 'mx-auto max-w-3xl' : 'grid gap-5 lg:grid-cols-2'
           }`}
         >
@@ -62,7 +62,7 @@ export function EventDetailsSection() {
                   />
 
                   {/* Sobekan tiket: tanggal besar */}
-                  <div className="relative flex h-[5.75rem] flex-col items-center justify-center border-b border-dashed border-[#D4AF37]/40 bg-[radial-gradient(circle_at_50%_40%,rgba(212,175,55,0.14),transparent_70%)] sm:h-[7rem] md:h-auto md:border-r md:border-b-0 md:py-10">
+                  <div className="relative flex h-[5.75rem] flex-col items-center justify-center border-b border-dashed border-[#D4AF37]/40 bg-[radial-gradient(circle_at_50%_40%,rgba(212,175,55,0.14),transparent_70%)] sm:h-[7rem] md:h-auto md:border-r md:border-b-0 md:py-6">
                     {dateParts ? (
                       <>
                         <span className="text-[9.5px] font-semibold tracking-[0.3em] text-[#E5C366] uppercase sm:text-[10.5px]">
@@ -84,17 +84,17 @@ export function EventDetailsSection() {
                   </div>
 
                   {/* Isi tiket */}
-                  <div className="relative p-4 sm:p-7 md:p-9">
+                  <div className="relative p-4 sm:p-6 md:p-7">
                     <p className="text-[9.5px] font-semibold tracking-[0.24em] text-[#D4AF37] uppercase sm:text-[10.5px] sm:tracking-[0.28em]">
                       {ev.javaneseSubtitle}
                     </p>
-                    <h3 className="mt-1 text-[1.4rem] leading-tight font-semibold text-[#FAF4E8] sm:mt-2 sm:text-3xl">
+                    <h3 className="mt-1 text-[1.4rem] leading-tight font-semibold text-[#FAF4E8] sm:mt-1.5 sm:text-2xl lg:text-3xl">
                       {ev.title}
                     </h3>
 
-                    <div className="my-3 h-px w-full bg-gradient-to-r from-[#D4AF37]/55 via-[#D4AF37]/20 to-transparent sm:my-5" />
+                    <div className="my-3 h-px w-full bg-gradient-to-r from-[#D4AF37]/55 via-[#D4AF37]/20 to-transparent sm:my-3.5" />
 
-                    <ul className="space-y-2.5 text-xs text-[#FAF4E8]/85 sm:space-y-4 sm:text-sm">
+                    <ul className="space-y-2.5 text-xs text-[#FAF4E8]/85 sm:space-y-3 sm:text-sm">
                       <li className="flex items-start gap-2.5 sm:gap-3.5">
                         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D4AF37]/35 bg-[#D4AF37]/[0.06] text-[#E5C366] sm:h-9 sm:w-9">
                           <Clock className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
@@ -128,7 +128,7 @@ export function EventDetailsSection() {
                       )}
                     </ul>
 
-                    <div className="mt-4 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 sm:mt-7 sm:gap-3">
+                    <div className="mt-4 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 sm:mt-5 sm:gap-3">
                       <a
                         href={ev.mapUrl}
                         target="_blank"

@@ -10,7 +10,7 @@ export function WordsSection() {
   return (
     <section
       id="kata-kata"
-      className="section-px relative flex min-h-dvh flex-1 flex-col justify-center overflow-hidden bg-[#1A110A]/36 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(4.75rem,calc(env(safe-area-inset-bottom)+4rem))] sm:pt-10 sm:pb-24"
+      className="section-px relative flex min-h-dvh flex-1 flex-col justify-center overflow-hidden bg-[#1A110A]/36 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(4.75rem,calc(env(safe-area-inset-bottom)+4rem))] sm:pt-4 sm:pb-20"
     >
       <div className="bg-parang-subtle pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
       <div
@@ -29,7 +29,7 @@ export function WordsSection() {
 
         <div
           data-reveal="stagger"
-          className="mt-4 grid gap-2.5 sm:mt-8 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6"
+          className="mt-4 grid gap-2.5 sm:mt-6 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-5"
         >
           {WEDDING_CONFIG.wordsList.map((item, index) => (
             <KeratonCard
