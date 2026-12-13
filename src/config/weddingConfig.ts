@@ -52,7 +52,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
     javaneseGreeting: 'Matur Nuwun Sanget',
     message:
       'Dados satunggaling kaurmatan saha kabingahan kagem kula sakulawarga, menawi Bapak/Ibu/Sadherek kersa rawuh kagem paring donga pangestu dhumateng temanten kekalih. Awit saking rawuh saha donga pangestu ingkang tulus, kula ngaturaken agunging panuwun.',
-    familyNote: 'Kel. Bapak Sanidjo & Kel. Bapak Keman (Alm.)',
+    familyNote: 'Kel. Bapak Sanidjo & Kel. Bapak Keman (alm.)',
   },
 
   audio: {
@@ -75,7 +75,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
       shortName: 'Wilujeng',
       fullName: 'Wilujeng',
       childOrder: 'Putri dari',
-      fatherName: 'Bapak Keman (Alm.)',
+      fatherName: 'Bapak Keman (alm.)',
       photoSrc: '/images/pers-wil-rev.jpeg',
       photoAlt: 'Potret Wilujeng',
       photoPosition: '50% 36%',

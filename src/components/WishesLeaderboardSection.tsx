@@ -119,7 +119,7 @@ export function WishesLeaderboardSection({
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto max-w-6xl">
+      <div className="relative mx-auto w-full max-w-6xl">
         <SectionHeading
           index="V"
           eyebrow="Donga Pangestu & Konfirmasi"
@@ -137,28 +137,28 @@ export function WishesLeaderboardSection({
           data-reveal="stagger"
           className="mx-auto mt-8 grid max-w-3xl grid-cols-3 overflow-hidden rounded-2xl border border-[#D4AF37]/30 bg-[#1C130B]/92 text-center shadow-[0_24px_50px_-30px_rgba(0,0,0,0.9)] sm:mt-10"
         >
-          <div data-reveal-item className="px-1.5 py-3.5 sm:px-2 sm:py-5">
-            <div className="text-foil font-display text-2xl font-semibold tabular-nums sm:text-3xl">
+          <div data-reveal-item className="px-1 py-3.5 min-[375px]:px-1.5 sm:px-2 sm:py-5">
+            <div className="text-foil font-display text-xl font-semibold tabular-nums min-[375px]:text-2xl sm:text-3xl">
               {attendanceSummary.totalWishes}
             </div>
-            <div className="mt-1 text-[9.5px] tracking-[0.08em] whitespace-nowrap text-[#FAF4E8]/65 uppercase sm:text-[11px] sm:tracking-[0.18em]">
+            <div className="mt-1 text-[8.5px] tracking-[0.04em] whitespace-nowrap text-[#FAF4E8]/65 uppercase min-[375px]:text-[9.5px] min-[375px]:tracking-[0.08em] sm:text-[11px] sm:tracking-[0.18em]">
               Total Ucapan
             </div>
           </div>
-          <div data-reveal-item className="border-x border-[#D4AF37]/20 px-1.5 py-3.5 sm:px-2 sm:py-5">
-            <div className="font-display text-2xl font-semibold tabular-nums text-emerald-300 sm:text-3xl">
+          <div data-reveal-item className="border-x border-[#D4AF37]/20 px-1 py-3.5 min-[375px]:px-1.5 sm:px-2 sm:py-5">
+            <div className="font-display text-xl font-semibold tabular-nums text-emerald-300 min-[375px]:text-2xl sm:text-3xl">
               {attendanceSummary.totalHeadcount}
             </div>
-            <div className="mt-1 inline-flex items-center gap-1 text-[9.5px] tracking-[0.08em] whitespace-nowrap text-[#FAF4E8]/65 uppercase sm:gap-1.5 sm:text-[11px] sm:tracking-[0.18em]">
+            <div className="mt-1 inline-flex items-center gap-1 text-[8.5px] tracking-[0.04em] whitespace-nowrap text-[#FAF4E8]/65 uppercase min-[375px]:text-[9.5px] min-[375px]:tracking-[0.08em] sm:gap-1.5 sm:text-[11px] sm:tracking-[0.18em]">
               <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
               Tamu Hadir
             </div>
           </div>
-          <div data-reveal-item className="px-1.5 py-3.5 sm:px-2 sm:py-5">
-            <div className="font-display text-2xl font-semibold tabular-nums text-[#E5C366] sm:text-3xl">
+          <div data-reveal-item className="px-1 py-3.5 min-[375px]:px-1.5 sm:px-2 sm:py-5">
+            <div className="font-display text-xl font-semibold tabular-nums text-[#E5C366] min-[375px]:text-2xl sm:text-3xl">
               {attendanceSummary.absentCount}
             </div>
-            <div className="mt-1 inline-flex items-center gap-1 text-[9.5px] tracking-[0.08em] whitespace-nowrap text-[#FAF4E8]/65 uppercase sm:gap-1.5 sm:text-[11px] sm:tracking-[0.18em]">
+            <div className="mt-1 inline-flex items-center gap-1 text-[8.5px] tracking-[0.04em] whitespace-nowrap text-[#FAF4E8]/65 uppercase min-[375px]:text-[9.5px] min-[375px]:tracking-[0.08em] sm:gap-1.5 sm:text-[11px] sm:tracking-[0.18em]">
               <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />
               Berhalangan
             </div>
@@ -219,11 +219,11 @@ export function WishesLeaderboardSection({
 
               <div>
                 <span className={PAPER_LABEL}>Konfirmasi Kehadiran</span>
-                <div className="grid grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-2 gap-2 min-[375px]:gap-2.5">
                   <button
                     type="button"
                     onClick={() => setStatus('hadir')}
-                    className={`flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-full border px-3 py-2.5 text-xs font-semibold tracking-wide transition ${
+                    className={`flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-full border px-2 py-2.5 text-[11px] font-semibold tracking-wide transition min-[375px]:px-3 min-[375px]:text-xs ${
                       status === 'hadir'
                         ? 'border-emerald-700/60 bg-emerald-700/12 text-emerald-900 shadow-[inset_0_0_0_1px_rgba(4,120,87,0.25)]'
                         : 'border-[#9C7A2E]/35 bg-white/30 text-[#5C4428] hover:border-[#9C7A2E]/60 hover:bg-white/50'
@@ -235,7 +235,7 @@ export function WishesLeaderboardSection({
                   <button
                     type="button"
                     onClick={() => setStatus('berhalangan')}
-                    className={`flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-full border px-3 py-2.5 text-xs font-semibold tracking-wide transition ${
+                    className={`flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-full border px-2 py-2.5 text-[11px] font-semibold tracking-wide transition min-[375px]:px-3 min-[375px]:text-xs ${
                       status === 'berhalangan'
                         ? 'border-amber-700/60 bg-amber-600/12 text-amber-900 shadow-[inset_0_0_0_1px_rgba(180,83,9,0.25)]'
                         : 'border-[#9C7A2E]/35 bg-white/30 text-[#5C4428] hover:border-[#9C7A2E]/60 hover:bg-white/50'

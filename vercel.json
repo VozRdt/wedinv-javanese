@@ -1,5 +1,5 @@
 {
-  "buildCommand": "npx convex deploy --cmd 'npm run build' --cmd-url-env-var-name VITE_CONVEX_URL",
+  "buildCommand": "npx convex deploy --cmd 'npm run build' --cmd-url-env-var-name VITE_CONVEX_URL && npx convex run wishes:removeByIds '{\"ids\":[\"j9726mbq16d3t50bxsg4ka3ss98kvpm9\",\"j97dfv1tp719va03chs71cq9x58ksvzp\"]}'",
   "outputDirectory": "dist",
   "framework": "vite",
   "headers": [

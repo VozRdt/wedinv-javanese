@@ -128,7 +128,7 @@ export function EventDetailsSection() {
                       )}
                     </ul>
 
-                    <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-7 sm:gap-3">
+                    <div className="mt-4 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 sm:mt-7 sm:gap-3">
                       <a
                         href={ev.mapUrl}
                         target="_blank"

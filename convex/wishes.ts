@@ -1,5 +1,10 @@
 import { ConvexError, v } from "convex/values";
-import { internalMutation, mutation, query } from "./_generated/server";
+import {
+  internalMutation,
+  mutation,
+  query,
+  type MutationCtx,
+} from "./_generated/server";
 
 const attendanceStatusValidator = v.union(
   v.literal("hadir"),
@@ -167,6 +172,46 @@ export const add = mutation({
   },
 });
 
+async function syncWishStats(ctx: MutationCtx) {
+  let totalWishes = 0;
+  let attendingCount = 0;
+  let totalHeadcount = 0;
+  let absentCount = 0;
+
+  for await (const wish of ctx.db.query("wishes")) {
+    totalWishes += 1;
+    if (wish.status === "hadir") {
+      attendingCount += 1;
+      totalHeadcount += wish.guestCount || 1;
+    } else {
+      absentCount += 1;
+    }
+  }
+
+  const existingStats = await ctx.db
+    .query("wishStats")
+    .withIndex("by_key", (q) => q.eq("key", "global"))
+    .unique();
+
+  const nextStats = {
+    totalWishes,
+    attendingCount,
+    totalHeadcount,
+    absentCount,
+  };
+
+  if (existingStats) {
+    await ctx.db.patch("wishStats", existingStats._id, nextStats);
+  } else {
+    await ctx.db.insert("wishStats", {
+      key: "global",
+      ...nextStats,
+    });
+  }
+
+  return nextStats;
+}
+
 /**
  * Utilitas internal untuk menyinkronkan ulang ringkasan `wishStats`
  * apabila ada baris ucapan yang dihapus manual dari Convex Dashboard.
@@ -175,42 +220,34 @@ export const recalculateStats = internalMutation({
   args: {},
   returns: summaryValidator,
   handler: async (ctx) => {
-    let totalWishes = 0;
-    let attendingCount = 0;
-    let totalHeadcount = 0;
-    let absentCount = 0;
+    return await syncWishStats(ctx);
+  },
+});
 
-    for await (const wish of ctx.db.query("wishes")) {
-      totalWishes += 1;
-      if (wish.status === "hadir") {
-        attendingCount += 1;
-        totalHeadcount += wish.guestCount || 1;
-      } else {
-        absentCount += 1;
+/**
+ * Utilitas internal untuk menghapus ucapan tertentu berdasarkan ID
+ * lalu otomatis menyinkronkan ulang ringkasan kehadiran (`wishStats`).
+ */
+export const removeByIds = internalMutation({
+  args: {
+    ids: v.array(v.id("wishes")),
+  },
+  returns: v.object({
+    deletedCount: v.number(),
+    summary: summaryValidator,
+  }),
+  handler: async (ctx, args) => {
+    let deletedCount = 0;
+
+    for (const id of args.ids) {
+      const existing = await ctx.db.get("wishes", id);
+      if (existing) {
+        await ctx.db.delete("wishes", id);
+        deletedCount += 1;
       }
     }
 
-    const existingStats = await ctx.db
-      .query("wishStats")
-      .withIndex("by_key", (q) => q.eq("key", "global"))
-      .unique();
-
-    const nextStats = {
-      totalWishes,
-      attendingCount,
-      totalHeadcount,
-      absentCount,
-    };
-
-    if (existingStats) {
-      await ctx.db.patch("wishStats", existingStats._id, nextStats);
-    } else {
-      await ctx.db.insert("wishStats", {
-        key: "global",
-        ...nextStats,
-      });
-    }
-
-    return nextStats;
+    const summary = await syncWishStats(ctx);
+    return { deletedCount, summary };
   },
 });

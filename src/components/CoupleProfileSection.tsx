@@ -3,6 +3,25 @@ import type { PersonProfile } from '../types/wedding';
 import { GununganEmblem, KawungMark, SectionHeading } from './JavaneseOrnaments';
 
 /**
+ * Menampilkan nama orang tua dengan mempertahankan "(alm.)" dalam huruf kecil penuh
+ * meskipun teks induk menggunakan font display Cinzel yang berhuruf kapital.
+ */
+function renderParentName(name: string) {
+  return name.split(/(\(alm\.\))/i).map((part, index) =>
+    /^\(alm\.\)$/i.test(part) ? (
+      <span
+        key={index}
+        className="font-serif text-[1.15em] font-medium tracking-normal lowercase"
+      >
+        (alm.)
+      </span>
+    ) : (
+      <span key={index}>{part}</span>
+    ),
+  );
+}
+
+/**
  * Jendela potret berbentuk gapura melengkung berisi foto mempelai (atau inisial sebagai fallback).
  */
 function ArchPortrait({
@@ -17,7 +36,7 @@ function ArchPortrait({
   photoPosition?: string;
 }) {
   return (
-    <div className="relative mx-auto w-[6.75rem] min-[390px]:w-[7.75rem] sm:w-[11rem] md:w-[12.5rem]">
+    <div className="relative mx-auto w-full max-w-[6.75rem] min-[390px]:max-w-[8rem] sm:max-w-[11rem] md:max-w-[12.5rem] lg:max-w-[13.5rem]">
       <div className="relative aspect-[3/4] rounded-t-full rounded-b-2xl border border-[#D4AF37]/55 bg-[#1A110A]/90 p-[5px] shadow-[0_30px_50px_-25px_rgba(0,0,0,0.9)] sm:p-[7px]">
         <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-t-full rounded-b-xl border border-[#D4AF37]/25 bg-gradient-to-b from-[#2E1F12] via-[#20150C] to-[#140C07]">
           {photoSrc ? (
@@ -88,13 +107,13 @@ function ProfileCard({
         photoPosition={person.photoPosition}
       />
 
-      <p className="mt-3 inline-flex items-center gap-1.5 text-[8.5px] font-semibold tracking-[0.18em] text-[#D4AF37] uppercase sm:mt-5 sm:gap-2.5 sm:text-[10.5px] sm:tracking-[0.32em]">
+      <p className="mt-3 inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 text-[8.5px] leading-tight font-semibold tracking-[0.14em] text-[#D4AF37] uppercase min-[390px]:tracking-[0.18em] sm:mt-5 sm:gap-2.5 sm:text-[10.5px] sm:tracking-[0.32em]">
         <span aria-hidden="true" className="hidden h-1.5 w-1.5 rotate-45 border border-[#D4AF37]/70 sm:inline-block" />
         {roleLabel}
         <span aria-hidden="true" className="hidden h-1.5 w-1.5 rotate-45 border border-[#D4AF37]/70 sm:inline-block" />
       </p>
 
-      <h3 className="text-foil mt-1 px-1 pb-0.5 font-script text-[1.65rem] leading-[1.1] font-normal break-words min-[390px]:text-[1.9rem] sm:mt-1.5 sm:px-4 sm:text-[3rem]">
+      <h3 className="text-foil mt-1 max-w-full px-1 pb-0.5 font-script text-[clamp(1.45rem,6.5vw,3rem)] leading-[1.12] font-normal break-words sm:mt-1.5 sm:px-4">
         {person.fullName}
       </h3>
 
@@ -105,12 +124,12 @@ function ProfileCard({
       </div>
 
       <p className="font-serif text-[12px] text-[#FAF4E8]/65 italic sm:text-base">{person.childOrder}</p>
-      <p className="mt-0.5 font-display text-[11px] leading-snug tracking-[0.04em] break-words text-[#F3D98B] min-[390px]:text-[12px] sm:mt-1 sm:text-base sm:tracking-[0.06em]">
-        {person.fatherName}
+      <p className="mt-0.5 max-w-full font-display text-[11px] leading-snug tracking-[0.04em] text-balance break-words text-[#F3D98B] min-[390px]:text-[12.5px] sm:mt-1 sm:text-base sm:tracking-[0.06em]">
+        {renderParentName(person.fatherName)}
       </p>
       {person.motherName && (
-        <p className="font-display text-[11px] leading-snug tracking-[0.04em] break-words text-[#F3D98B] min-[390px]:text-[12px] sm:text-base sm:tracking-[0.06em]">
-          &amp; {person.motherName}
+        <p className="max-w-full font-display text-[11px] leading-snug tracking-[0.04em] text-balance break-words text-[#F3D98B] min-[390px]:text-[12.5px] sm:text-base sm:tracking-[0.06em]">
+          &amp; {renderParentName(person.motherName)}
         </p>
       )}
 
@@ -160,25 +179,25 @@ export function CoupleProfileSection() {
                 Assalamu&apos;alaikum Warahmatullahi Wabarakatuh
               </span>
               Kanthi nyadong sihberkahing Gusti Allah SWT ingkang Maha Asih, ing pangangkah kawula
-              sagotrah badhe anglaksanakaken pawiwahan anak kulo:
+              sagotrah badhe anglaksanakaken pawiwahan kulo:
             </>
           }
         />
 
         <div
           data-reveal="stagger"
-          className="mt-5 grid grid-cols-[1fr_auto_1fr] items-start gap-2 sm:mt-9 sm:gap-6 md:gap-8"
+          className="mt-5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-2 min-[390px]:gap-3 sm:mt-9 sm:gap-6 md:gap-8"
         >
           <ProfileCard person={WEDDING_CONFIG.couple.groom} roleLabel="Mempelai Pria" />
 
           <div
             data-reveal-item
-            className="mt-14 flex flex-col items-center justify-center gap-2 sm:mt-24 sm:gap-3 md:mt-28"
+            className="mt-11 flex flex-col items-center justify-center gap-1.5 min-[390px]:mt-14 min-[390px]:gap-2 sm:mt-24 sm:gap-3 md:mt-28"
             aria-hidden="true"
           >
-            <span className="h-8 w-px bg-gradient-to-b from-transparent to-[#D4AF37]/60 sm:h-14" />
-            <span className="font-script text-3xl leading-none text-[#E5C366] sm:text-5xl md:text-6xl">&amp;</span>
-            <span className="h-8 w-px bg-gradient-to-t from-transparent to-[#D4AF37]/60 sm:h-14" />
+            <span className="h-7 w-px bg-gradient-to-b from-transparent to-[#D4AF37]/60 min-[390px]:h-8 sm:h-14" />
+            <span className="font-script text-2xl leading-none text-[#E5C366] min-[390px]:text-3xl sm:text-5xl md:text-6xl">&amp;</span>
+            <span className="h-7 w-px bg-gradient-to-t from-transparent to-[#D4AF37]/60 min-[390px]:h-8 sm:h-14" />
           </div>
 
           <ProfileCard

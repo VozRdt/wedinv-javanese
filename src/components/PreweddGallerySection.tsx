@@ -69,7 +69,7 @@ export function PreweddGallerySection() {
 
         <div
           data-reveal="gallery-grid"
-          className="mt-4 grid auto-rows-[clamp(8.5rem,24dvh,12.5rem)] grid-cols-2 gap-2.5 sm:mt-8 sm:auto-rows-[clamp(10rem,25dvh,13.5rem)] sm:gap-4 lg:auto-rows-[clamp(10rem,22dvh,13rem)] lg:grid-cols-4 lg:gap-5"
+          className="mt-4 grid auto-rows-[clamp(7.75rem,22dvh,12rem)] grid-cols-2 gap-2 min-[390px]:auto-rows-[clamp(8.5rem,24dvh,12.5rem)] min-[390px]:gap-2.5 sm:mt-8 sm:auto-rows-[clamp(10rem,25dvh,13.5rem)] sm:gap-4 lg:auto-rows-[clamp(10rem,22dvh,13rem)] lg:grid-cols-4 lg:gap-5"
         >
           {photos.map((photo, index) => (
             <button

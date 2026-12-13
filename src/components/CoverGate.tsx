@@ -79,12 +79,12 @@ export function CoverGate({ initialGuestName = '', onStartAudio, onEnter }: Cove
       />
 
       {/* Roncen melati menjuntai di kedua sudut atas layar */}
-      <MelatiGarland className="garland-sway pointer-events-none fixed top-0 left-0 z-[6] h-40 w-auto sm:h-60" />
-      <MelatiGarland className="garland-sway garland-sway--alt pointer-events-none fixed top-0 right-0 z-[6] h-40 w-auto -scale-x-100 sm:h-60" />
+      <MelatiGarland className="garland-sway pointer-events-none fixed top-0 left-0 z-[6] h-28 w-auto min-[390px]:h-36 sm:h-52 lg:h-60" />
+      <MelatiGarland className="garland-sway garland-sway--alt pointer-events-none fixed top-0 right-0 z-[6] h-28 w-auto -scale-x-100 min-[390px]:h-36 sm:h-52 lg:h-60" />
 
       <KeratonCard
         shape="arch"
-        className={`gate-card${isEntering ? ' is-entering' : ''} animate-fade-up relative z-10 m-auto w-full max-w-lg px-6 pt-11 pb-7 text-center sm:px-11 sm:pt-20 sm:pb-11`}
+        className={`gate-card${isEntering ? ' is-entering' : ''} animate-fade-up relative z-10 m-auto w-full max-w-lg px-5 pt-10 pb-6 text-center min-[390px]:px-6 min-[390px]:pt-11 min-[390px]:pb-7 sm:px-11 sm:pt-20 sm:pb-11`}
       >
         <div className="mx-auto flex flex-col items-center">
           <GununganEmblem className="animate-soft-glow mb-3 h-16 w-12 drop-shadow-[0_0_18px_rgba(212,175,55,0.35)] sm:mb-4 sm:h-24 sm:w-18" />
@@ -107,7 +107,7 @@ export function CoverGate({ initialGuestName = '', onStartAudio, onEnter }: Cove
             </span>
           </h1>
 
-          <div className="mt-4 inline-flex max-w-full items-center gap-2 text-[#FAF4E8]/90 sm:mt-5">
+          <div className="mt-4 inline-flex max-w-full flex-wrap items-center justify-center gap-2 text-[#FAF4E8]/90 sm:mt-5">
             <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-[#D4AF37]/70" />
             <CalendarHeart className="h-4 w-4 shrink-0 text-[#D4AF37]" aria-hidden="true" />
             <span className="font-serif text-[1.05rem] font-medium tracking-wide italic sm:text-lg">

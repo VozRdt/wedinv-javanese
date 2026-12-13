@@ -59,7 +59,7 @@ export function HeroCountdownSection({ guestName }: HeroCountdownSectionProps) {
             aria-hidden="true"
             className="h-px w-6 bg-gradient-to-r from-transparent to-[#D4AF37]/60 sm:w-12"
           />
-          <p className="inline-flex max-w-[82%] items-baseline gap-1.5 rounded-full border border-[#D4AF37]/30 bg-[#1E140C]/88 px-3 py-1 text-[10.5px] tracking-[0.12em] text-[#FAF4E8]/70 uppercase sm:px-4 sm:py-1.5 sm:text-xs">
+          <p className="inline-flex max-w-[90%] items-baseline gap-1.5 rounded-full border border-[#D4AF37]/30 bg-[#1E140C]/88 px-3 py-1 text-[10.5px] tracking-[0.12em] text-[#FAF4E8]/70 uppercase sm:max-w-[82%] sm:px-4 sm:py-1.5 sm:text-xs">
             <span className="shrink-0">Sugeng Rawuh,</span>
             <strong className="min-w-0 truncate font-serif text-[14px] font-semibold tracking-normal text-[#F3D98B] normal-case italic sm:text-base">
               {guestName}
@@ -72,7 +72,7 @@ export function HeroCountdownSection({ guestName }: HeroCountdownSectionProps) {
         </div>
 
         {/* Bingkai gapura tengah dengan ruang kosong lega di bagian atas dan bawah */}
-        <div className="relative rounded-tl-[50%_5rem] rounded-tr-[50%_5rem] rounded-b-[1.25rem] border border-[#D4AF37]/35 bg-[#140D08]/45 px-4 pt-9 pb-10 sm:rounded-tl-[50%_8rem] sm:rounded-tr-[50%_8rem] sm:px-9 sm:pt-14 sm:pb-14">
+        <div className="relative rounded-tl-[50%_5rem] rounded-tr-[50%_5rem] rounded-b-[1.25rem] border border-[#D4AF37]/35 bg-[#140D08]/45 px-3.5 pt-8 pb-8 min-[390px]:px-4 min-[390px]:pt-9 min-[390px]:pb-10 sm:rounded-tl-[50%_8rem] sm:rounded-tr-[50%_8rem] sm:px-9 sm:pt-14 sm:pb-14">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-[6px] rounded-[inherit] border border-[#D4AF37]/15"
@@ -160,7 +160,7 @@ export function HeroCountdownSection({ guestName }: HeroCountdownSectionProps) {
             </p>
             <div
               data-reveal="hero-stagger"
-              className="mx-auto grid w-full max-w-sm grid-cols-4 gap-2 sm:max-w-md sm:gap-3"
+              className="mx-auto grid w-full max-w-sm grid-cols-4 gap-1.5 min-[390px]:gap-2 sm:max-w-md sm:gap-3"
             >
               {units.map((unit) => (
                 <div

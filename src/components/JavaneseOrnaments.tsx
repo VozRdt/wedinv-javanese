@@ -557,22 +557,22 @@ export function SectionHeading({
         />
         <p
           data-header-eyebrow
-          className={`inline-flex items-center gap-2 font-semibold text-[#D4AF37] uppercase ${
+          className={`inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 font-semibold text-[#D4AF37] uppercase sm:gap-2 ${
             compact
-              ? 'text-[9.5px] tracking-[0.24em] sm:text-xs sm:tracking-[0.32em]'
-              : 'text-[10.5px] tracking-[0.3em] sm:text-xs sm:tracking-[0.32em]'
+              ? 'text-[9.5px] tracking-[0.2em] min-[390px]:tracking-[0.24em] sm:text-xs sm:tracking-[0.32em]'
+              : 'text-[10px] tracking-[0.22em] min-[390px]:text-[10.5px] min-[390px]:tracking-[0.3em] sm:text-xs sm:tracking-[0.32em]'
           }`}
         >
-          <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 border border-[#D4AF37]/70" />
-          {eyebrow}
-          <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 border border-[#D4AF37]/70" />
+          <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rotate-45 border border-[#D4AF37]/70" />
+          <span>{eyebrow}</span>
+          <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rotate-45 border border-[#D4AF37]/70" />
         </p>
         {title && (
           <h2
-            className={`leading-[1.15] font-semibold tracking-[0.03em] text-[#FAF4E8] ${
+            className={`max-w-full leading-[1.18] font-semibold tracking-[0.02em] text-balance break-words text-[#FAF4E8] sm:tracking-[0.03em] ${
               compact
-                ? 'mt-1.5 text-[clamp(1.35rem,5.2vw,2.5rem)] sm:mt-2'
-                : 'mt-2.5 text-[clamp(1.75rem,6.2vw,3rem)] sm:mt-3'
+                ? 'mt-1.5 text-[clamp(1.15rem,4.6vw,2.45rem)] sm:mt-2'
+                : 'mt-2.5 text-[clamp(1.45rem,5.5vw,2.9rem)] sm:mt-3'
             }`}
           >
             {title}
@@ -581,10 +581,10 @@ export function SectionHeading({
         {subtitle && (
           <p
             data-header-subtitle
-            className={`mx-auto max-w-xl font-serif text-[#FAF4E8]/72 italic ${
+            className={`mx-auto max-w-xl px-1 font-serif text-balance text-[#FAF4E8]/72 italic sm:px-0 ${
               compact
-                ? 'mt-1.5 text-[0.85rem] leading-snug sm:mt-2.5 sm:text-lg sm:leading-relaxed'
-                : 'mt-3 text-[1.05rem] leading-relaxed sm:mt-4 sm:text-xl'
+                ? 'mt-1.5 text-[0.875rem] leading-snug sm:mt-2.5 sm:text-lg sm:leading-relaxed'
+                : 'mt-3 text-[1rem] leading-relaxed sm:mt-4 sm:text-xl'
             }`}
           >
             {subtitle}

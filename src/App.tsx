@@ -266,24 +266,32 @@ function InvitationPage({
                 <p className="text-[10px] font-semibold tracking-[0.26em] text-[#D4AF37] uppercase sm:text-xs sm:tracking-[0.3em]">
                   {WEDDING_CONFIG.thankYou.eyebrow}
                 </p>
-                <h2 className="mt-1.5 text-[clamp(1.45rem,5.5vw,2.4rem)] font-semibold tracking-[0.03em] text-[#FAF4E8]">
+                <h2 className="mt-1.5 text-[clamp(1.35rem,5vw,2.4rem)] font-semibold tracking-[0.03em] text-balance text-[#FAF4E8]">
                   {WEDDING_CONFIG.thankYou.title}
                 </h2>
                 <p className="text-foil mt-1 px-2 pb-0.5 font-script text-3xl leading-tight sm:mt-2 sm:text-5xl">
                   {WEDDING_CONFIG.thankYou.javaneseGreeting}
                 </p>
                 <BatikDivider className="my-2.5 !py-1 sm:my-4" />
-                <p className="text-[13px] leading-relaxed text-[#FAF4E8]/85 sm:text-base">
+                <p className="text-[13px] leading-relaxed text-balance text-[#FAF4E8]/85 sm:text-base">
                   {WEDDING_CONFIG.thankYou.message}
                 </p>
                 <div className="mt-4 border-t border-[#D4AF37]/20 pt-4 sm:mt-6 sm:pt-5">
-                  <p className="text-foil font-display text-lg font-semibold tracking-[0.06em] sm:text-2xl">
+                  <p className="text-foil font-display text-base font-semibold tracking-[0.05em] min-[390px]:text-lg sm:text-2xl sm:tracking-[0.06em]">
                     {WEDDING_CONFIG.couple.groom.fullName}{' '}
                     <span className="font-script text-2xl font-normal sm:text-3xl">&amp;</span>{' '}
                     {WEDDING_CONFIG.couple.bride.fullName}
                   </p>
-                  <p className="mt-1.5 text-[11px] tracking-wider text-[#FAF4E8]/70 uppercase sm:mt-2 sm:text-xs">
-                    {WEDDING_CONFIG.thankYou.familyNote}
+                  <p className="mt-1.5 text-[11px] leading-relaxed tracking-wider text-balance text-[#FAF4E8]/70 uppercase sm:mt-2 sm:text-xs">
+                    {WEDDING_CONFIG.thankYou.familyNote.split(/(\(alm\.\))/i).map((part, idx) =>
+                      /^\(alm\.\)$/i.test(part) ? (
+                        <span key={idx} className="tracking-normal lowercase">
+                          (alm.)
+                        </span>
+                      ) : (
+                        <span key={idx}>{part}</span>
+                      ),
+                    )}
                   </p>
                   <p className="mt-1 text-[11px] text-[#FAF4E8]/55 sm:text-xs">{WEDDING_CONFIG.displayDate}</p>
                 </div>

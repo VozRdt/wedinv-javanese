@@ -31,7 +31,7 @@ export function PageBottomNav({ links, currentSectionId, rightSlot }: PageBottom
   const firstItem = links[0];
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 px-[max(0.75rem,env(safe-area-inset-left))] sm:bottom-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-6">
+    <div className="pointer-events-none fixed inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 pl-[max(0.625rem,env(safe-area-inset-left))] pr-[max(0.625rem,env(safe-area-inset-right))] sm:bottom-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-6">
       <nav
         aria-label="Navigasi Halaman Undangan"
         className="pointer-events-auto mx-auto flex w-full max-w-5xl flex-col items-center gap-2.5"
@@ -84,12 +84,12 @@ export function PageBottomNav({ links, currentSectionId, rightSlot }: PageBottom
         <div className="flex w-full items-center justify-center gap-2 sm:justify-between sm:gap-4">
           <div className="hidden sm:block sm:flex-1" aria-hidden="true" />
 
-          <div className="flex min-w-0 flex-1 items-center justify-between gap-1.5 rounded-full border border-[#D4AF37]/35 bg-[#140D08]/95 p-1 shadow-[0_18px_40px_-14px_rgba(0,0,0,0.88)] sm:max-w-lg sm:flex-initial sm:gap-2 sm:p-1.5 sm:backdrop-blur-md">
+          <div className="flex min-w-0 flex-1 items-center justify-between gap-1 rounded-full border border-[#D4AF37]/35 bg-[#140D08]/95 p-1 shadow-[0_18px_40px_-14px_rgba(0,0,0,0.88)] min-[390px]:gap-1.5 sm:max-w-lg sm:flex-initial sm:gap-2 sm:p-1.5 sm:backdrop-blur-md">
             {prevItem ? (
               <Link
                 to={prevItem.path}
                 onClick={() => setMenuOpen(false)}
-                className="inline-flex h-10 min-w-0 flex-1 items-center justify-center gap-1 rounded-full border border-[#D4AF37]/30 bg-[#1E140B]/90 px-2.5 font-display text-[10px] font-semibold tracking-[0.1em] text-[#FAF4E8]/85 uppercase transition hover:border-[#E5C366]/70 hover:text-[#F3D98B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C366] sm:h-11 sm:px-4 sm:text-[11px]"
+                className="inline-flex h-10 min-w-0 flex-1 items-center justify-center gap-0.5 rounded-full border border-[#D4AF37]/30 bg-[#1E140B]/90 px-2 font-display text-[9.5px] font-semibold tracking-[0.04em] text-[#FAF4E8]/85 uppercase transition hover:border-[#E5C366]/70 hover:text-[#F3D98B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C366] min-[390px]:gap-1 min-[390px]:px-2.5 min-[390px]:text-[10px] min-[390px]:tracking-[0.1em] sm:h-11 sm:px-4 sm:text-[11px]"
               >
                 <ChevronLeft className="h-3.5 w-3.5 shrink-0 text-[#E5C366] sm:h-4 sm:w-4" aria-hidden="true" />
                 <span className="truncate">{prevItem.label}</span>
@@ -101,7 +101,7 @@ export function PageBottomNav({ links, currentSectionId, rightSlot }: PageBottom
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-expanded={menuOpen}
               aria-label="Buka daftar menu halaman"
-              className="inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-full border border-[#D4AF37]/40 bg-[#24180D]/95 px-2.5 font-display text-[10px] font-semibold tracking-[0.14em] text-[#E5C366] uppercase transition hover:border-[#E5C366] hover:bg-[#322112] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C366] sm:h-11 sm:px-3.5 sm:text-[10.5px]"
+              className="inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-full border border-[#D4AF37]/40 bg-[#24180D]/95 px-2 font-display text-[9.5px] font-semibold tracking-[0.08em] text-[#E5C366] uppercase transition hover:border-[#E5C366] hover:bg-[#322112] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C366] min-[390px]:px-2.5 min-[390px]:text-[10px] min-[390px]:tracking-[0.14em] sm:h-11 sm:px-3.5 sm:text-[10.5px]"
             >
               <Compass className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span className="tabular-nums">
@@ -114,7 +114,7 @@ export function PageBottomNav({ links, currentSectionId, rightSlot }: PageBottom
                 to={nextItem.path}
                 onClick={() => setMenuOpen(false)}
                 aria-label={`Halaman selanjutnya: ${nextItem.label}`}
-                className="relative inline-flex h-10 min-w-0 flex-1 items-center justify-center gap-1 overflow-hidden rounded-full bg-gradient-to-r from-[#A87F1F] via-[#E2C062] to-[#A87F1F] px-3 font-display text-[10px] font-bold tracking-[0.1em] text-[#1A120B] uppercase shadow-[0_8px_20px_-8px_rgba(212,175,55,0.65)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C366] sm:h-11 sm:px-5 sm:text-[11px]"
+                className="relative inline-flex h-10 min-w-0 flex-1 items-center justify-center gap-0.5 overflow-hidden rounded-full bg-gradient-to-r from-[#A87F1F] via-[#E2C062] to-[#A87F1F] px-2 font-display text-[9.5px] font-bold tracking-[0.04em] text-[#1A120B] uppercase shadow-[0_8px_20px_-8px_rgba(212,175,55,0.65)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C366] min-[390px]:gap-1 min-[390px]:px-3 min-[390px]:text-[10px] min-[390px]:tracking-[0.1em] sm:h-11 sm:px-5 sm:text-[11px]"
               >
                 <span
                   aria-hidden="true"
@@ -127,7 +127,7 @@ export function PageBottomNav({ links, currentSectionId, rightSlot }: PageBottom
               <Link
                 to={firstItem.path}
                 onClick={() => setMenuOpen(false)}
-                className="relative inline-flex h-10 min-w-0 flex-1 items-center justify-center gap-1 overflow-hidden rounded-full bg-gradient-to-r from-[#A87F1F] via-[#E2C062] to-[#A87F1F] px-3 font-display text-[10px] font-bold tracking-[0.1em] text-[#1A120B] uppercase shadow-[0_8px_20px_-8px_rgba(212,175,55,0.65)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C366] sm:h-11 sm:px-5 sm:text-[11px]"
+                className="relative inline-flex h-10 min-w-0 flex-1 items-center justify-center gap-0.5 overflow-hidden rounded-full bg-gradient-to-r from-[#A87F1F] via-[#E2C062] to-[#A87F1F] px-2 font-display text-[9.5px] font-bold tracking-[0.04em] text-[#1A120B] uppercase shadow-[0_8px_20px_-8px_rgba(212,175,55,0.65)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C366] min-[390px]:gap-1 min-[390px]:px-3 min-[390px]:text-[10px] min-[390px]:tracking-[0.1em] sm:h-11 sm:px-5 sm:text-[11px]"
               >
                 <span
                   aria-hidden="true"
